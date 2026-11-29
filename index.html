@@ -3,22 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nihal Çelik | Günlük Motivasyon &amp; İçsel Notlar</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <title>Bugün Kendine İyi Gel — Nihal Çelik</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-main: #F3F3F1;
-      --bg-card: #FAF9F6;
-      --bg-soft: #ECECE8;
-      --text-anthracite: #26282A;
-      --text-muted: #55585C;
-      --gold-primary: #B49150;
-      --gold-dark: #8F6F36;
-      --gold-light: #DFCFAF;
-      --gold-tint: rgba(180, 145, 80, 0.10);
-      --shadow-soft: 0 12px 35px rgba(38, 40, 42, 0.05);
+      --bg-cream: #faf7f2;
+      --bg-white: rgba(255, 253, 250, 0.94);
+      --bg-champagne: #f4ece0;
+      --bg-champagne-soft: #f9f4ec;
+      --gold: #a87e38;
+      --gold-deep: #855e22;
+      --gold-glow: rgba(196, 154, 82, 0.35);
+      --text-main: #2d261e;
+      --text-muted: #6d6051;
+      --border-soft: #eadcc6;
+      --shadow-soft: 0 12px 32px rgba(92, 68, 30, 0.055);
+      --shadow-hover: 0 16px 40px rgba(92, 68, 30, 0.1);
+      --radius-lg: 24px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     * {
@@ -32,663 +38,1838 @@
     }
 
     body {
-      background-color: var(--bg-main);
-      color: var(--text-anthracite);
       font-family: 'Plus Jakarta Sans', sans-serif;
-      line-height: 1.7;
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      line-height: 1.65;
       min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* Üst İnce Gold Şerit */
-    .top-gold-line {
-      height: 4px;
-      background: linear-gradient(90deg, #D8C39A, var(--gold-primary), #8F6F36, var(--gold-primary), #D8C39A);
+    /* Yumuşak krem, bej ve şampanya ışık geçişleri */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 14% 18%, rgba(244, 232, 210, 0.72) 0%, transparent 46%),
+        radial-gradient(circle at 86% 24%, rgba(235, 217, 186, 0.55) 0%, transparent 48%),
+        radial-gradient(circle at 50% 78%, rgba(242, 229, 204, 0.65) 0%, transparent 55%),
+        linear-gradient(180deg, #fcf9f5 0%, #f8f3ea 52%, #f4ece0 100%);
+    }
+
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(68px);
+      opacity: 0.42;
+      animation: orbDrift 24s ease-in-out infinite alternate;
+    }
+
+    .ambient-orb.one {
+      width: 380px;
+      height: 380px;
+      top: 6%;
+      left: -80px;
+      background: rgba(232, 209, 168, 0.48);
+    }
+
+    .ambient-orb.two {
+      width: 420px;
+      height: 420px;
+      top: 38%;
+      right: -110px;
+      background: rgba(243, 228, 198, 0.52);
+      animation-delay: -8s;
+    }
+
+    .ambient-orb.three {
+      width: 340px;
+      height: 340px;
+      bottom: 8%;
+      left: 18%;
+      background: rgba(224, 194, 138, 0.24);
+      animation-delay: -15s;
+    }
+
+    /* Küçük altın ışık parçacıkları */
+    .sparkles-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .sparkle {
+      position: absolute;
+      width: var(--size, 5px);
+      height: var(--size, 5px);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(246, 220, 166, 0.95) 0%, rgba(196, 152, 74, 0.45) 60%, transparent 100%);
+      box-shadow: 0 0 10px rgba(212, 168, 88, 0.45);
+      opacity: 0;
+      animation: sparkleFloat var(--dur, 14s) ease-in-out var(--delay, 0s) infinite;
+    }
+
+    @keyframes orbDrift {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(26px, -22px) scale(1.06); }
+    }
+
+    @keyframes sparkleFloat {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 14px, 0) scale(0.75);
+      }
+      25% {
+        opacity: var(--peak, 0.55);
+      }
+      55% {
+        opacity: calc(var(--peak, 0.55) * 0.65);
+        transform: translate3d(var(--drift-x, 12px), -22px, 0) scale(1.15);
+      }
+      85% {
+        opacity: var(--peak, 0.55);
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(calc(var(--drift-x, 12px) * -0.5), -44px, 0) scale(0.8);
+      }
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', serif;
+      color: var(--text-main);
+      letter-spacing: -0.01em;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
       width: 100%;
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 0 20px;
     }
 
-    /* Navigasyon */
+    /* Header / Nav */
     header {
-      background-color: rgba(243, 243, 241, 0.92);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--gold-light);
       position: sticky;
       top: 0;
-      z-index: 100;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      background: rgba(251, 248, 243, 0.86);
+      border-bottom: 1px solid rgba(234, 220, 198, 0.72);
     }
 
-    .nav-container {
+    .nav-inner {
       max-width: 1020px;
       margin: 0 auto;
-      padding: 18px 24px;
+      padding: 15px 22px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
+      gap: 16px;
       flex-wrap: wrap;
-      gap: 12px;
     }
 
     .brand {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.55rem;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      color: var(--text-anthracite);
-      text-decoration: none;
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
+      font-weight: 600;
+      font-size: 0.98rem;
+      color: var(--text-main);
+      text-decoration: none;
     }
 
     .brand-dot {
       width: 9px;
       height: 9px;
       border-radius: 50%;
-      background-color: var(--gold-primary);
-      display: inline-block;
+      background: var(--gold);
+      box-shadow: 0 0 0 4px rgba(168, 126, 56, 0.16);
     }
 
     nav {
       display: flex;
-      gap: 24px;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
     }
 
     nav a {
       text-decoration: none;
-      color: var(--text-anthracite);
-      font-size: 0.92rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
       font-weight: 500;
-      position: relative;
-      padding-bottom: 3px;
-      transition: color 0.25s ease;
-    }
-
-    nav a::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      width: 0;
-      height: 1.5px;
-      background-color: var(--gold-primary);
-      transition: width 0.25s ease;
+      padding: 5px 3px;
+      border-bottom: 1.5px solid transparent;
+      transition: color 0.25s var(--ease-smooth), border-color 0.25s var(--ease-smooth), transform 0.25s var(--ease-smooth);
     }
 
     nav a:hover {
-      color: var(--gold-dark);
+      color: var(--gold-deep);
+      border-bottom-color: var(--gold);
+      transform: translateY(-1px);
     }
 
-    nav a:hover::after {
-      width: 100%;
-    }
-
-    /* Ana Konteyner */
-    .container {
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 44px 24px 70px;
-    }
-
-    /* Karşılama Alanı */
+    /* Hero */
     .hero {
       text-align: center;
-      margin-bottom: 44px;
+      padding: 56px 0 28px;
+      animation: riseFade 0.8s var(--ease-smooth) both;
     }
 
-    .hero-eyebrow {
+    .badge {
       display: inline-block;
-      font-size: 0.78rem;
-      letter-spacing: 2.2px;
-      text-transform: uppercase;
-      color: var(--gold-dark);
-      border: 1px solid var(--gold-light);
-      background-color: var(--bg-card);
       padding: 6px 16px;
-      border-radius: 999px;
-      margin-bottom: 16px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-champagne);
+      border: 1px solid var(--border-soft);
+      color: var(--gold-deep);
+      font-size: 0.72rem;
       font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
     }
 
     .hero h1 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(2.1rem, 4vw, 2.9rem);
+      font-size: clamp(2.35rem, 5vw, 3.4rem);
       font-weight: 600;
-      color: var(--text-anthracite);
-      line-height: 1.2;
-      margin-bottom: 12px;
+      line-height: 1.12;
+      margin-bottom: 14px;
     }
 
     .hero p {
       max-width: 600px;
       margin: 0 auto;
       color: var(--text-muted);
-      font-size: 0.98rem;
+      font-size: 1rem;
     }
 
-    /* Ortak Zarif Kart Yapısı */
+    /* Sections & Cards */
+    section.block {
+      margin-top: 28px;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.7s var(--ease-smooth), transform 0.7s var(--ease-smooth);
+    }
+
+    section.block.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
     .card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--gold-light);
-      border-radius: 18px;
-      padding: 34px 32px;
+      background: var(--bg-white);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 30px;
       box-shadow: var(--shadow-soft);
-      margin-bottom: 36px;
-      position: relative;
+      transition: transform 0.35s var(--ease-smooth), box-shadow 0.35s var(--ease-smooth), border-color 0.35s var(--ease-smooth);
     }
 
-    .section-header {
+    .card:hover {
+      box-shadow: var(--shadow-hover);
+      border-color: #dec7a4;
+    }
+
+    .card-header {
       display: flex;
+      align-items: baseline;
       justify-content: space-between;
-      align-items: center;
+      gap: 12px;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 20px;
       padding-bottom: 14px;
-      border-bottom: 1px solid rgba(180, 145, 80, 0.25);
+      border-bottom: 1px solid #f1e6d6;
+      margin-bottom: 20px;
     }
 
-    .section-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.7rem;
+    .card-header h2 {
+      font-size: 1.8rem;
       font-weight: 600;
-      color: var(--text-anthracite);
     }
 
-    .date-badge {
-      font-size: 0.82rem;
-      color: var(--gold-dark);
-      background-color: var(--gold-tint);
-      padding: 5px 12px;
-      border-radius: 8px;
+    .meta-tag {
+      font-size: 0.8rem;
+      color: var(--gold-deep);
+      background: var(--bg-champagne-soft);
+      border: 1px solid var(--border-soft);
+      padding: 5px 13px;
+      border-radius: var(--radius-pill);
       font-weight: 500;
+      white-space: nowrap;
     }
 
-    /* Günlük Motivasyon Alanı */
-    .motivation-box {
-      background: linear-gradient(145deg, #FFFFFF, #F7F4ED);
-      border-left: 3.5px solid var(--gold-primary);
-      border-radius: 12px;
-      padding: 26px 26px;
-      margin-bottom: 22px;
+    /* Category Chips */
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
     }
 
-    .motivation-tag {
-      font-size: 0.78rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 1.4px;
-      color: var(--gold-dark);
-      margin-bottom: 8px;
-      display: block;
-    }
-
-    .motivation-text {
-      font-size: 1.12rem;
-      color: var(--text-anthracite);
-      font-weight: 400;
-      line-height: 1.8;
-    }
-
-    .motivation-action {
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px dashed var(--gold-light);
-      font-size: 0.92rem;
+    .chip {
+      border: 1px solid var(--border-soft);
+      background: var(--bg-champagne-soft);
       color: var(--text-muted);
-    }
-
-    .motivation-action strong {
-      color: var(--gold-dark);
-      font-weight: 600;
-    }
-
-    .btn-gold {
-      background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
-      color: #FFFFFF;
-      border: none;
-      padding: 12px 24px;
-      border-radius: 10px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.9rem;
+      padding: 7px 15px;
+      border-radius: var(--radius-pill);
+      font-size: 0.84rem;
       font-weight: 500;
       cursor: pointer;
-      letter-spacing: 0.3px;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
-      box-shadow: 0 6px 18px rgba(180, 145, 80, 0.28);
+      transition: all 0.26s var(--ease-smooth);
     }
 
-    .btn-gold:hover {
+    .chip:hover {
+      border-color: var(--gold);
+      color: var(--gold-deep);
       transform: translateY(-1px);
-      box-shadow: 0 8px 22px rgba(180, 145, 80, 0.36);
+      box-shadow: 0 4px 12px rgba(168, 126, 56, 0.14);
     }
 
-    /* İçini Dökme / Günlük Alanı */
-    .journal-intro {
-      font-size: 0.94rem;
-      color: var(--text-muted);
+    .chip.active {
+      background: linear-gradient(135deg, #b5893e, var(--gold-deep));
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 6px 16px rgba(168, 126, 56, 0.25);
+    }
+
+    /* Quote Box */
+    .quote-box {
+      background: linear-gradient(135deg, var(--bg-champagne-soft) 0%, #fcf9f4 100%);
+      border: 1px solid var(--border-soft);
+      border-left: 4px solid var(--gold);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
       margin-bottom: 18px;
     }
 
-    .mood-selector {
+    .quote-content {
+      transition: opacity 0.35s var(--ease-smooth), transform 0.35s var(--ease-smooth);
+    }
+
+    .quote-content.fading {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    .quote-cat {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .quote-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.48rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    .quote-text {
+      font-size: 1rem;
+      color: var(--text-main);
+      margin-bottom: 14px;
+    }
+
+    .small-step {
+      padding-top: 12px;
+      border-top: 1px dashed #dfceb4;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .small-step strong {
+      color: var(--gold-deep);
+    }
+
+    /* Buttons with subtle scale & gold shimmer */
+    .btn-row {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 18px;
+      align-items: center;
+    }
+
+    .btn {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 19px;
+      border-radius: var(--radius-md);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.25s var(--ease-smooth), box-shadow 0.25s var(--ease-smooth), background 0.25s var(--ease-smooth), border-color 0.25s var(--ease-smooth);
+    }
+
+    .btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 75%;
+      height: 100%;
+      background: linear-gradient(110deg, transparent 20%, rgba(255, 245, 214, 0.45) 50%, transparent 80%);
+      transition: left 0.55s var(--ease-smooth);
+      pointer-events: none;
+    }
+
+    .btn:hover {
+      transform: translateY(-1.5px) scale(1.02);
+    }
+
+    .btn:hover::after {
+      left: 140%;
+    }
+
+    .btn:active {
+      transform: scale(0.985);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #b88b40 0%, var(--gold-deep) 100%);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(168, 126, 56, 0.22);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 8px 22px rgba(168, 126, 56, 0.34), 0 0 0 3px rgba(212, 168, 88, 0.16);
+    }
+
+    .btn-outline {
+      background: #fffdfb;
+      color: var(--gold-deep);
+      border-color: var(--border-soft);
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-champagne-soft);
+      border-color: var(--gold);
+      box-shadow: 0 6px 16px rgba(168, 126, 56, 0.14), 0 0 0 3px rgba(212, 168, 88, 0.12);
+    }
+
+    .btn-outline.saved {
+      background: var(--bg-champagne);
+      border-color: var(--gold);
+      font-weight: 600;
+    }
+
+    /* Favorites */
+    .fav-panel {
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: var(--radius-md);
+      background: var(--bg-champagne-soft);
+      border: 1px solid var(--border-soft);
+      display: none;
+    }
+
+    .fav-panel.open {
+      display: block;
+      animation: riseFade 0.35s var(--ease-smooth);
+    }
+
+    .fav-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .fav-item {
+      background: #fffdfb;
+      border: 1px solid #eadcc6;
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.9rem;
+    }
+
+    .remove-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.8rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .remove-btn:hover {
+      color: var(--gold-deep);
+      background: var(--bg-champagne);
+    }
+
+    /* Two-column Grid */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    /* Mood */
+    .mood-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
     }
 
     .mood-btn {
-      background-color: var(--bg-main);
-      color: var(--text-anthracite);
-      border: 1px solid var(--gold-light);
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 0.84rem;
+      padding: 8px 15px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-soft);
+      background: var(--bg-champagne-soft);
+      color: var(--text-main);
+      font-size: 0.86rem;
+      font-weight: 500;
       cursor: pointer;
-      transition: all 0.2s ease;
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      transition: all 0.25s var(--ease-smooth);
     }
 
-    .mood-btn.active,
     .mood-btn:hover {
-      background-color: var(--gold-primary);
-      color: #FFFFFF;
-      border-color: var(--gold-primary);
+      border-color: var(--gold);
+      background: var(--bg-champagne);
+      transform: translateY(-1px) scale(1.02);
+      box-shadow: 0 4px 12px rgba(168, 126, 56, 0.14);
     }
 
-    .journal-textarea {
-      width: 100%;
-      min-height: 145px;
-      padding: 16px 18px;
-      border-radius: 12px;
-      border: 1px solid var(--gold-light);
-      background-color: #FFFFFF;
-      color: var(--text-anthracite);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.95rem;
-      line-height: 1.7;
-      resize: vertical;
-      outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    .mood-btn.active {
+      background: linear-gradient(135deg, #b5893e, var(--gold-deep));
+      color: #fff;
+      border-color: transparent;
     }
 
-    .journal-textarea:focus {
-      border-color: var(--gold-primary);
-      box-shadow: 0 0 0 3px rgba(180, 145, 80, 0.14);
+    .mood-reply {
+      background: var(--bg-champagne-soft);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 15px 17px;
+      font-size: 0.92rem;
+      color: var(--text-main);
+      min-height: 78px;
+      transition: opacity 0.3s var(--ease-smooth);
     }
 
-    .journal-controls {
+    /* Goals */
+    .goal-list {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 14px;
+      flex-direction: column;
+      gap: 11px;
     }
 
-    .privacy-note {
-      font-size: 0.8rem;
+    .goal-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-champagne-soft);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 9px 12px;
+      transition: all 0.25s var(--ease-smooth);
+    }
+
+    .goal-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--gold);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .goal-input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .goal-item.done .goal-input {
+      text-decoration: line-through;
       color: var(--text-muted);
     }
 
-    .saved-entries {
-      margin-top: 28px;
+    .goal-footer {
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Bağımsız Geniş Nefes Egzersizi Alanı ("Kendine Bir Mola") */
+    .break-card {
+      background: linear-gradient(165deg, rgba(255, 253, 250, 0.96) 0%, rgba(249, 243, 233, 0.95) 100%);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 34px 30px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .break-layout {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .ring-column {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .breath-stage {
+      position: relative;
+      width: 210px;
+      height: 210px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .breath-halo {
+      position: absolute;
+      width: 166px;
+      height: 166px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(168, 126, 56, 0.28);
+      background: radial-gradient(circle, rgba(235, 206, 152, 0.18) 0%, rgba(235, 206, 152, 0.03) 72%, transparent 100%);
+      transition: transform 3.9s var(--ease-smooth), opacity 1.2s ease, border-color 1.2s ease;
+    }
+
+    .breath-halo.inhale {
+      transform: scale(1.24);
+      border-color: rgba(168, 126, 56, 0.55);
+    }
+
+    .breath-halo.hold {
+      transform: scale(1.24);
+      border-color: rgba(168, 126, 56, 0.45);
+    }
+
+    .breath-halo.exhale {
+      transform: scale(0.92);
+      border-color: rgba(168, 126, 56, 0.22);
+    }
+
+    .breath-core {
+      position: relative;
+      z-index: 2;
+      width: 136px;
+      height: 136px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fffdf8 0%, #f3e2c3 68%, #e2c592 100%);
+      border: 1.5px solid rgba(168, 126, 56, 0.42);
+      box-shadow: 0 12px 28px rgba(168, 126, 56, 0.15), inset 0 0 20px rgba(255, 255, 255, 0.75);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transition: transform 3.9s var(--ease-smooth), box-shadow 2s ease;
+    }
+
+    .breath-core.inhale {
+      transform: scale(1.16);
+      box-shadow: 0 16px 36px rgba(168, 126, 56, 0.24), inset 0 0 24px rgba(255, 255, 255, 0.85);
+    }
+
+    .breath-core.hold {
+      transform: scale(1.16);
+    }
+
+    .breath-core.exhale {
+      transform: scale(0.94);
+      box-shadow: 0 8px 20px rgba(168, 126, 56, 0.12), inset 0 0 14px rgba(255, 255, 255, 0.65);
+    }
+
+    .breath-phase {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--gold-deep);
+      line-height: 1.15;
+    }
+
+    .breath-hint {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    /* Sabit duran süre ve geri sayım alanı */
+    .breath-status-panel {
       display: flex;
       flex-direction: column;
       gap: 14px;
     }
 
-    .entry-item {
-      background-color: var(--bg-main);
-      border: 1px solid var(--gold-light);
-      border-radius: 12px;
-      padding: 16px 18px;
+    .fixed-timers {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(120px, 165px));
+      gap: 12px;
     }
 
-    .entry-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.8rem;
-      color: var(--gold-dark);
-      margin-bottom: 8px;
-      font-weight: 600;
+    .timer-box {
+      background: var(--bg-champagne-soft);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      text-align: left;
     }
 
-    .entry-content {
-      font-size: 0.93rem;
-      color: var(--text-anthracite);
-      white-space: pre-wrap;
-    }
-
-    .delete-entry {
-      background: none;
-      border: none;
-      color: var(--text-muted);
-      font-size: 0.78rem;
-      cursor: pointer;
-      text-decoration: underline;
-    }
-
-    .delete-entry:hover {
-      color: #A33A3A;
-    }
-
-    /* Yazar Kartı */
-    .author-card {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-      flex-wrap: wrap;
-    }
-
-    .author-photo-wrap {
-      width: 128px;
-      height: 128px;
-      border-radius: 50%;
-      padding: 4px;
-      background: linear-gradient(135deg, #E2CFA8, var(--gold-primary), #8F6F36);
-      flex-shrink: 0;
-      box-shadow: 0 10px 24px rgba(180, 145, 80, 0.22);
-    }
-
-    .author-photo {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      object-fit: cover;
-      object-position: top center;
+    .timer-label {
       display: block;
-      background-color: var(--bg-main);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-bottom: 2px;
     }
 
-    .author-info {
-      flex: 1;
-      min-width: 240px;
-    }
-
-    .author-label {
-      font-size: 0.78rem;
-      letter-spacing: 1.8px;
-      text-transform: uppercase;
-      color: var(--gold-dark);
+    .timer-value {
+      display: block;
+      font-size: 1.08rem;
       font-weight: 600;
-      margin-bottom: 4px;
+      color: var(--gold-deep);
+      font-variant-numeric: tabular-nums;
+      min-width: 68px;
     }
 
-    .author-name {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.85rem;
-      font-weight: 700;
-      color: var(--text-anthracite);
-      margin-bottom: 4px;
+    .rhythm-steps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
     }
 
-    .author-role {
+    .rhythm-pill {
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background: #fffdfb;
+      border: 1px solid var(--border-soft);
+    }
+
+    .completion-banner {
+      display: none;
+      margin-top: 4px;
+      padding: 15px 18px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #f6eedf, #fbf7ef);
+      border: 1px solid #dfc598;
+      color: var(--text-main);
+      font-size: 0.92rem;
+    }
+
+    .completion-banner.show {
+      display: block;
+      animation: riseFade 0.45s var(--ease-smooth);
+    }
+
+    .completion-banner strong {
+      display: block;
+      color: var(--gold-deep);
+      margin-bottom: 3px;
       font-size: 0.95rem;
+    }
+
+    /* Daily Question */
+    .question-box {
+      background: var(--bg-champagne-soft);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .question-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.38rem;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--text-main);
+    }
+
+    /* Journal */
+    .mode-switch {
+      display: inline-flex;
+      background: var(--bg-champagne-soft);
+      border: 1px solid var(--border-soft);
+      padding: 4px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 14px;
+    }
+
+    .mode-tab {
+      border: none;
+      background: transparent;
+      padding: 7px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 0.84rem;
       font-weight: 500;
-      color: var(--gold-dark);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.25s var(--ease-smooth);
+    }
+
+    .mode-tab.active {
+      background: #fffdfb;
+      color: var(--gold-deep);
+      box-shadow: 0 2px 8px rgba(92, 68, 30, 0.08);
+      font-weight: 600;
+    }
+
+    textarea, input[type="text"].soft-input {
+      width: 100%;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      background: #fffefa;
+      padding: 14px 16px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.94rem;
+      color: var(--text-main);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+      outline: none;
+    }
+
+    textarea {
+      min-height: 138px;
+      resize: vertical;
+    }
+
+    textarea:focus, input[type="text"].soft-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(168, 126, 56, 0.14);
+    }
+
+    .privacy-note {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin: 10px 0 16px;
+    }
+
+    .saved-entries {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid #efe4d4;
+    }
+
+    .saved-entries h3 {
+      font-size: 1.35rem;
       margin-bottom: 12px;
     }
 
-    .author-bio {
-      font-size: 0.93rem;
-      color: var(--text-anthracite);
-      line-height: 1.75;
+    .entry-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .entry-card {
+      background: var(--bg-champagne-soft);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 15px 17px;
+    }
+
+    .entry-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .entry-pill {
+      background: #fffdfb;
+      border: 1px solid var(--border-soft);
+      color: var(--gold-deep);
+      padding: 2px 10px;
+      border-radius: var(--radius-pill);
+      font-weight: 500;
+    }
+
+    .entry-body {
+      white-space: pre-line;
+      font-size: 0.92rem;
+      color: var(--text-main);
+    }
+
+    /* Author */
+    .author-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .author-role {
+      font-size: 0.88rem;
+      color: var(--gold-deep);
+      font-weight: 500;
     }
 
     footer {
+      position: relative;
+      z-index: 1;
       text-align: center;
-      padding: 28px 20px;
-      border-top: 1px solid var(--gold-light);
-      background-color: var(--bg-card);
+      padding: 42px 20px 50px;
       color: var(--text-muted);
       font-size: 0.85rem;
     }
 
-    footer span {
-      color: var(--gold-dark);
-      font-weight: 600;
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--text-main);
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: var(--radius-md);
+      font-size: 0.86rem;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.28s var(--ease-smooth);
+      z-index: 60;
     }
 
-    @media (max-width: 640px) {
-      .card {
-        padding: 24px 20px;
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes riseFade {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
       }
-      .author-card {
-        justify-content: center;
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 780px) {
+      .two-col, .break-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .break-layout {
+        gap: 22px;
         text-align: center;
+      }
+
+      .fixed-timers {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .rhythm-steps {
+        justify-content: center;
+      }
+
+      .card, .break-card {
+        padding: 22px 18px;
+      }
+
+      nav {
+        gap: 14px;
       }
     }
   </style>
 </head>
 <body>
-
-  <div class="top-gold-line"></div>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb one"></div>
+    <div class="ambient-orb two"></div>
+    <div class="ambient-orb three"></div>
+  </div>
+  <div class="sparkles-layer" id="sparklesLayer" aria-hidden="true"></div>
 
   <header>
-    <div class="nav-container">
+    <div class="nav-inner">
       <a href="#" class="brand">
         <span class="brand-dot"></span>
-        Nihal Çelik
+        <span>Nihal Çelik</span>
       </a>
       <nav>
         <a href="#motivasyon">Günlük Motivasyon</a>
-        <a href="#gunluk">İçini Dök</a>
+        <a href="#kendine-bir-mola">Kendine Bir Mola</a>
+        <a href="#icini-dok">İçini Dök</a>
         <a href="#yazar">Yazar</a>
       </nav>
     </div>
   </header>
 
   <main class="container">
-
+    <!-- Hero -->
     <section class="hero">
-      <span class="hero-eyebrow">Kendine Bir Mola Alanı</span>
+      <div class="badge">Kendine Bir Mola Alanı</div>
       <h1>Bugün Kendine İyi Gel</h1>
       <p>Günün telaşı içinde durup nefes alabileceğin, günlük motivasyonunu bulabileceğin ve içinden geçenleri özgürce yazabileceğin sade bir alan.</p>
     </section>
 
-    <!-- 1. GÜNLÜK MOTİVASYON ALANI -->
-    <section id="motivasyon" class="card">
-      <div class="section-header">
-        <h2 class="section-title">Günün Motivasyonu</h2>
-        <span class="date-badge" id="todayDate"></span>
-      </div>
-
-      <div class="motivation-box">
-        <span class="motivation-tag" id="motivationTheme">Bugünün Odağı</span>
-        <p class="motivation-text" id="motivationText"></p>
-        <p class="motivation-action"><strong>Bugün için küçük bir adım:</strong> <span id="motivationStep"></span></p>
-      </div>
-
-      <button class="btn-gold" onclick="yeniMotivasyonGetir()">Yeni Bir Motivasyon Al</button>
-    </section>
-
-    <!-- 2. GÜNLÜK / İÇİNİ DÖKME ALANI -->
-    <section id="gunluk" class="card">
-      <div class="section-header">
-        <h2 class="section-title">İçini Dök &amp; Günlüğün</h2>
-        <span class="date-badge">Kişisel Alanın</span>
-      </div>
-
-      <p class="journal-intro">
-        Bugün omuzlarında ne taşıyorsun, seni ne yordu ya da neye şükrediyorsun? Buraya kimseye açıklama yapmak zorunda olmadan içinden geçenleri bırakabilirsin.
-      </p>
-
-      <div class="mood-selector" id="moodSelector">
-        <button type="button" class="mood-btn active" data-mood="Sakin">Sakin</button>
-        <button type="button" class="mood-btn" data-mood="Umutlu">Umutlu</button>
-        <button type="button" class="mood-btn" data-mood="Yorgun">Yorgun</button>
-        <button type="button" class="mood-btn" data-mood="Düşünceli">Düşünceli</button>
-        <button type="button" class="mood-btn" data-mood="Kaygılı">Kaygılı</button>
-        <button type="button" class="mood-btn" data-mood="Huzurlu">Huzurlu</button>
-      </div>
-
-      <textarea id="journalInput" class="journal-textarea" placeholder="Bugün içimden geçenler..."></textarea>
-
-      <div class="journal-controls">
-        <span class="privacy-note">Notların yalnızca senin cihazında (tarayıcında) saklanır; dışarıya gönderilmez.</span>
-        <button type="button" class="btn-gold" onclick="gunlukKaydet()">Bugünü Kaydet</button>
-      </div>
-
-      <div class="saved-entries" id="savedEntries"></div>
-    </section>
-
-    <!-- 3. YAZAR ALANI -->
-    <section id="yazar" class="card">
-      <div class="section-header">
-        <h2 class="section-title">Yazar Hakkında</h2>
-        <span class="date-badge">Sosyal Hizmet</span>
-      </div>
-
-      <div class="author-card">
-        <div class="author-photo-wrap">
-          <img src="profil.jpg" alt="Nihal ÇELİK" class="author-photo" />
+    <!-- Günün Motivasyonu -->
+    <section id="motivasyon" class="block">
+      <div class="card">
+        <div class="card-header">
+          <h2>Günün Motivasyonu</h2>
+          <span class="meta-tag" id="todayDateLabel">30 Kasım 2026 Pazartesi</span>
         </div>
-        <div class="author-info">
-          <div class="author-label">Hazırlayan &amp; Yazar</div>
-          <h3 class="author-name">Nihal ÇELİK</h3>
-          <div class="author-role">İstanbul Sabahattin Zaim Üniversitesi • Sosyal Hizmet Bölümü 2. Sınıf Öğrencisi</div>
-          <p class="author-bio">
-            İnsanların duyulmaya, anlaşılmaya ve bazen sadece yargılanmadan içini dökmeye ihtiyaç duyduğuna inanıyorum. Sosyal hizmet eğitimimle birlikte insan odaklı, iyileştirici ve umut veren küçük dokunuşları bu sayfada bir araya getiriyorum.
+
+        <div class="chips" id="categoryChips" role="tablist" aria-label="Motivasyon kategorileri">
+          <button class="chip active" data-cat="Tümü">Tümü</button>
+          <button class="chip" data-cat="Öz Güven">Öz Güven</button>
+          <button class="chip" data-cat="Başarı">Başarı</button>
+          <button class="chip" data-cat="Sabır">Sabır</button>
+          <button class="chip" data-cat="Umut">Umut</button>
+          <button class="chip" data-cat="Yeni Başlangıçlar">Yeni Başlangıçlar</button>
+        </div>
+
+        <div class="quote-box">
+          <div class="quote-content" id="quoteContent">
+            <div class="quote-cat" id="quoteCategory">YENİ BAŞLANGIÇLAR</div>
+            <div class="quote-title" id="quoteTitle">Küçük Başlangıçlar</div>
+            <p class="quote-text" id="quoteText">Gözünde büyüyen işler çoğu zaman tek seferde bitirilmesi gerekmediği için ağırdır. Bugün sadece ilk 10 dakikalık adımı atman yeterli.</p>
+            <div class="small-step" id="quoteStep">
+              <strong>Bugün için küçük bir adım:</strong> Ertelediğin tek bir işi seç ve sadece ilk küçük parçasını tamamla.
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" id="newQuoteBtn">Yeni Bir Motivasyon Al</button>
+          <button class="btn btn-outline" id="favToggleBtn">♡ Favorilere Ekle</button>
+          <button class="btn btn-outline" id="openFavsBtn">Favorilerim (<span id="favCount">0</span>)</button>
+        </div>
+
+        <div class="fav-panel" id="favPanel">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+            <strong style="font-size:0.92rem; color:var(--gold-deep);">Kaydettiğin Motivasyon Sözleri</strong>
+            <button class="remove-btn" id="closeFavsBtn">Kapat</button>
+          </div>
+          <ul class="fav-list" id="favList"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ruh Hâli + Bugünün Küçük Hedefleri -->
+    <section class="block two-col">
+      <div class="card">
+        <div class="card-header">
+          <h2>Bugün Nasıl Hissediyorsun?</h2>
+          <span class="meta-tag">Ruh Hâli</span>
+        </div>
+
+        <div class="mood-grid" id="moodGrid">
+          <button class="mood-btn" data-mood="Mutluluk">Mutluluk</button>
+          <button class="mood-btn" data-mood="Yorgunluk">Yorgunluk</button>
+          <button class="mood-btn" data-mood="Kaygı">Kaygı</button>
+          <button class="mood-btn" data-mood="Huzur">Huzur</button>
+          <button class="mood-btn" data-mood="Mutsuzluk">Mutsuzluk</button>
+          <button class="mood-btn" data-mood="Sakin">Sakin</button>
+          <button class="mood-btn" data-mood="Umutlu">Umutlu</button>
+          <button class="mood-btn" data-mood="Düşünceli">Düşünceli</button>
+        </div>
+
+        <div class="mood-reply" id="moodReply">
+          Bugün içindeki duyguya kulak ver. Bir seçeneğe dokunduğunda sana eşlik edecek kısa bir mesaj burada görünecek.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Bugünün Küçük Hedefleri</h2>
+          <span class="meta-tag" id="goalProgressTag">0 / 3 Tamamlandı</span>
+        </div>
+
+        <div class="goal-list" id="goalList">
+          <div class="goal-item" data-index="0">
+            <input type="checkbox" aria-label="1. hedef tamamlandı" />
+            <input type="text" class="goal-input" placeholder="1. küçük hedefini yaz..." />
+          </div>
+          <div class="goal-item" data-index="1">
+            <input type="checkbox" aria-label="2. hedef tamamlandı" />
+            <input type="text" class="goal-input" placeholder="2. küçük hedefini yaz..." />
+          </div>
+          <div class="goal-item" data-index="2">
+            <input type="checkbox" aria-label="3. hedef tamamlandı" />
+            <input type="text" class="goal-input" placeholder="3. küçük hedefini yaz..." />
+          </div>
+        </div>
+
+        <div class="goal-footer">
+          <span>Büyük hedefler küçük adımlarla şekillenir.</span>
+          <button class="remove-btn" id="clearGoalsBtn">Temizle</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bağımsız Geniş Nefes Egzersizi Alanı: Kendine Bir Mola -->
+    <section id="kendine-bir-mola" class="block">
+      <div class="break-card">
+        <div class="card-header">
+          <h2>Kendine Bir Mola</h2>
+          <span class="meta-tag">Nefes Alanı • 01:00</span>
+        </div>
+
+        <div class="break-layout">
+          <div class="ring-column">
+            <div class="breath-stage">
+              <div class="breath-halo" id="breathHalo"></div>
+              <div class="breath-core" id="breathCore">
+                <span class="breath-phase" id="breathPhase">Hazır</span>
+                <span class="breath-hint" id="breathHint">Huzurlu bir nefes</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="breath-status-panel">
+            <p style="color:var(--text-muted); font-size:0.95rem;">
+              Omuzlarını gevşet ve yalnızca nefesinin akışına eşlik et. Işık halkası genişlerken nefes al, dinginlikte tut ve yavaşça bırak.
+            </p>
+
+            <div class="fixed-timers">
+              <div class="timer-box">
+                <span class="timer-label">Kalan Süre</span>
+                <span class="timer-value" id="breathTotalTimer">01:00</span>
+              </div>
+              <div class="timer-box">
+                <span class="timer-label">Adım Saniyesi</span>
+                <span class="timer-value" id="breathStepSec">4 sn</span>
+              </div>
+            </div>
+
+            <div class="rhythm-steps">
+              <span class="rhythm-pill">4 sn Nefes Al</span>
+              <span class="rhythm-pill">4 sn Tut</span>
+              <span class="rhythm-pill">4 sn Ver</span>
+            </div>
+
+            <div class="btn-row">
+              <button class="btn btn-primary" id="breathStartBtn">Egzersizi Başlat</button>
+              <button class="btn btn-outline" id="breathResetBtn">Sıfırla</button>
+            </div>
+
+            <div class="completion-banner" id="breathCompleteBox">
+              <strong>Bu kısa mola tamamlandı.</strong>
+              Kendine ayırdığın bu bir dakikalık durak için teşekkür et; şimdi güne çok daha sakin ve berrak bir zihinle devam edebilirsin.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Günün Kendine Sorusu -->
+    <section class="block">
+      <div class="card">
+        <div class="card-header">
+          <h2>Günün Kendine Sorusu</h2>
+          <span class="meta-tag">Öz Değerlendirme</span>
+        </div>
+
+        <div class="question-box">
+          <p class="question-text" id="dailyQuestionText">
+            Bugün kendime en nazik davrandığım an hangisiydi?
           </p>
         </div>
+
+        <input type="text" class="soft-input" id="questionAnswerInput" placeholder="Cevabını buraya kısaca bırakabilirsin..." />
+
+        <div class="btn-row" style="margin-top:14px;">
+          <button class="btn btn-outline" id="nextQuestionBtn">Başka Soru</button>
+          <button class="btn btn-outline" id="saveQuestionNoteBtn">Notlara Aktar</button>
+        </div>
       </div>
     </section>
 
+    <!-- İçini Dök & Günlüğün -->
+    <section id="icini-dok" class="block">
+      <div class="card">
+        <div class="card-header">
+          <h2>İçini Dök & Günlüğün</h2>
+          <span class="meta-tag">Kişisel Alanın</span>
+        </div>
+
+        <p style="color:var(--text-muted); font-size:0.94rem; margin-bottom:14px;">
+          Bugün omuzlarında ne taşıyorsun, seni ne yordu ya da neye şükrediyorsun? Buraya kimseye açıklama yapmak zorunda olmadan içinden geçenleri bırakabilirsin.
+        </p>
+
+        <div class="mode-switch" role="tablist">
+          <button class="mode-tab active" data-mode="Kendime Not">Kendime Not</button>
+          <button class="mode-tab" data-mode="Kendime Mektup">Kendime Mektup</button>
+        </div>
+
+        <textarea id="journalTextarea" placeholder="Bugün içimden geçenler..."></textarea>
+
+        <div class="privacy-note">
+          Notların yalnızca senin cihazında (tarayıcında) saklanır; dışarıya gönderilmez.
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" id="saveJournalBtn">Bugünü Kaydet</button>
+          <button class="btn btn-outline" id="clearJournalBtn">Alanı Temizle</button>
+        </div>
+
+        <div class="saved-entries" id="savedEntriesSection">
+          <h3>Kendime Notlar & Geçmiş Yazılar</h3>
+          <div class="entry-list" id="entryList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Yazar Hakkında -->
+    <section id="yazar" class="block">
+      <div class="card author-box">
+        <div class="card-header">
+          <h2>Yazar Hakkında</h2>
+          <span class="meta-tag">Sosyal Hizmet</span>
+        </div>
+        <h3 style="font-size:1.5rem;">Nihal ÇELİK</h3>
+        <div class="author-role">Hazırlayan & Yazar • İstanbul Sabahattin Zaim Üniversitesi • Sosyal Hizmet Bölümü 2. Sınıf Öğrencisi</div>
+        <p style="color:var(--text-muted); font-size:0.95rem;">
+          İnsanların duyulmaya, anlaşılmaya ve bazen sadece yargılanmadan içini dökmeye ihtiyaç duyduğuna inanıyorum. Sosyal hizmet eğitimimle birlikte insan odaklı, iyileştirici ve umut veren küçük dokunuşları bu sayfada bir araya getiriyorum.
+        </p>
+      </div>
+    </section>
   </main>
 
   <footer>
-    © 2026 <span>Nihal ÇELİK</span> • İstanbul Sabahattin Zaim Üniversitesi Sosyal Hizmet Bölümü
+    © 2026 Nihal ÇELİK • İstanbul Sabahattin Zaim Üniversitesi Sosyal Hizmet Bölümü
   </footer>
 
-  <script>
-    const bugun = new Date();
-    const tarihSecenekleri = { day: 'numeric', month: 'long', year: 'numeric', weekday: 'long' };
-    document.getElementById('todayDate').textContent = bugun.toLocaleDateString('tr-TR', tarihSecenekleri);
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    const motivasyonlar = [
+  <script>
+    // Düşük yoğunluklu altın ışık parçacıkları oluşturma
+    (function createSparkles() {
+      const layer = document.getElementById("sparklesLayer");
+      if (!layer) return;
+      const count = 18;
+      for (let i = 0; i < count; i++) {
+        const dot = document.createElement("span");
+        dot.className = "sparkle";
+        const size = (3.5 + (i % 4) * 1.4).toFixed(1) + "px";
+        const left = ((i * 19 + 7) % 94) + "%";
+        const top = ((i * 27 + 11) % 88) + "%";
+        const dur = (13 + (i % 6) * 2.5) + "s";
+        const delay = ((i % 7) * -2.2) + "s";
+        const peak = (0.32 + (i % 3) * 0.14).toFixed(2);
+        const driftX = ((i % 2 === 0 ? 1 : -1) * (8 + (i % 4) * 4)) + "px";
+
+        dot.style.setProperty("--size", size);
+        dot.style.left = left;
+        dot.style.top = top;
+        dot.style.setProperty("--dur", dur);
+        dot.style.setProperty("--delay", delay);
+        dot.style.setProperty("--peak", peak);
+        dot.style.setProperty("--drift-x", driftX);
+        layer.appendChild(dot);
+      }
+    })();
+
+    // Kart ve bölüm görünürlük animasyonu
+    (function initScrollReveal() {
+      const blocks = document.querySelectorAll("section.block");
+      if (!("IntersectionObserver" in window)) {
+        blocks.forEach(b => b.classList.add("visible"));
+        return;
+      }
+      const observer = new IntersectionObserver(
+        entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+      );
+      blocks.forEach(b => observer.observe(b));
+      // İlk ekrandakileri hemen görünür yap
+      requestAnimationFrame(() => {
+        blocks.forEach(b => {
+          const rect = b.getBoundingClientRect();
+          if (rect.top < window.innerHeight * 0.95) {
+            b.classList.add("visible");
+          }
+        });
+      });
+    })();
+
+    const MOTIVATIONS = [
       {
-        tema: "Kendine Şefkat",
-        mesaj: "Her şeyi aynı gün çözmek zorunda değilsin. Bugün sadece elinden gelen kadarını yapmak ve dinlenmeye izin vermek de ilerlemenin bir parçasıdır.",
-        adim: "5 dakika ekranlardan uzaklaş ve derin bir nefes alıp omuzlarını gevşet."
+        id: "q1",
+        category: "Yeni Başlangıçlar",
+        title: "Küçük Başlangıçlar",
+        text: "Gözünde büyüyen işler çoğu zaman tek seferde bitirilmesi gerekmediği için ağırdır. Bugün sadece ilk 10 dakikalık adımı atman yeterli.",
+        step: "Ertelediğin tek bir işi seç ve sadece ilk küçük parçasını tamamla."
       },
       {
-        tema: "Küçük Başlangıçlar",
-        mesaj: "Gözünde büyüyen işler çoğu zaman tek seferde bitirilmesi gerekmediği için ağırdır. Bugün sadece ilk 10 dakikalık adımı atman yeterli.",
-        adim: "Ertelediğin tek bir işi seç ve sadece ilk küçük parçasını tamamla."
+        id: "q2",
+        category: "Öz Güven",
+        title: "Kendi Sesine Güven",
+        text: "Her şeyi kusursuz bilmek zorunda değilsin; öğrenmeye ve denemeye açık olman seni zaten ileri taşıyor.",
+        step: "Bugün kendini küçümseyen bir cümle yerine yapabildiğin bir şeyi not al."
       },
       {
-        tema: "Duygularına Alan Açmak",
-        mesaj: "Bugün kendini enerjik hissetmiyorsan bu zayıflık değil, insani bir durumdur. Duygularını bastırmak yerine onlara nazikçe yer aç.",
-        adim: "Aşağıdaki günlük alanına şu an hissettiğin tek bir duyguyu dürüstçe yaz."
+        id: "q3",
+        category: "Başarı",
+        title: "İstikrarın Gücü",
+        text: "Büyük sonuçlar nadiren tek bir sıçramayla gelir; çoğu zaman sıradan günlerde atılan küçük adımların birikimidir.",
+        step: "Bugünkü öncelik listenden en önemli tek maddeyi belirle ve odağını onda tut."
       },
       {
-        tema: "Kendi Hızın",
-        mesaj: "Başkalarının temposu senin ölçün değil. Kendi yolunda, kendi ritminle attığın her adım seni olman gereken yere yaklaştırıyor.",
-        adim: "Bugün kendini başkalarıyla kıyasladığın bir düşünceyi fark et ve nazikçe bırak."
+        id: "q4",
+        category: "Sabır",
+        title: "Kendi Ritminde Büyümek",
+        text: "Her mevsimin meyvesi aynı gün olgunlaşmaz. Kendi hızına saygı duymak yavaşlamak değil, tükenmemektir.",
+        step: "Acele ettiğin bir konuda iki dakika durup derin bir nefes al."
       },
       {
-        tema: "Bugünün Değeri",
-        mesaj: "Dünün keşkeleri ya da yarının belirsizlikleri yerine şu an elinde olan tek zaman dilimine odaklan: bugün hâlâ yeni bir sayfa açabilirsin.",
-        adim: "Bugün seni gülümseten veya iyi hissettiren küçücük bir anı not et."
+        id: "q5",
+        category: "Umut",
+        title: "Karanlıktan Sonraki Işık",
+        text: "Bugün biraz ağır geçtiyse bu yarının da aynı geçeceği anlamına gelmez. Küçük bir umut kıvılcımı bile yön değiştirebilir.",
+        step: "Bugün seni az da olsa gülümseten veya şükrettiren tek bir ayrıntı bul."
       },
       {
-        tema: "İçsel Dayanıklılık",
-        mesaj: "Daha önce geçmez sandığın pek çok zorlu günün içinden geçip bugüne geldin. İçindeki o sessiz güç hâlâ seninle.",
-        adim: "Kendine bugün teşekkür etmek istediğin bir özelliğini hatırlat."
+        id: "q6",
+        category: "Öz Güven",
+        title: "Sınırlarını Korumak",
+        text: "Kendine ayırdığın zaman ve enerji bencillik değil, başkalarına da sağlıklı var olabilmenin temelidir.",
+        step: "Bugün 'hayır' diyebileceğin ya da erteleyebileceğin gereksiz bir yükü bırak."
       },
       {
-        tema: "Sınır Koyabilmek",
-        mesaj: "Herkese yetişmeye çalışırken kendini en sona bırakma. Bugün kendi enerjini korumak için hayır diyebilmek en sağlıklı tercih olabilir.",
-        adim: "Bugün sadece kendin için ayıracağın 20 dakikalık bir zaman dilimi belirle."
+        id: "q7",
+        category: "Başarı",
+        title: "Tamamlanan Küçük Şeyler",
+        text: "Kusursuz bir plan yerine tamamlanmış sade bir adım her zaman daha değerlidir.",
+        step: "Yarım kalmış bir notu, mesajı veya sayfayı bugün bitir."
+      },
+      {
+        id: "q8",
+        category: "Sabır",
+        title: "Belirsizliğe Rağmen Yürümek",
+        text: "Yolun tamamını görmeden de bir sonraki adımı atabilirsin; netlik çoğu zaman yolda oluşur.",
+        step: "Kontrol edemediğin şeyleri bir kenara bırakıp sadece bugün elinde olana odaklan."
+      },
+      {
+        id: "q9",
+        category: "Umut",
+        title: "Yeniden Nefes Almak",
+        text: "Düştüğün ya da yorulduğun yer senin sonun değil; dinlenip yeniden toparlanabileceğin bir durak.",
+        step: "Kendine bir bardak su ya da sıcak bir içecek hazırla ve ekranlardan beş dakika uzaklaş."
+      },
+      {
+        id: "q10",
+        category: "Yeni Başlangıçlar",
+        title: "Temiz Bir Sayfa",
+        text: "Günün ortasında veya akşamında bile kendine yeni bir başlangıç izni verebilirsin.",
+        step: "Bugünü sıfırdan başlatacak tek bir iyi alışkanlık seç."
       }
     ];
 
-    let aktifIndex = bugun.getDate() % motivasyonlar.length;
+    const MOOD_MESSAGES = {
+      "Mutluluk": "Bu güzel hissin tadını çıkar; seni neyin mutlu ettiğini aklında ya da notlarında sakla ki zor günlerde hatırlayabilesin.",
+      "Yorgunluk": "Yorulmuş olman çok doğal. Kendine yüklenmek yerine bugün tempoyu biraz düşürmeye ve dinlenmeye izin ver.",
+      "Kaygı": "Zihnin geleceğe fazla koşuyor olabilir. Şu an bulunduğun odaya, ayaklarının yere basışına ve nefesine dön.",
+      "Huzur": "İçindeki bu sakinliği korumak harika. Bu dingin anı acele etmeden birkaç saniye daha yanında tut.",
+      "Mutsuzluk": "Bugün biraz buruk veya ağır hissediyorsan kendini hemen toparlamak zorunda değilsin. Duyguna eşlik etmen yeterli.",
+      "Sakin": "Sakinlik büyük bir güçtür. Gürültüden uzak bu dengeyi koruyarak günün adımlarını atabilirsin.",
+      "Umutlu": "İçindeki bu umut ışığı kıymetli. Küçük bir adımla onu bugünün gerçeğine bağlayabilirsin.",
+      "Düşünceli": "Düşünmek derinleşmektir; yeter ki kendini suçlayan bir döngüye dönüşmesin. İstersen satırlara dökerek hafifletebilirsin."
+    };
 
-    function motivasyonuGoster(index) {
-      const secilen = motivasyonlar[index];
-      document.getElementById('motivationTheme').textContent = secilen.tema;
-      document.getElementById('motivationText').textContent = secilen.mesaj;
-      document.getElementById('motivationStep').textContent = secilen.adim;
+    const DAILY_QUESTIONS = [
+      "Bugün kendime en nazik davrandığım an hangisiydi?",
+      "Şu an zihnimde en çok yer kaplayan şey ne ve hangisi gerçekten kontrolümde?",
+      "Bugün hangi küçük şeyi başardığım için kendimle gurur duyabilirim?",
+      "Son günlerde 'yetişmem lazım' diyerek ihmal ettiğim ihtiyacım hangisi?",
+      "Bugün yaşadığım bir olayı bir yıl sonra hatırlasam nasıl değerlendirirdim?"
+    ];
+
+    const STORAGE_KEYS = {
+      favs: "bg_motivasyon_favs_v1",
+      mood: "bg_motivasyon_mood_v1",
+      goals: "bg_motivasyon_goals_v1",
+      entries: "bg_motivasyon_entries_v1",
+      qAnswer: "bg_motivasyon_qanswer_v1"
+    };
+
+    const now = new Date();
+    const trDate = now.toLocaleDateString("tr-TR", {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+      weekday: "long"
+    });
+    document.getElementById("todayDateLabel").textContent = trDate;
+
+    const toastEl = document.getElementById("toast");
+    let toastTimer;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2500);
     }
 
-    function yeniMotivasyonGetir() {
-      let yeniIndex;
-      do {
-        yeniIndex = Math.floor(Math.random() * motivasyonlar.length);
-      } while (yeniIndex === aktifIndex && motivasyonlar.length > 1);
-      aktifIndex = yeniIndex;
-      motivasyonuGoster(aktifIndex);
+    // Motivasyon & Yumuşak Geçiş
+    let selectedCategory = "Tümü";
+    let currentQuote = MOTIVATIONS[0];
+    let favorites = JSON.parse(localStorage.getItem(STORAGE_KEYS.favs) || "[]");
+    let quoteSwapTimer = null;
+
+    const quoteContentEl = document.getElementById("quoteContent");
+    const quoteCategoryEl = document.getElementById("quoteCategory");
+    const quoteTitleEl = document.getElementById("quoteTitle");
+    const quoteTextEl = document.getElementById("quoteText");
+    const quoteStepEl = document.getElementById("quoteStep");
+    const favToggleBtn = document.getElementById("favToggleBtn");
+    const favCountEl = document.getElementById("favCount");
+    const favListEl = document.getElementById("favList");
+    const favPanelEl = document.getElementById("favPanel");
+
+    function getFilteredQuotes() {
+      if (selectedCategory === "Tümü") return MOTIVATIONS;
+      return MOTIVATIONS.filter(item => item.category === selectedCategory);
     }
 
-    motivasyonuGoster(aktifIndex);
+    function applyQuoteFields(quote) {
+      currentQuote = quote;
+      quoteCategoryEl.textContent = quote.category.toLocaleUpperCase("tr-TR");
+      quoteTitleEl.textContent = quote.title;
+      quoteTextEl.textContent = quote.text;
+      quoteStepEl.innerHTML = `<strong>Bugün için küçük bir adım:</strong> ${quote.step}`;
+      updateFavButtonState();
+    }
 
-    let seciliDuygu = "Sakin";
-    const moodButtons = document.querySelectorAll('.mood-btn');
-    moodButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        moodButtons.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        seciliDuygu = btn.getAttribute('data-mood');
+    function renderQuote(quote, smooth = false) {
+      if (!smooth) {
+        applyQuoteFields(quote);
+        return;
+      }
+      clearTimeout(quoteSwapTimer);
+      quoteContentEl.classList.add("fading");
+      quoteSwapTimer = setTimeout(() => {
+        applyQuoteFields(quote);
+        quoteContentEl.classList.remove("fading");
+      }, 210);
+    }
+
+    function pickRandomQuote() {
+      const pool = getFilteredQuotes();
+      if (!pool.length) return;
+      const candidates = pool.length > 1 ? pool.filter(q => q.id !== currentQuote.id) : pool;
+      const next = candidates[Math.floor(Math.random() * candidates.length)];
+      renderQuote(next, true);
+    }
+
+    function isFavorited(id) {
+      return favorites.some(f => f.id === id);
+    }
+
+    function updateFavButtonState() {
+      favCountEl.textContent = favorites.length;
+      if (isFavorited(currentQuote.id)) {
+        favToggleBtn.textContent = "♥ Favorilerde";
+        favToggleBtn.classList.add("saved");
+      } else {
+        favToggleBtn.textContent = "♡ Favorilere Ekle";
+        favToggleBtn.classList.remove("saved");
+      }
+      renderFavoritesList();
+    }
+
+    function renderFavoritesList() {
+      if (!favorites.length) {
+        favListEl.innerHTML = `<li class="fav-item" style="color:var(--text-muted);">Henüz favori söz eklemedin. Beğendiğin motivasyon sözlerinde "Favorilere Ekle" butonunu kullanabilirsin.</li>`;
+        return;
+      }
+      favListEl.innerHTML = favorites.map(item => `
+        <li class="fav-item">
+          <div>
+            <div style="font-size:0.74rem; color:var(--gold-deep); font-weight:600;">${item.category} • ${item.title}</div>
+            <div style="margin-top:3px;">${item.text}</div>
+          </div>
+          <button class="remove-btn" data-remove-fav="${item.id}" title="Favorilerden çıkar">Kaldır</button>
+        </li>
+      `).join("");
+
+      favListEl.querySelectorAll("[data-remove-fav]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-remove-fav");
+          favorites = favorites.filter(f => f.id !== id);
+          localStorage.setItem(STORAGE_KEYS.favs, JSON.stringify(favorites));
+          updateFavButtonState();
+          showToast("Favorilerden kaldırıldı.");
+        });
+      });
+    }
+
+    document.querySelectorAll("#categoryChips .chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll("#categoryChips .chip").forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        selectedCategory = chip.getAttribute("data-cat");
+        pickRandomQuote();
       });
     });
 
-    function gunlukleriYukle() {
-      const kayitlar = JSON.parse(localStorage.getItem('nihal_gunluk_kayitlari') || '[]');
-      const listeAlani = document.getElementById('savedEntries');
-      listeAlani.innerHTML = '';
+    document.getElementById("newQuoteBtn").addEventListener("click", pickRandomQuote);
 
-      kayitlar.forEach((kayit, idx) => {
-        const div = document.createElement('div');
-        div.className = 'entry-item';
-        div.innerHTML = `
-          <div class="entry-meta">
-            <span>${kayit.tarih} • Ruh Hali: ${kayit.duygu}</span>
-            <button class="delete-entry" onclick="gunlukSil(${idx})">Sil</button>
-          </div>
-          <div class="entry-content"></div>
-        `;
-        div.querySelector('.entry-content').textContent = kayit.metin;
-        listeAlani.appendChild(div);
+    favToggleBtn.addEventListener("click", () => {
+      if (isFavorited(currentQuote.id)) {
+        favorites = favorites.filter(f => f.id !== currentQuote.id);
+        showToast("Favorilerden çıkarıldı.");
+      } else {
+        favorites.unshift(currentQuote);
+        showToast("Favorilere eklendi.");
+      }
+      localStorage.setItem(STORAGE_KEYS.favs, JSON.stringify(favorites));
+      updateFavButtonState();
+    });
+
+    document.getElementById("openFavsBtn").addEventListener("click", () => {
+      favPanelEl.classList.toggle("open");
+    });
+
+    document.getElementById("closeFavsBtn").addEventListener("click", () => {
+      favPanelEl.classList.remove("open");
+    });
+
+    // Ruh Hâli
+    let selectedMood = localStorage.getItem(STORAGE_KEYS.mood) || "";
+    const moodReplyEl = document.getElementById("moodReply");
+
+    function applyMood(mood) {
+      selectedMood = mood;
+      localStorage.setItem(STORAGE_KEYS.mood, mood);
+      document.querySelectorAll("#moodGrid .mood-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-mood") === mood);
       });
+      if (mood && MOOD_MESSAGES[mood]) {
+        moodReplyEl.innerHTML = `<strong style="color:var(--gold-deep);">${mood}:</strong> ${MOOD_MESSAGES[mood]}`;
+      }
     }
 
-    function gunlukKaydet() {
-      const input = document.getElementById('journalInput');
-      const metin = input.value.trim();
-      if (!metin) {
-        alert('Kaydetmeden önce birkaç cümle yazabilirsin.');
+    document.querySelectorAll("#moodGrid .mood-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const mood = btn.getAttribute("data-mood");
+        applyMood(mood);
+        showToast(`Ruh hâlin "${mood}" olarak güncellendi.`);
+      });
+    });
+
+    if (selectedMood) applyMood(selectedMood);
+
+    // Bugünün Küçük Hedefleri
+    let goals = JSON.parse(localStorage.getItem(STORAGE_KEYS.goals) || JSON.stringify([
+      { text: "", done: false },
+      { text: "", done: false },
+      { text: "", done: false }
+    ]));
+
+    const goalRows = document.querySelectorAll("#goalList .goal-item");
+    const goalProgressTag = document.getElementById("goalProgressTag");
+
+    function updateGoalUI() {
+      let doneCount = 0;
+      goalRows.forEach((row, idx) => {
+        const cb = row.querySelector('input[type="checkbox"]');
+        const inp = row.querySelector('input[type="text"]');
+        cb.checked = Boolean(goals[idx]?.done);
+        inp.value = goals[idx]?.text || "";
+        row.classList.toggle("done", cb.checked);
+        if (cb.checked) doneCount++;
+      });
+      goalProgressTag.textContent = `${doneCount} / 3 Tamamlandı`;
+      localStorage.setItem(STORAGE_KEYS.goals, JSON.stringify(goals));
+    }
+
+    goalRows.forEach((row, idx) => {
+      const cb = row.querySelector('input[type="checkbox"]');
+      const inp = row.querySelector('input[type="text"]');
+      cb.addEventListener("change", () => {
+        goals[idx].done = cb.checked;
+        updateGoalUI();
+      });
+      inp.addEventListener("input", () => {
+        goals[idx].text = inp.value;
+        updateGoalUI();
+      });
+    });
+
+    document.getElementById("clearGoalsBtn").addEventListener("click", () => {
+      goals = [
+        { text: "", done: false },
+        { text: "", done: false },
+        { text: "", done: false }
+      ];
+      updateGoalUI();
+      showToast("Hedefler temizlendi.");
+    });
+
+    updateGoalUI();
+
+    // Kendine Bir Mola — Nefes Egzersizi (Sabit sayaçlar + ışık halkası + bitiş mesajı)
+    const breathCore = document.getElementById("breathCore");
+    const breathHalo = document.getElementById("breathHalo");
+    const breathPhase = document.getElementById("breathPhase");
+    const breathHint = document.getElementById("breathHint");
+    const breathTotalTimer = document.getElementById("breathTotalTimer");
+    const breathStepSec = document.getElementById("breathStepSec");
+    const breathStartBtn = document.getElementById("breathStartBtn");
+    const breathResetBtn = document.getElementById("breathResetBtn");
+    const breathCompleteBox = document.getElementById("breathCompleteBox");
+
+    let breathInterval = null;
+    let breathRunning = false;
+    let totalSecondsLeft = 60;
+    let cycleTick = 0;
+
+    function formatClock(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function setRingState(stateClass) {
+      breathCore.classList.remove("inhale", "hold", "exhale");
+      breathHalo.classList.remove("inhale", "hold", "exhale");
+      if (stateClass) {
+        breathCore.classList.add(stateClass);
+        breathHalo.classList.add(stateClass);
+      }
+    }
+
+    function applyBreathPhase() {
+      const mod = cycleTick % 12;
+      if (mod < 4) {
+        breathPhase.textContent = "Nefes Al";
+        breathHint.textContent = "Halka yavaşça genişliyor";
+        breathStepSec.textContent = `${4 - mod} sn`;
+        setRingState("inhale");
+      } else if (mod < 8) {
+        breathPhase.textContent = "Tut";
+        breathHint.textContent = "Sakinlikte kal";
+        breathStepSec.textContent = `${8 - mod} sn`;
+        setRingState("hold");
+      } else {
+        breathPhase.textContent = "Nefes Ver";
+        breathHint.textContent = "Omuzlarını gevşet";
+        breathStepSec.textContent = `${12 - mod} sn`;
+        setRingState("exhale");
+      }
+      breathTotalTimer.textContent = formatClock(totalSecondsLeft);
+    }
+
+    function stopBreathing(completed = false) {
+      clearInterval(breathInterval);
+      breathInterval = null;
+      breathRunning = false;
+      breathStartBtn.textContent = "Egzersizi Başlat";
+      setRingState("");
+      if (completed) {
+        breathPhase.textContent = "Tamamlandı";
+        breathHint.textContent = "Güzel bir mola oldu";
+        breathStepSec.textContent = "0 sn";
+        breathCompleteBox.classList.add("show");
+        showToast("Kendine bir mola egzersizi tamamlandı.");
+      }
+    }
+
+    function resetBreathing() {
+      stopBreathing(false);
+      totalSecondsLeft = 60;
+      cycleTick = 0;
+      breathPhase.textContent = "Hazır";
+      breathHint.textContent = "Huzurlu bir nefes";
+      breathTotalTimer.textContent = "01:00";
+      breathStepSec.textContent = "4 sn";
+      breathCompleteBox.classList.remove("show");
+    }
+
+    breathStartBtn.addEventListener("click", () => {
+      if (breathRunning) {
+        stopBreathing(false);
+        breathPhase.textContent = "Duraklatıldı";
+        breathHint.textContent = "Dilediğinde sürdürebilirsin";
         return;
       }
+      breathCompleteBox.classList.remove("show");
+      if (totalSecondsLeft <= 0) {
+        totalSecondsLeft = 60;
+        cycleTick = 0;
+      }
+      breathRunning = true;
+      breathStartBtn.textContent = "Duraklat";
+      applyBreathPhase();
 
-      const kayitlar = JSON.parse(localStorage.getItem('nihal_gunluk_kayitlari') || '[]');
-      const simdi = new Date().toLocaleDateString('tr-TR', {
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit'
+      breathInterval = setInterval(() => {
+        totalSecondsLeft--;
+        cycleTick++;
+        if (totalSecondsLeft <= 0) {
+          breathTotalTimer.textContent = "00:00";
+          stopBreathing(true);
+          return;
+        }
+        applyBreathPhase();
+      }, 1000);
+    });
+
+    breathResetBtn.addEventListener("click", resetBreathing);
+
+    // Günün Kendine Sorusu
+    const dayIndex = (now.getFullYear() * 366 + now.getMonth() * 31 + now.getDate()) % DAILY_QUESTIONS.length;
+    let currentQuestionIndex = dayIndex;
+    const dailyQuestionText = document.getElementById("dailyQuestionText");
+    const questionAnswerInput = document.getElementById("questionAnswerInput");
+
+    dailyQuestionText.textContent = DAILY_QUESTIONS[currentQuestionIndex];
+    questionAnswerInput.value = localStorage.getItem(STORAGE_KEYS.qAnswer) || "";
+
+    questionAnswerInput.addEventListener("input", () => {
+      localStorage.setItem(STORAGE_KEYS.qAnswer, questionAnswerInput.value);
+    });
+
+    document.getElementById("nextQuestionBtn").addEventListener("click", () => {
+      currentQuestionIndex = (currentQuestionIndex + 1) % DAILY_QUESTIONS.length;
+      dailyQuestionText.textContent = DAILY_QUESTIONS[currentQuestionIndex];
+    });
+
+    document.getElementById("saveQuestionNoteBtn").addEventListener("click", () => {
+      const q = dailyQuestionText.textContent.trim();
+      const ans = questionAnswerInput.value.trim();
+      const combined = ans ? `Soru: ${q}\nCevabım: ${ans}` : `Soru: ${q}`;
+      journalTextarea.value = journalTextarea.value
+        ? `${journalTextarea.value.trim()}\n\n${combined}`
+        : combined;
+      document.getElementById("icini-dok").scrollIntoView({ behavior: "smooth" });
+      showToast("Günün sorusu not alanına aktarıldı.");
+    });
+
+    // Kendime Notlar & Mektup
+    let entryMode = "Kendime Not";
+    let entries = JSON.parse(localStorage.getItem(STORAGE_KEYS.entries) || "[]");
+    const journalTextarea = document.getElementById("journalTextarea");
+    const entryListEl = document.getElementById("entryList");
+
+    document.querySelectorAll(".mode-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".mode-tab").forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        entryMode = tab.getAttribute("data-mode");
+        journalTextarea.placeholder = entryMode === "Kendime Mektup"
+          ? "Gelecekteki kendine ya da bugünkü sana bir mektup yaz..."
+          : "Bugün içimden geçenler...";
       });
+    });
 
-      kayitlar.unshift({
-        tarih: simdi,
-        duygu: seciliDuygu,
-        metin: metin
+    function renderEntries() {
+      if (!entries.length) {
+        entryListEl.innerHTML = `<div class="entry-card" style="color:var(--text-muted); font-size:0.9rem;">Henüz kaydedilmiş bir not veya mektup yok. İlk satırını yukarıya yazıp "Bugünü Kaydet" diyebilirsin.</div>`;
+        return;
+      }
+      entryListEl.innerHTML = entries.map(entry => `
+        <article class="entry-card">
+          <div class="entry-top">
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              <span class="entry-pill">${entry.type}</span>
+              ${entry.mood ? `<span class="entry-pill">${entry.mood}</span>` : ""}
+              <span>${entry.date}</span>
+            </div>
+            <button class="remove-btn" data-delete-entry="${entry.id}">Sil</button>
+          </div>
+          <div class="entry-body">${escapeHtml(entry.text)}</div>
+        </article>
+      `).join("");
+
+      entryListEl.querySelectorAll("[data-delete-entry]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-delete-entry");
+          entries = entries.filter(e => String(e.id) !== String(id));
+          localStorage.setItem(STORAGE_KEYS.entries, JSON.stringify(entries));
+          renderEntries();
+          showToast("Kayıt silindi.");
+        });
       });
-
-      localStorage.setItem('nihal_gunluk_kayitlari', JSON.stringify(kayitlar));
-      input.value = '';
-      gunlukleriYukle();
     }
 
-    function gunlukSil(index) {
-      const kayitlar = JSON.parse(localStorage.getItem('nihal_gunluk_kayitlari') || '[]');
-      kayitlar.splice(index, 1);
-      localStorage.setItem('nihal_gunluk_kayitlari', JSON.stringify(kayitlar));
-      gunlukleriYukle();
+    function escapeHtml(str) {
+      return str
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#39;");
     }
 
-    gunlukleriYukle();
+    document.getElementById("saveJournalBtn").addEventListener("click", () => {
+      const text = journalTextarea.value.trim();
+      if (!text) {
+        showToast("Önce yazmak istediğin birkaç satır ekle.");
+        return;
+      }
+      const newEntry = {
+        id: Date.now(),
+        type: entryMode,
+        mood: selectedMood,
+        date: new Date().toLocaleString("tr-TR", {
+          day: "numeric",
+          month: "long",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit"
+        }),
+        text
+      };
+      entries.unshift(newEntry);
+      localStorage.setItem(STORAGE_KEYS.entries, JSON.stringify(entries));
+      journalTextarea.value = "";
+      renderEntries();
+      showToast(`${entryMode} kaydedildi.`);
+    });
+
+    document.getElementById("clearJournalBtn").addEventListener("click", () => {
+      journalTextarea.value = "";
+    });
+
+    renderQuote(currentQuote, false);
+    updateFavButtonState();
+    renderEntries();
   </script>
 </body>
 </html>
