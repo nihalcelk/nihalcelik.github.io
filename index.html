@@ -90,6 +90,7 @@
     nav {
       display: flex;
       gap: 24px;
+      flex-wrap: wrap;
     }
 
     nav a {
@@ -131,7 +132,7 @@
     /* Karşılama Alanı */
     .hero {
       text-align: center;
-      margin-bottom: 44px;
+      margin-bottom: 36px;
     }
 
     .hero-eyebrow {
@@ -162,6 +163,95 @@
       margin: 0 auto;
       color: var(--text-muted);
       font-size: 0.98rem;
+    }
+
+    /* Scroll ile Hareket Eden Kelime Sahnesi */
+    .scroll-section {
+      position: relative;
+      height: 155vh;
+      margin-bottom: 36px;
+    }
+
+    .scroll-sticky {
+      position: sticky;
+      top: 76px;
+      height: calc(100vh - 96px);
+      min-height: 360px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--gold-light);
+      border-radius: 18px;
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 28px 20px;
+      text-align: center;
+    }
+
+    .scroll-kicker {
+      font-size: 0.76rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .word-ribbon {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      white-space: nowrap;
+      will-change: transform;
+      margin-bottom: 24px;
+    }
+
+    .word-pill {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.5rem, 3.2vw, 2.35rem);
+      font-weight: 600;
+      color: var(--text-anthracite);
+      background: linear-gradient(145deg, #FFFFFF, #F7F4ED);
+      border: 1px solid var(--gold-light);
+      border-radius: 999px;
+      padding: 6px 20px;
+      box-shadow: 0 6px 18px rgba(38, 40, 42, 0.04);
+    }
+
+    .word-pill.accent {
+      color: var(--gold-dark);
+      border-color: var(--gold-primary);
+      background-color: var(--gold-tint);
+    }
+
+    .scroll-quote {
+      max-width: 580px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.45rem, 2.8vw, 2.05rem);
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--text-anthracite);
+      opacity: 0.25;
+      transform: translateY(16px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .scroll-quote.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .scroll-quote em {
+      color: var(--gold-dark);
+      font-style: italic;
+    }
+
+    .scroll-hint {
+      margin-top: 18px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
     }
 
     /* Ortak Zarif Kart Yapısı */
@@ -457,6 +547,9 @@
         justify-content: center;
         text-align: center;
       }
+      .scroll-section {
+        height: 135vh;
+      }
     }
   </style>
 </head>
@@ -471,6 +564,7 @@
         Nihal Çelik
       </a>
       <nav>
+        <a href="#kelime-akisi">Kelime Akışı</a>
         <a href="#motivasyon">Günlük Motivasyon</a>
         <a href="#gunluk">İçini Dök</a>
         <a href="#yazar">Yazar</a>
@@ -484,6 +578,28 @@
       <span class="hero-eyebrow">Kendine Bir Mola Alanı</span>
       <h1>Bugün Kendine İyi Gel</h1>
       <p>Günün telaşı içinde durup nefes alabileceğin, günlük motivasyonunu bulabileceğin ve içinden geçenleri özgürce yazabileceğin sade bir alan.</p>
+    </section>
+
+    <!-- SCROLL İLE HAREKET EDEN KELİME SAHNESİ -->
+    <section id="kelime-akisi" class="scroll-section" aria-label="Kaydırma ile hareket eden kelime sahnesi">
+      <div class="scroll-sticky">
+        <span class="scroll-kicker">Kaydır • Dur • Hisset</span>
+
+        <div id="wordRibbon" class="word-ribbon">
+          <span class="word-pill">Nefes Al</span>
+          <span class="word-pill accent">Yavaşla</span>
+          <span class="word-pill">Şefkat</span>
+          <span class="word-pill">Küçük Adımlar</span>
+          <span class="word-pill accent">Umut</span>
+          <span class="word-pill">Yeterlisin</span>
+        </div>
+
+        <p id="scrollQuote" class="scroll-quote">
+          Her şeyi aynı gün çözmek zorunda değilsin; <em>bugün kendine nazik olman</em> bile başlı başına bir adım.
+        </p>
+
+        <p class="scroll-hint">Sayfayı aşağı kaydırdıkça kelimeler ve odak cümle seninle birlikte ilerler.</p>
+      </div>
     </section>
 
     <!-- 1. GÜNLÜK MOTİVASYON ALANI -->
@@ -561,6 +677,40 @@
   </footer>
 
   <script>
+    /* Scroll Kelime Sahnesi Mantığı */
+    const scrollSection = document.getElementById('kelime-akisi');
+    const wordRibbon = document.getElementById('wordRibbon');
+    const scrollQuote = document.getElementById('scrollQuote');
+    let scrollTicking = false;
+
+    function kelimeSahnesiniGuncelle() {
+      scrollTicking = false;
+      if (!scrollSection || !wordRibbon || !scrollQuote) return;
+
+      const rect = scrollSection.getBoundingClientRect();
+      const scrollableDistance = rect.height - window.innerHeight;
+      let progress = 0;
+
+      if (scrollableDistance > 0) {
+        progress = Math.min(1, Math.max(0, -rect.top / scrollableDistance));
+      }
+
+      const shiftX = (0.45 - progress) * 280;
+      wordRibbon.style.transform = `translate3d(${shiftX}px, 0, 0)`;
+      scrollQuote.classList.toggle('is-visible', progress > 0.25);
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!scrollTicking) {
+        window.requestAnimationFrame(kelimeSahnesiniGuncelle);
+        scrollTicking = true;
+      }
+    }, { passive: true });
+
+    window.addEventListener('resize', kelimeSahnesiniGuncelle);
+    kelimeSahnesiniGuncelle();
+
+    /* Tarih ve Günlük Motivasyonlar */
     const bugun = new Date();
     const tarihSecenekleri = { day: 'numeric', month: 'long', year: 'numeric', weekday: 'long' };
     document.getElementById('todayDate').textContent = bugun.toLocaleDateString('tr-TR', tarihSecenekleri);
