@@ -140,7 +140,6 @@
       transition: background-color 0.25s linear;
     }
 
-    /* Sahne 1: Düşen Duygu Kelimeleri */
     .stage-layer {
       position: absolute;
       inset: 0;
@@ -186,7 +185,6 @@
       font-size: 0.98rem;
     }
 
-    /* Yukarıdan Düşen Duygu Blokları (Vinç/Konteyner Mantığı) */
     .falling-words-arena {
       position: relative;
       width: min(680px, 92vw);
@@ -217,7 +215,6 @@
       color: var(--gold-dark);
     }
 
-    /* Ortada Birleşen Işık / Kâğıt Gemi Kapsülü */
     .vessel-core {
       position: absolute;
       bottom: 18px;
@@ -387,7 +384,7 @@
       color: var(--gold-light);
     }
 
-    /* ALT BÖLÜMLER (MOTİVASYON, GÜNLÜK, YAZAR) */
+    /* ALT BÖLÜMLER */
     .content-wrap {
       background: var(--bg-light);
       position: relative;
@@ -407,6 +404,18 @@
       padding: 34px 32px;
       box-shadow: 0 12px 35px rgba(38, 40, 42, 0.05);
       margin-bottom: 36px;
+    }
+
+    /* Kartların Ekrana Yumuşak Girişi */
+    .reveal-card {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-card.is-revealed {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     .section-header {
@@ -491,11 +500,22 @@
       box-shadow: 0 8px 22px rgba(180, 145, 80, 0.36);
     }
 
-    /* Günlük Alanı */
+    /* Günlük Alanı & Animasyonları */
     .journal-intro {
       font-size: 0.94rem;
       color: var(--text-muted);
-      margin-bottom: 18px;
+      margin-bottom: 14px;
+    }
+
+    .mood-whisper {
+      font-size: 0.86rem;
+      color: var(--gold-dark);
+      background-color: var(--gold-tint);
+      border: 1px solid rgba(196, 160, 90, 0.3);
+      border-radius: 10px;
+      padding: 9px 14px;
+      margin-bottom: 16px;
+      transition: opacity 0.3s ease, transform 0.3s ease;
     }
 
     .mood-selector {
@@ -513,7 +533,7 @@
       border-radius: 999px;
       font-size: 0.84rem;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
       font-family: 'Plus Jakarta Sans', sans-serif;
     }
 
@@ -522,6 +542,7 @@
       background-color: var(--gold-primary);
       color: #FFFFFF;
       border-color: var(--gold-primary);
+      transform: translateY(-1px);
     }
 
     .journal-textarea {
@@ -537,11 +558,12 @@
       line-height: 1.7;
       resize: vertical;
       outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .journal-textarea:focus {
       border-color: var(--gold-primary);
-      box-shadow: 0 0 0 3px rgba(180, 145, 80, 0.14);
+      box-shadow: 0 0 0 4px rgba(196, 160, 90, 0.16);
     }
 
     .journal-controls {
@@ -570,6 +592,21 @@
       border: 1px solid var(--gold-light);
       border-radius: 12px;
       padding: 16px 18px;
+    }
+
+    @keyframes entrySlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-12px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .entry-item.just-added {
+      animation: entrySlideIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     .entry-meta {
@@ -601,10 +638,42 @@
       color: #A33A3A;
     }
 
-    /* Fotoğrafsız Yazar Notu */
+    /* Fotoğrafsız Hakkında Bölümü & Kademeli Animasyon */
     .author-note {
-      border-left: 3px solid var(--gold-primary);
-      padding-left: 20px;
+      position: relative;
+      padding-left: 22px;
+    }
+
+    .author-note::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 3px;
+      height: 0;
+      background: linear-gradient(180deg, var(--gold-primary), var(--gold-dark));
+      border-radius: 999px;
+      transition: height 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-card.is-revealed .author-note::before {
+      height: 100%;
+    }
+
+    .reveal-card .stagger-item {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal-card.is-revealed .stagger-item:nth-child(1) { transition-delay: 0.12s; }
+    .reveal-card.is-revealed .stagger-item:nth-child(2) { transition-delay: 0.24s; }
+    .reveal-card.is-revealed .stagger-item:nth-child(3) { transition-delay: 0.36s; }
+    .reveal-card.is-revealed .stagger-item:nth-child(4) { transition-delay: 0.48s; }
+
+    .reveal-card.is-revealed .stagger-item {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     .author-label {
@@ -764,18 +833,15 @@
 
           <rect width="1200" height="800" fill="url(#oceanGrad)" />
 
-          <!-- Kuşbakışı Kıvrımlı Yol -->
           <path id="journeyRoad" d="M 160,-40 C 180,260 980,220 940,460 C 900,660 420,620 600,840"
                 fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="58" stroke-linecap="round" />
           <path id="journeyGlowLine" d="M 160,-40 C 180,260 980,220 940,460 C 900,660 420,620 600,840"
                 fill="none" stroke="url(#pathGlow)" stroke-width="4" stroke-dasharray="14 14" stroke-linecap="round" />
 
-          <!-- Okyanus Dalga Halkaları -->
           <circle id="waveOne" cx="600" cy="400" r="90" fill="none" stroke="rgba(124, 198, 254, 0.22)" stroke-width="2" />
           <circle id="waveTwo" cx="600" cy="400" r="170" fill="none" stroke="rgba(196, 160, 90, 0.22)" stroke-width="1.5" />
           <circle id="waveThree" cx="600" cy="400" r="260" fill="none" stroke="rgba(124, 198, 254, 0.14)" stroke-width="1.5" />
 
-          <!-- Yol Boyunca İlerleyen Işık Noktası -->
           <g id="travelerDot" transform="translate(600, 400)">
             <circle r="18" fill="rgba(196, 160, 90, 0.28)" />
             <circle r="7" fill="#FAF6EE" />
@@ -797,7 +863,7 @@
     <main class="container">
 
       <!-- 1. GÜNLÜK MOTİVASYON ALANI -->
-      <section id="motivasyon" class="card">
+      <section id="motivasyon" class="card reveal-card">
         <div class="section-header">
           <h2 class="section-title">Günün Motivasyonu</h2>
           <span class="date-badge" id="todayDate"></span>
@@ -813,7 +879,7 @@
       </section>
 
       <!-- 2. GÜNLÜK / İÇİNİ DÖKME ALANI -->
-      <section id="gunluk" class="card">
+      <section id="gunluk" class="card reveal-card">
         <div class="section-header">
           <h2 class="section-title">İçini Dök &amp; Günlüğün</h2>
           <span class="date-badge">Kişisel Alanın</span>
@@ -822,6 +888,10 @@
         <p class="journal-intro">
           Bugün omuzlarında ne taşıyorsun, seni ne yordu ya da neye şükrediyorsun? Buraya kimseye açıklama yapmak zorunda olmadan içinden geçenleri bırakabilirsin.
         </p>
+
+        <div id="moodWhisper" class="mood-whisper">
+          Sakin bir alan: acele etmeden, içinden geldiği gibi yazabilirsin.
+        </div>
 
         <div class="mood-selector" id="moodSelector">
           <button type="button" class="mood-btn active" data-mood="Sakin">Sakin</button>
@@ -842,18 +912,18 @@
         <div class="saved-entries" id="savedEntries"></div>
       </section>
 
-      <!-- 3. FOTOĞRAFSIZ YAZAR ALANI -->
-      <section id="yazar" class="card">
+      <!-- 3. FOTOĞRAFSIZ HAKKINDA ALANI -->
+      <section id="yazar" class="card reveal-card">
         <div class="section-header">
           <h2 class="section-title">Hakkında</h2>
           <span class="date-badge">Sosyal Hizmet</span>
         </div>
 
         <div class="author-note">
-          <div class="author-label">Hazırlayan</div>
-          <h3 class="author-name">Nihal ÇELİK</h3>
-          <div class="author-role">İstanbul Sabahattin Zaim Üniversitesi • Sosyal Hizmet Bölümü 2. Sınıf Öğrencisi</div>
-          <p class="author-bio">
+          <div class="author-label stagger-item">Hazırlayan</div>
+          <h3 class="author-name stagger-item">Nihal ÇELİK</h3>
+          <div class="author-role stagger-item">İstanbul Sabahattin Zaim Üniversitesi • Sosyal Hizmet Bölümü 2. Sınıf Öğrencisi</div>
+          <p class="author-bio stagger-item">
             İnsanların duyulmaya, anlaşılmaya ve bazen sadece yargılanmadan içini dökmeye ihtiyaç duyduğuna inanıyorum. Sosyal hizmet eğitimimle birlikte insan odaklı, iyileştirici ve umut veren küçük dokunuşları bu sayfada bir araya getiriyorum.
           </p>
         </div>
@@ -908,7 +978,6 @@
       const totalScroll = rect.height - window.innerHeight;
       const p = totalScroll > 0 ? clamp01(-rect.top / totalScroll) : 0;
 
-      /* Arka plan rengi: Krem (#F3F3F1) -> Gece (#121722) -> Derin Okyanus (#0C1B2A) */
       const cream = [243, 243, 241];
       const night = [18, 23, 34];
       const ocean = [12, 27, 42];
@@ -928,7 +997,6 @@
       scrollCue.classList.toggle('light', karanlikMod);
       scrollCue.style.opacity = p > 0.92 ? '0' : '1';
 
-      /* SAHNE 1 (0.00 - 0.34): Yukarıdan düşen duygu kelimeleri */
       const s1Fade = 1 - clamp01((p - 0.24) / 0.10);
       layerOne.style.opacity = s1Fade;
       heroIntro.style.transform = `translateY(${-p * 90}px)`;
@@ -945,7 +1013,6 @@
         const curX = lerp(targetX * 1.4, targetX, localP);
         const curRot = lerp(targetRot * 2.4, targetRot, localP);
 
-        /* 0.20 sonrasında kelimeler merkezdeki kapsüle doğru toplanır */
         const mergeP = clamp01((p - 0.20) / 0.10);
         const finalX = lerp(curX, 0, mergeP);
         const finalY = lerp(curY, 165, mergeP);
@@ -958,7 +1025,6 @@
       const vesselScale = lerp(0.86, 1.08, clamp01(p / 0.25));
       vesselCore.style.transform = `scale(${vesselScale})`;
 
-      /* SAHNE 2 (0.30 - 0.68): Gece atmosferi & yatay duygu istasyonları */
       const s2In = clamp01((p - 0.28) / 0.08);
       const s2Out = 1 - clamp01((p - 0.62) / 0.08);
       const s2Opacity = Math.min(s2In, s2Out);
@@ -970,7 +1036,6 @@
       const trackX = lerp(window.innerWidth * 0.22, -maxShift * 0.68, s2Progress);
       stationsTrack.style.transform = `translate3d(${trackX}px, 0, 0)`;
 
-      /* SAHNE 3 (0.64 - 1.00): Kuşbakışı yolculuk & okyanus dalgaları */
       const s3In = clamp01((p - 0.64) / 0.10);
       layerThree.style.opacity = s3In;
 
@@ -995,18 +1060,30 @@
     window.addEventListener('resize', sahneyiGuncelle);
     sahneyiGuncelle();
 
+    /* KARTLARIN EKRANA YUMUŞAK GİRİŞİ (İÇİNİ DÖK & HAKKINDA) */
+    const revealCards = document.querySelectorAll('.reveal-card');
+    if ('IntersectionObserver' in window) {
+      const cardObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-revealed');
+            cardObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.14 });
+
+      revealCards.forEach((card) => cardObserver.observe(card));
+    } else {
+      revealCards.forEach((card) => card.classList.add('is-revealed'));
+    }
+
     /* Duygu Kartına Tıklayınca İlgili Mesajı Seçip Aşağı Götürme */
     function duyguyaGit(motivasyonIndex, duyguAdi) {
       if (typeof motivasyonuGoster === 'function') {
         aktifIndex = motivasyonIndex % motivasyonlar.length;
         motivasyonuGoster(aktifIndex);
       }
-      const moodBtns = document.querySelectorAll('.mood-btn');
-      moodBtns.forEach((btn) => {
-        const eslesti = btn.getAttribute('data-mood') === duyguAdi;
-        btn.classList.toggle('active', eslesti);
-        if (eslesti) seciliDuygu = duyguAdi;
-      });
+      duyguSec(duyguAdi);
       document.getElementById('motivasyon').scrollIntoView({ behavior: 'smooth' });
     }
 
@@ -1073,24 +1150,43 @@
 
     motivasyonuGoster(aktifIndex);
 
+    const duyguNotlari = {
+      "Sakin": "Sakin bir alan: acele etmeden, içinden geldiği gibi yazabilirsin.",
+      "Umutlu": "Umutlu bir kıvılcım: bugün seni heyecanlandıran o küçük ışığı buraya bırak.",
+      "Yorgun": "Yorgun bir gün: uzun cümleler kurmak zorunda değilsin, tek bir kelime bile yeter.",
+      "Düşünceli": "Düşünceli bir an: zihninde dönüp duran o düşünceyi kağıda serip biraz hafifleyebilirsin.",
+      "Kaygılı": "Kaygılı bir zihin: seni sıkan şeyi buraya yazmak onu görünür ve daha yönetilebilir kılar.",
+      "Huzurlu": "Huzurlu bir mola: şu an iyi hissettiren bu dengeyi kendin için not et."
+    };
+
     let seciliDuygu = "Sakin";
     const moodButtons = document.querySelectorAll('.mood-btn');
+    const moodWhisper = document.getElementById('moodWhisper');
+
+    function duyguSec(duyguAdi) {
+      seciliDuygu = duyguAdi;
+      moodButtons.forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-mood') === duyguAdi);
+      });
+      if (moodWhisper) {
+        moodWhisper.textContent = duyguNotlari[duyguAdi] || "İçinden geçenleri buraya bırakabilirsin.";
+      }
+    }
+
     moodButtons.forEach(btn => {
       btn.addEventListener('click', () => {
-        moodButtons.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        seciliDuygu = btn.getAttribute('data-mood');
+        duyguSec(btn.getAttribute('data-mood'));
       });
     });
 
-    function gunlukleriYukle() {
+    function gunlukleriYukle(yeniEklendiMi = false) {
       const kayitlar = JSON.parse(localStorage.getItem('nihal_gunluk_kayitlari') || '[]');
       const listeAlani = document.getElementById('savedEntries');
       listeAlani.innerHTML = '';
 
       kayitlar.forEach((kayit, idx) => {
         const div = document.createElement('div');
-        div.className = 'entry-item';
+        div.className = 'entry-item' + (yeniEklendiMi && idx === 0 ? ' just-added' : '');
         div.innerHTML = `
           <div class="entry-meta">
             <span>${kayit.tarih} • Ruh Hali: ${kayit.duygu}</span>
@@ -1128,17 +1224,17 @@
 
       localStorage.setItem('nihal_gunluk_kayitlari', JSON.stringify(kayitlar));
       input.value = '';
-      gunlukleriYukle();
+      gunlukleriYukle(true);
     }
 
     function gunlukSil(index) {
       const kayitlar = JSON.parse(localStorage.getItem('nihal_gunluk_kayitlari') || '[]');
       kayitlar.splice(index, 1);
       localStorage.setItem('nihal_gunluk_kayitlari', JSON.stringify(kayitlar));
-      gunlukleriYukle();
+      gunlukleriYukle(false);
     }
 
-    gunlukleriYukle();
+    gunlukleriYukle(false);
   </script>
 </body>
 </html>
