@@ -175,7 +175,7 @@
       text-transform: uppercase;
       color: var(--gold-dark);
       border: 1px solid var(--gold-light);
-      background: rgba(255, 255, 255, 0.75);
+      background: rgba(255, 255, 255, 0.85);
       padding: 5px 15px;
       border-radius: 999px;
       margin-bottom: 14px;
@@ -394,12 +394,12 @@
       color: var(--gold-light);
     }
 
-    /* İNTERAKTİF KAPI SEÇİCİ ALANI (ALT ALTA YIĞILMA YOK) */
+    /* İNTERAKTİF KAPI SEÇİCİ ALANI */
     .portal-wrap {
-      background: linear-gradient(180deg, #0C1B2A 0%, #152434 14%, var(--bg-light) 36%, var(--bg-light) 100%);
+      background: linear-gradient(180deg, #0C1B2A 0%, #152434 15%, var(--bg-light) 38%, var(--bg-light) 100%);
       position: relative;
       z-index: 10;
-      padding: 72px 24px 80px;
+      padding: 76px 24px 80px;
       min-height: 85vh;
     }
 
@@ -410,8 +410,9 @@
 
     .portal-intro {
       text-align: center;
-      max-width: 620px;
+      max-width: 640px;
       margin: 0 auto 32px;
+      transition: color 0.35s ease;
     }
 
     .portal-intro .eyebrow {
@@ -425,11 +426,23 @@
       color: var(--text-dark);
       line-height: 1.2;
       margin-bottom: 8px;
+      transition: color 0.35s ease;
     }
 
     .portal-intro p {
       color: var(--text-muted);
       font-size: 0.95rem;
+      transition: color 0.35s ease;
+    }
+
+    /* Koyu geçiş zeminindeyken başlık ve alt satırın görünürlüğü */
+    .portal-intro.on-dark h2 {
+      color: #FAF6EE;
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    .portal-intro.on-dark p {
+      color: rgba(245, 242, 235, 0.85);
     }
 
     /* 4 Ayrı Sinematik Kapı */
@@ -525,7 +538,7 @@
       padding: 28px 20px;
       border: 1px dashed var(--gold-light);
       border-radius: 18px;
-      background: rgba(250, 249, 246, 0.65);
+      background: rgba(250, 249, 246, 0.75);
       color: var(--text-muted);
       font-size: 0.92rem;
     }
@@ -1017,17 +1030,17 @@
 
     .author-name {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.85rem;
+      font-size: 1.9rem;
       font-weight: 700;
       color: var(--text-dark);
       margin-bottom: 4px;
     }
 
     .author-role {
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       font-weight: 500;
       color: var(--gold-dark);
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .author-bio {
@@ -1083,7 +1096,7 @@
         <button type="button" class="nav-trigger" data-nav-door="motivasyon" onclick="kapıyıAc('motivasyon')">Günlük Motivasyon</button>
         <button type="button" class="nav-trigger" data-nav-door="nefes-molasi" onclick="kapıyıAc('nefes-molasi')">Nefes Molası</button>
         <button type="button" class="nav-trigger" data-nav-door="gunluk" onclick="kapıyıAc('gunluk')">İçini Dök</button>
-        <button type="button" class="nav-trigger" data-nav-door="yazar" onclick="kapıyıAc('yazar')">Hakkında</button>
+        <button type="button" class="nav-trigger" data-nav-door="hakkinda" onclick="kapıyıAc('hakkinda')">Hakkında</button>
       </nav>
     </div>
   </header>
@@ -1201,7 +1214,7 @@
   <div id="duraklar" class="portal-wrap">
     <main class="container">
 
-      <div class="portal-intro">
+      <div id="portalIntro" class="portal-intro on-dark">
         <span class="eyebrow">İçsel Pusula • Duraklar</span>
         <h2>Bugün Hangi Kapıyı Açmak İstersin?</h2>
         <p>Hepsi alt alta yığılmaz; hangi bölüme basarsan yalnızca o sahne animasyonla açılır.</p>
@@ -1230,10 +1243,10 @@
           <span class="door-status">Açmak için tıkla →</span>
         </button>
 
-        <button type="button" class="door-btn" data-door="yazar" onclick="kapıyıAc('yazar')">
+        <button type="button" class="door-btn" data-door="hakkinda" onclick="kapıyıAc('hakkinda')">
           <span class="door-num">Kapı 04</span>
           <span class="door-title">Hakkında</span>
-          <span class="door-sub">Pusulanın ardındaki vizyon</span>
+          <span class="door-sub">Nihal Çelik • Sosyal Hizmet</span>
           <span class="door-status">Açmak için tıkla →</span>
         </button>
       </div>
@@ -1341,21 +1354,21 @@
         </section>
 
         <!-- 4. FOTOĞRAFSIZ HAKKINDA SAHNESİ -->
-        <section id="yazar" class="card scene-hakkinda">
+        <section id="hakkinda" class="card scene-hakkinda">
           <div class="section-header">
             <h2 class="section-title">Hakkında</h2>
             <div class="header-right">
-              <span class="date-badge">İçsel Pusula</span>
+              <span class="date-badge">Sosyal Hizmet</span>
               <button type="button" class="close-panel-btn" onclick="kapıyıKapat()">Kapat</button>
             </div>
           </div>
 
           <div class="author-note">
-            <div class="author-label">Yol Arkadaşı</div>
-            <h3 class="author-name">İçsel Pusula</h3>
-            <div class="author-role">Duygulara Alan Açan, Nefes Aldıran ve Yön Veren Dijital Durak</div>
+            <div class="author-label">Hazırlayan</div>
+            <h3 class="author-name">Nihal Çelik</h3>
+            <div class="author-role">İstanbul Sabahattin Zaim Üniversitesi • Sosyal Hizmet Bölümü (2. Sınıf)</div>
             <p class="author-bio">
-              İnsanların duyulmaya, anlaşılmaya ve bazen sadece yargılanmadan içini dökmeye ihtiyaç duyduğuna inanıyoruz. Sosyal hizmet bakışının insan odaklı, şefkatli ve güçlendirici yaklaşımıyla; günlük hayatın koşturmacasında durup kendine iyi gelebileceğin bu sakin alanı bir araya getirdik.
+              İnsanların duyulmaya, anlaşılmaya ve bazen sadece yargılanmadan içini dökmeye ihtiyaç duyduğuna inanıyorum. Sosyal hizmet eğitimimle birlikte insan odaklı, iyileştirici ve umut veren küçük dokunuşları bu sayfada bir araya getiriyorum.
             </p>
           </div>
         </section>
@@ -1365,7 +1378,7 @@
   </div>
 
   <footer>
-    © 2026 <span>İçsel Pusula</span> • Kendine Bir Mola &amp; İçsel Yolculuk Alanı
+    © 2026 <span>İçsel Pusula</span> • Nihal Çelik • İstanbul Sabahattin Zaim Üniversitesi Sosyal Hizmet Bölümü
   </footer>
 
   <script>
@@ -1386,6 +1399,7 @@
     const waveTwo = document.getElementById('waveTwo');
     const waveThree = document.getElementById('waveThree');
     const scrollCue = document.getElementById('scrollCue');
+    const portalIntro = document.getElementById('portalIntro');
 
     const motivationBox = document.getElementById('motivationBox');
     const breathCircle = document.getElementById('breathCircle');
@@ -1421,6 +1435,13 @@
       if (breathHalo) {
         breathHalo.style.transform = `scale(${clampScale.toFixed(3)})`;
       }
+    }
+
+    function durakBasligiRenginiAyarla() {
+      if (!portalIntro) return;
+      const introRect = portalIntro.getBoundingClientRect();
+      const karanlikZeminAltSiniri = window.innerHeight * 0.24;
+      portalIntro.classList.toggle('on-dark', introRect.top < karanlikZeminAltSiniri);
     }
 
     let rafId = null;
@@ -1507,6 +1528,8 @@
         const scrollWave = 1.02 + Math.sin(window.scrollY * 0.0045) * 0.14;
         nefesOlceginiAyarla(scrollWave);
       }
+
+      durakBasligiRenginiAyarla();
     }
 
     window.addEventListener('scroll', () => {
@@ -1518,7 +1541,7 @@
     window.addEventListener('resize', sahneyiGuncelle);
     sahneyiGuncelle();
 
-    /* KAPI AÇMA / KAPAMA MANTIĞI (TEK SAHNE AÇILIR) */
+    /* KAPI AÇMA / KAPAMA MANTIĞI */
     const allCards = document.querySelectorAll('.active-panel-shell .card');
     const allDoorBtns = document.querySelectorAll('.door-btn');
     const allNavTriggers = document.querySelectorAll('.nav-trigger');
