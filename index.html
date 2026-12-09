@@ -3,22 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nihal Çelik | Günlük Motivasyon &amp; İçsel Notlar</title>
+  <title>Nihal Çelik | İçsel Yolculuk &amp; Günlük Motivasyon</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-main: #F3F3F1;
+      --bg-light: #F3F3F1;
       --bg-card: #FAF9F6;
-      --bg-soft: #ECECE8;
-      --text-anthracite: #26282A;
-      --text-muted: #55585C;
-      --gold-primary: #B49150;
+      --bg-night: #121722;
+      --bg-ocean: #0C1B2A;
+      --text-dark: #222426;
+      --text-muted: #5A5E63;
+      --text-light: #F5F2EB;
+      --gold-primary: #C4A05A;
       --gold-dark: #8F6F36;
       --gold-light: #DFCFAF;
-      --gold-tint: rgba(180, 145, 80, 0.10);
-      --shadow-soft: 0 12px 35px rgba(38, 40, 42, 0.05);
+      --gold-tint: rgba(196, 160, 90, 0.14);
     }
 
     * {
@@ -32,34 +33,45 @@
     }
 
     body {
-      background-color: var(--bg-main);
-      color: var(--text-anthracite);
+      background-color: var(--bg-light);
+      color: var(--text-dark);
       font-family: 'Plus Jakarta Sans', sans-serif;
       line-height: 1.7;
-      min-height: 100vh;
+      overflow-x: hidden;
     }
 
-    /* Üst İnce Gold Şerit */
+    /* Üst Şerit & Menü */
     .top-gold-line {
-      height: 4px;
+      height: 3px;
       background: linear-gradient(90deg, #D8C39A, var(--gold-primary), #8F6F36, var(--gold-primary), #D8C39A);
+      position: fixed;
+      top: 0;
+      left: 0;
       width: 100%;
+      z-index: 200;
     }
 
-    /* Navigasyon */
     header {
-      background-color: rgba(243, 243, 241, 0.92);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--gold-light);
-      position: sticky;
-      top: 0;
-      z-index: 100;
+      position: fixed;
+      top: 3px;
+      left: 0;
+      width: 100%;
+      z-index: 150;
+      background: rgba(243, 243, 241, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(196, 160, 90, 0.28);
+      transition: background 0.4s ease, color 0.4s ease, border-color 0.4s ease;
+    }
+
+    header.dark-nav {
+      background: rgba(18, 23, 34, 0.85);
+      border-bottom-color: rgba(196, 160, 90, 0.22);
     }
 
     .nav-container {
-      max-width: 1020px;
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 18px 24px;
+      padding: 15px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -69,200 +81,332 @@
 
     .brand {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.55rem;
+      font-size: 1.5rem;
       font-weight: 700;
-      letter-spacing: 0.5px;
-      color: var(--text-anthracite);
+      color: var(--text-dark);
       text-decoration: none;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
+      transition: color 0.4s ease;
+    }
+
+    header.dark-nav .brand,
+    header.dark-nav nav a {
+      color: var(--text-light);
     }
 
     .brand-dot {
-      width: 9px;
-      height: 9px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
-      background-color: var(--gold-primary);
-      display: inline-block;
+      background: var(--gold-primary);
     }
 
     nav {
       display: flex;
-      gap: 24px;
+      gap: 22px;
       flex-wrap: wrap;
     }
 
     nav a {
       text-decoration: none;
-      color: var(--text-anthracite);
-      font-size: 0.92rem;
+      color: var(--text-dark);
+      font-size: 0.9rem;
       font-weight: 500;
-      position: relative;
-      padding-bottom: 3px;
-      transition: color 0.25s ease;
-    }
-
-    nav a::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      width: 0;
-      height: 1.5px;
-      background-color: var(--gold-primary);
-      transition: width 0.25s ease;
+      transition: color 0.3s ease;
     }
 
     nav a:hover {
-      color: var(--gold-dark);
+      color: var(--gold-primary);
     }
 
-    nav a:hover::after {
+    /* SİNEMATİK ÇOK SAHNELİ SCROLL ALANI */
+    .cinema-track {
+      position: relative;
+      height: 440vh;
+    }
+
+    .cinema-stage {
+      position: sticky;
+      top: 0;
+      height: 100vh;
       width: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-light);
+      transition: background-color 0.25s linear;
     }
 
-    /* Ana Konteyner */
-    .container {
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 44px 24px 70px;
+    /* Sahne 1: Düşen Duygu Kelimeleri */
+    .stage-layer {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 24px 32px;
+      pointer-events: none;
     }
 
-    /* Karşılama Alanı */
-    .hero {
+    .hero-intro {
       text-align: center;
-      margin-bottom: 36px;
+      max-width: 640px;
+      z-index: 5;
+      transition: opacity 0.25s ease, transform 0.25s ease;
     }
 
-    .hero-eyebrow {
+    .eyebrow {
       display: inline-block;
-      font-size: 0.78rem;
-      letter-spacing: 2.2px;
+      font-size: 0.75rem;
+      letter-spacing: 2.3px;
       text-transform: uppercase;
       color: var(--gold-dark);
       border: 1px solid var(--gold-light);
-      background-color: var(--bg-card);
-      padding: 6px 16px;
+      background: rgba(255, 255, 255, 0.75);
+      padding: 5px 15px;
       border-radius: 999px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       font-weight: 600;
     }
 
-    .hero h1 {
+    .hero-intro h1 {
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(2.1rem, 4vw, 2.9rem);
+      font-size: clamp(2.3rem, 5vw, 3.6rem);
       font-weight: 600;
-      color: var(--text-anthracite);
-      line-height: 1.2;
-      margin-bottom: 12px;
+      line-height: 1.15;
+      margin-bottom: 10px;
     }
 
-    .hero p {
-      max-width: 600px;
-      margin: 0 auto;
+    .hero-intro p {
       color: var(--text-muted);
       font-size: 0.98rem;
     }
 
-    /* Scroll ile Hareket Eden Kelime Sahnesi */
-    .scroll-section {
+    /* Yukarıdan Düşen Duygu Blokları (Vinç/Konteyner Mantığı) */
+    .falling-words-arena {
       position: relative;
-      height: 155vh;
-      margin-bottom: 36px;
-    }
-
-    .scroll-sticky {
-      position: sticky;
-      top: 76px;
-      height: calc(100vh - 96px);
-      min-height: 360px;
-      background-color: var(--bg-card);
-      border: 1px solid var(--gold-light);
-      border-radius: 18px;
-      box-shadow: var(--shadow-soft);
-      overflow: hidden;
+      width: min(680px, 92vw);
+      height: 250px;
+      margin-top: 24px;
       display: flex;
-      flex-direction: column;
-      justify-content: center;
       align-items: center;
-      padding: 28px 20px;
-      text-align: center;
+      justify-content: center;
     }
 
-    .scroll-kicker {
+    .fall-word {
+      position: absolute;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.35rem, 2.8vw, 2rem);
+      font-weight: 600;
+      padding: 8px 22px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 1px solid var(--gold-light);
+      color: var(--text-dark);
+      box-shadow: 0 12px 28px rgba(34, 36, 38, 0.08);
+      will-change: transform, opacity;
+    }
+
+    .fall-word.highlight {
+      background: linear-gradient(135deg, #FBF7EE, #EFE4CC);
+      border-color: var(--gold-primary);
+      color: var(--gold-dark);
+    }
+
+    /* Ortada Birleşen Işık / Kâğıt Gemi Kapsülü */
+    .vessel-core {
+      position: absolute;
+      bottom: 18px;
+      width: 220px;
+      height: 54px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      font-weight: 600;
+      box-shadow: 0 14px 34px rgba(143, 111, 54, 0.35);
+      will-change: transform, opacity;
+    }
+
+    /* Sahne 2: Gece Atmosferi & Yatay Duygu Durakları */
+    .night-layer {
+      opacity: 0;
+      pointer-events: none;
+      color: var(--text-light);
+      justify-content: space-between;
+      padding-top: 96px;
+      padding-bottom: 44px;
+    }
+
+    .night-layer.active {
+      pointer-events: auto;
+    }
+
+    .night-header {
+      text-align: center;
+      max-width: 680px;
+    }
+
+    .night-header h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4.2vw, 3.1rem);
+      font-weight: 600;
+      line-height: 1.15;
+      color: #FAF6EE;
+    }
+
+    .night-header h2 span {
+      color: var(--gold-primary);
+      font-style: italic;
+    }
+
+    .night-header p {
+      color: rgba(245, 242, 235, 0.72);
+      font-size: 0.94rem;
+      margin-top: 8px;
+    }
+
+    .emotion-stations-track {
+      display: flex;
+      gap: 22px;
+      padding: 12px 8vw;
+      will-change: transform;
+    }
+
+    .emotion-card {
+      width: 270px;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(196, 160, 90, 0.35);
+      border-radius: 18px;
+      padding: 22px 20px;
+      text-align: left;
+      backdrop-filter: blur(8px);
+      cursor: pointer;
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .emotion-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold-primary);
+      background: rgba(196, 160, 90, 0.14);
+    }
+
+    .emotion-card-tag {
+      font-size: 0.72rem;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--gold-primary);
+      font-weight: 600;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .emotion-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.65rem;
+      color: #FFFFFF;
+      margin-bottom: 8px;
+    }
+
+    .emotion-card p {
+      font-size: 0.88rem;
+      color: rgba(245, 242, 235, 0.78);
+      line-height: 1.6;
+    }
+
+    .emotion-card-cta {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+
+    /* Sahne 3: Kuşbakışı Yolculuk & Derin Okyanus Geçişi */
+    .aerial-layer {
+      opacity: 0;
+      pointer-events: none;
+      color: #FFFFFF;
+    }
+
+    .aerial-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .aerial-caption {
+      position: relative;
+      z-index: 4;
+      text-align: center;
+      max-width: 560px;
+      background: rgba(12, 27, 42, 0.72);
+      border: 1px solid rgba(196, 160, 90, 0.35);
+      padding: 26px 28px;
+      border-radius: 20px;
+      backdrop-filter: blur(8px);
+    }
+
+    .aerial-caption h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.85rem, 3.6vw, 2.7rem);
+      margin-bottom: 8px;
+      color: #FAF6EE;
+    }
+
+    .aerial-caption p {
+      font-size: 0.94rem;
+      color: rgba(245, 242, 235, 0.82);
+    }
+
+    .scroll-cue {
+      position: absolute;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
       font-size: 0.76rem;
       letter-spacing: 2px;
       text-transform: uppercase;
       color: var(--gold-dark);
-      font-weight: 600;
-      margin-bottom: 18px;
+      z-index: 20;
+      transition: color 0.3s ease;
     }
 
-    .word-ribbon {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      white-space: nowrap;
-      will-change: transform;
-      margin-bottom: 24px;
+    .scroll-cue.light {
+      color: var(--gold-light);
     }
 
-    .word-pill {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(1.5rem, 3.2vw, 2.35rem);
-      font-weight: 600;
-      color: var(--text-anthracite);
-      background: linear-gradient(145deg, #FFFFFF, #F7F4ED);
-      border: 1px solid var(--gold-light);
-      border-radius: 999px;
-      padding: 6px 20px;
-      box-shadow: 0 6px 18px rgba(38, 40, 42, 0.04);
+    /* ALT BÖLÜMLER (MOTİVASYON, GÜNLÜK, YAZAR) */
+    .content-wrap {
+      background: var(--bg-light);
+      position: relative;
+      z-index: 10;
+      padding: 64px 24px 72px;
     }
 
-    .word-pill.accent {
-      color: var(--gold-dark);
-      border-color: var(--gold-primary);
-      background-color: var(--gold-tint);
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
     }
 
-    .scroll-quote {
-      max-width: 580px;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(1.45rem, 2.8vw, 2.05rem);
-      font-weight: 600;
-      line-height: 1.35;
-      color: var(--text-anthracite);
-      opacity: 0.25;
-      transform: translateY(16px);
-      transition: opacity 0.25s ease, transform 0.25s ease;
-    }
-
-    .scroll-quote.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .scroll-quote em {
-      color: var(--gold-dark);
-      font-style: italic;
-    }
-
-    .scroll-hint {
-      margin-top: 18px;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    /* Ortak Zarif Kart Yapısı */
     .card {
       background-color: var(--bg-card);
       border: 1px solid var(--gold-light);
       border-radius: 18px;
       padding: 34px 32px;
-      box-shadow: var(--shadow-soft);
+      box-shadow: 0 12px 35px rgba(38, 40, 42, 0.05);
       margin-bottom: 36px;
-      position: relative;
     }
 
     .section-header {
@@ -278,9 +422,9 @@
 
     .section-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.7rem;
+      font-size: 1.75rem;
       font-weight: 600;
-      color: var(--text-anthracite);
+      color: var(--text-dark);
     }
 
     .date-badge {
@@ -292,12 +436,11 @@
       font-weight: 500;
     }
 
-    /* Günlük Motivasyon Alanı */
     .motivation-box {
       background: linear-gradient(145deg, #FFFFFF, #F7F4ED);
       border-left: 3.5px solid var(--gold-primary);
       border-radius: 12px;
-      padding: 26px 26px;
+      padding: 26px;
       margin-bottom: 22px;
     }
 
@@ -313,8 +456,7 @@
 
     .motivation-text {
       font-size: 1.12rem;
-      color: var(--text-anthracite);
-      font-weight: 400;
+      color: var(--text-dark);
       line-height: 1.8;
     }
 
@@ -328,7 +470,6 @@
 
     .motivation-action strong {
       color: var(--gold-dark);
-      font-weight: 600;
     }
 
     .btn-gold {
@@ -341,9 +482,8 @@
       font-size: 0.9rem;
       font-weight: 500;
       cursor: pointer;
-      letter-spacing: 0.3px;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
       box-shadow: 0 6px 18px rgba(180, 145, 80, 0.28);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .btn-gold:hover {
@@ -351,7 +491,7 @@
       box-shadow: 0 8px 22px rgba(180, 145, 80, 0.36);
     }
 
-    /* İçini Dökme / Günlük Alanı */
+    /* Günlük Alanı */
     .journal-intro {
       font-size: 0.94rem;
       color: var(--text-muted);
@@ -366,8 +506,8 @@
     }
 
     .mood-btn {
-      background-color: var(--bg-main);
-      color: var(--text-anthracite);
+      background-color: var(--bg-light);
+      color: var(--text-dark);
       border: 1px solid var(--gold-light);
       padding: 7px 14px;
       border-radius: 999px;
@@ -391,13 +531,12 @@
       border-radius: 12px;
       border: 1px solid var(--gold-light);
       background-color: #FFFFFF;
-      color: var(--text-anthracite);
+      color: var(--text-dark);
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 0.95rem;
       line-height: 1.7;
       resize: vertical;
       outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .journal-textarea:focus {
@@ -427,7 +566,7 @@
     }
 
     .entry-item {
-      background-color: var(--bg-main);
+      background-color: var(--bg-light);
       border: 1px solid var(--gold-light);
       border-radius: 12px;
       padding: 16px 18px;
@@ -445,7 +584,7 @@
 
     .entry-content {
       font-size: 0.93rem;
-      color: var(--text-anthracite);
+      color: var(--text-dark);
       white-space: pre-wrap;
     }
 
@@ -462,41 +601,14 @@
       color: #A33A3A;
     }
 
-    /* Yazar Kartı */
-    .author-card {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-      flex-wrap: wrap;
-    }
-
-    .author-photo-wrap {
-      width: 128px;
-      height: 128px;
-      border-radius: 50%;
-      padding: 4px;
-      background: linear-gradient(135deg, #E2CFA8, var(--gold-primary), #8F6F36);
-      flex-shrink: 0;
-      box-shadow: 0 10px 24px rgba(180, 145, 80, 0.22);
-    }
-
-    .author-photo {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      object-fit: cover;
-      object-position: top center;
-      display: block;
-      background-color: var(--bg-main);
-    }
-
-    .author-info {
-      flex: 1;
-      min-width: 240px;
+    /* Fotoğrafsız Yazar Notu */
+    .author-note {
+      border-left: 3px solid var(--gold-primary);
+      padding-left: 20px;
     }
 
     .author-label {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       letter-spacing: 1.8px;
       text-transform: uppercase;
       color: var(--gold-dark);
@@ -506,22 +618,22 @@
 
     .author-name {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.85rem;
+      font-size: 1.8rem;
       font-weight: 700;
-      color: var(--text-anthracite);
+      color: var(--text-dark);
       margin-bottom: 4px;
     }
 
     .author-role {
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 500;
       color: var(--gold-dark);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .author-bio {
       font-size: 0.93rem;
-      color: var(--text-anthracite);
+      color: var(--text-dark);
       line-height: 1.75;
     }
 
@@ -543,12 +655,8 @@
       .card {
         padding: 24px 20px;
       }
-      .author-card {
-        justify-content: center;
-        text-align: center;
-      }
-      .scroll-section {
-        height: 135vh;
+      .emotion-card {
+        width: 235px;
       }
     }
   </style>
@@ -557,158 +665,350 @@
 
   <div class="top-gold-line"></div>
 
-  <header>
+  <header id="mainHeader">
     <div class="nav-container">
-      <a href="#" class="brand">
+      <a href="#yolculuk" class="brand">
         <span class="brand-dot"></span>
         Nihal Çelik
       </a>
       <nav>
-        <a href="#kelime-akisi">Kelime Akışı</a>
+        <a href="#yolculuk">Duygu Yolculuğu</a>
         <a href="#motivasyon">Günlük Motivasyon</a>
         <a href="#gunluk">İçini Dök</a>
-        <a href="#yazar">Yazar</a>
+        <a href="#yazar">Hakkında</a>
       </nav>
     </div>
   </header>
 
-  <main class="container">
+  <!-- ÇOK SAHNELİ SCROLL DENEYİMİ -->
+  <section id="yolculuk" class="cinema-track" aria-label="Duygu yolculuğu sahnesi">
+    <div id="cinemaStage" class="cinema-stage">
 
-    <section class="hero">
-      <span class="hero-eyebrow">Kendine Bir Mola Alanı</span>
-      <h1>Bugün Kendine İyi Gel</h1>
-      <p>Günün telaşı içinde durup nefes alabileceğin, günlük motivasyonunu bulabileceğin ve içinden geçenleri özgürce yazabileceğin sade bir alan.</p>
-    </section>
-
-    <!-- SCROLL İLE HAREKET EDEN KELİME SAHNESİ -->
-    <section id="kelime-akisi" class="scroll-section" aria-label="Kaydırma ile hareket eden kelime sahnesi">
-      <div class="scroll-sticky">
-        <span class="scroll-kicker">Kaydır • Dur • Hisset</span>
-
-        <div id="wordRibbon" class="word-ribbon">
-          <span class="word-pill">Nefes Al</span>
-          <span class="word-pill accent">Yavaşla</span>
-          <span class="word-pill">Şefkat</span>
-          <span class="word-pill">Küçük Adımlar</span>
-          <span class="word-pill accent">Umut</span>
-          <span class="word-pill">Yeterlisin</span>
+      <!-- SAHNE 1: DÜŞEN VE BİRLEŞEN DUYGU KELİMELERİ -->
+      <div id="layerOne" class="stage-layer">
+        <div id="heroIntro" class="hero-intro">
+          <span class="eyebrow">İçsel Durak • 2026</span>
+          <h1>Bugün Kendine İyi Gel</h1>
+          <p>Sayfayı yavaşça aşağı kaydır; zihnindeki dağınık kelimeler aşağı süzülüp tek bir sakin nefeste toplansın.</p>
         </div>
 
-        <p id="scrollQuote" class="scroll-quote">
-          Her şeyi aynı gün çözmek zorunda değilsin; <em>bugün kendine nazik olman</em> bile başlı başına bir adım.
+        <div class="falling-words-arena">
+          <div class="fall-word" data-x="-170" data-y="45" data-rot="-8" data-delay="0.00">Telaş</div>
+          <div class="fall-word" data-x="165" data-y="35" data-rot="7" data-delay="0.06">Yorgunluk</div>
+          <div class="fall-word highlight" data-x="-85" data-y="112" data-rot="-4" data-delay="0.12">Nefes Al</div>
+          <div class="fall-word highlight" data-x="95" data-y="108" data-rot="5" data-delay="0.18">Şefkat</div>
+          <div id="vesselCore" class="vessel-core">İçsel Yolculuk</div>
+        </div>
+      </div>
+
+      <!-- SAHNE 2: GECE ATMOSFERİ & YATAY DUYGU İSTASYONLARI -->
+      <div id="layerTwo" class="stage-layer night-layer">
+        <div class="night-header">
+          <h2>Her Duygunun Sende<br><span>Bir Yeri Var</span></h2>
+          <p>Bir duygu kartına dokun; seni doğrudan o duyguya iyi gelecek mesaja ve günlük alanına götürsün.</p>
+        </div>
+
+        <div id="stationsTrack" class="emotion-stations-track">
+          <div class="emotion-card" onclick="duyguyaGit(0, 'Kaygılı')">
+            <span class="emotion-card-tag">Durak 01</span>
+            <h3>Kaygı &amp; Telaş</h3>
+            <p>Zihnin aynı anda on farklı ihtimali taşırken durup sadece şu ana dönmek.</p>
+            <span class="emotion-card-cta">Bu durakta mola ver →</span>
+          </div>
+
+          <div class="emotion-card" onclick="duyguyaGit(1, 'Yorgun')">
+            <span class="emotion-card-tag">Durak 02</span>
+            <h3>Yorgunluk</h3>
+            <p>Her şeye yetişmeye çalışmaktan yorulduğunda kendine dinlenme hakkı tanımak.</p>
+            <span class="emotion-card-cta">Bu durakta mola ver →</span>
+          </div>
+
+          <div class="emotion-card" onclick="duyguyaGit(2, 'Düşünceli')">
+            <span class="emotion-card-tag">Durak 03</span>
+            <h3>Kırılganlık</h3>
+            <p>Duygularını saklamak yerine onlara yargısız ve şefkatli bir alan açmak.</p>
+            <span class="emotion-card-cta">Bu durakta mola ver →</span>
+          </div>
+
+          <div class="emotion-card" onclick="duyguyaGit(4, 'Umutlu')">
+            <span class="emotion-card-tag">Durak 04</span>
+            <h3>Umut &amp; Yeniden Başlamak</h3>
+            <p>Dünün yükünü geride bırakıp bugün küçücük yeni bir adım atabilmek.</p>
+            <span class="emotion-card-cta">Bu durakta mola ver →</span>
+          </div>
+
+          <div class="emotion-card" onclick="duyguyaGit(6, 'Huzurlu')">
+            <span class="emotion-card-tag">Durak 05</span>
+            <h3>Sınır &amp; Huzur</h3>
+            <p>Kendi enerjini koruyarak kendine nazik bir alan ayırabilmek.</p>
+            <span class="emotion-card-cta">Bu durakta mola ver →</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SAHNE 3: KUŞBAKIŞI YOLCULUK & DERİN OKYANUS GEÇİŞİ -->
+      <div id="layerThree" class="stage-layer aerial-layer">
+        <svg class="aerial-svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="oceanGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#14293D" />
+              <stop offset="55%" stop-color="#0D2238" />
+              <stop offset="100%" stop-color="#081524" />
+            </linearGradient>
+            <linearGradient id="pathGlow" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#DFCFAF" stop-opacity="0.2" />
+              <stop offset="50%" stop-color="#C4A05A" stop-opacity="0.95" />
+              <stop offset="100%" stop-color="#7CC6FE" stop-opacity="0.7" />
+            </linearGradient>
+          </defs>
+
+          <rect width="1200" height="800" fill="url(#oceanGrad)" />
+
+          <!-- Kuşbakışı Kıvrımlı Yol -->
+          <path id="journeyRoad" d="M 160,-40 C 180,260 980,220 940,460 C 900,660 420,620 600,840"
+                fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="58" stroke-linecap="round" />
+          <path id="journeyGlowLine" d="M 160,-40 C 180,260 980,220 940,460 C 900,660 420,620 600,840"
+                fill="none" stroke="url(#pathGlow)" stroke-width="4" stroke-dasharray="14 14" stroke-linecap="round" />
+
+          <!-- Okyanus Dalga Halkaları -->
+          <circle id="waveOne" cx="600" cy="400" r="90" fill="none" stroke="rgba(124, 198, 254, 0.22)" stroke-width="2" />
+          <circle id="waveTwo" cx="600" cy="400" r="170" fill="none" stroke="rgba(196, 160, 90, 0.22)" stroke-width="1.5" />
+          <circle id="waveThree" cx="600" cy="400" r="260" fill="none" stroke="rgba(124, 198, 254, 0.14)" stroke-width="1.5" />
+
+          <!-- Yol Boyunca İlerleyen Işık Noktası -->
+          <g id="travelerDot" transform="translate(600, 400)">
+            <circle r="18" fill="rgba(196, 160, 90, 0.28)" />
+            <circle r="7" fill="#FAF6EE" />
+          </g>
+        </svg>
+
+        <div class="aerial-caption">
+          <h2>Yolun Seni Kendine Çıkarıyor</h2>
+          <p>Duygularını fark ettin; şimdi aşağıda günün mesajını alabilir ve içinden geçenleri özgürce yazabilirsin.</p>
+        </div>
+      </div>
+
+      <div id="scrollCue" class="scroll-cue">Aşağı Kaydır ↓</div>
+    </div>
+  </section>
+
+  <!-- ANA İÇERİK BÖLÜMLERİ -->
+  <div class="content-wrap">
+    <main class="container">
+
+      <!-- 1. GÜNLÜK MOTİVASYON ALANI -->
+      <section id="motivasyon" class="card">
+        <div class="section-header">
+          <h2 class="section-title">Günün Motivasyonu</h2>
+          <span class="date-badge" id="todayDate"></span>
+        </div>
+
+        <div class="motivation-box">
+          <span class="motivation-tag" id="motivationTheme">Bugünün Odağı</span>
+          <p class="motivation-text" id="motivationText"></p>
+          <p class="motivation-action"><strong>Bugün için küçük bir adım:</strong> <span id="motivationStep"></span></p>
+        </div>
+
+        <button class="btn-gold" onclick="yeniMotivasyonGetir()">Yeni Bir Motivasyon Al</button>
+      </section>
+
+      <!-- 2. GÜNLÜK / İÇİNİ DÖKME ALANI -->
+      <section id="gunluk" class="card">
+        <div class="section-header">
+          <h2 class="section-title">İçini Dök &amp; Günlüğün</h2>
+          <span class="date-badge">Kişisel Alanın</span>
+        </div>
+
+        <p class="journal-intro">
+          Bugün omuzlarında ne taşıyorsun, seni ne yordu ya da neye şükrediyorsun? Buraya kimseye açıklama yapmak zorunda olmadan içinden geçenleri bırakabilirsin.
         </p>
 
-        <p class="scroll-hint">Sayfayı aşağı kaydırdıkça kelimeler ve odak cümle seninle birlikte ilerler.</p>
-      </div>
-    </section>
-
-    <!-- 1. GÜNLÜK MOTİVASYON ALANI -->
-    <section id="motivasyon" class="card">
-      <div class="section-header">
-        <h2 class="section-title">Günün Motivasyonu</h2>
-        <span class="date-badge" id="todayDate"></span>
-      </div>
-
-      <div class="motivation-box">
-        <span class="motivation-tag" id="motivationTheme">Bugünün Odağı</span>
-        <p class="motivation-text" id="motivationText"></p>
-        <p class="motivation-action"><strong>Bugün için küçük bir adım:</strong> <span id="motivationStep"></span></p>
-      </div>
-
-      <button class="btn-gold" onclick="yeniMotivasyonGetir()">Yeni Bir Motivasyon Al</button>
-    </section>
-
-    <!-- 2. GÜNLÜK / İÇİNİ DÖKME ALANI -->
-    <section id="gunluk" class="card">
-      <div class="section-header">
-        <h2 class="section-title">İçini Dök &amp; Günlüğün</h2>
-        <span class="date-badge">Kişisel Alanın</span>
-      </div>
-
-      <p class="journal-intro">
-        Bugün omuzlarında ne taşıyorsun, seni ne yordu ya da neye şükrediyorsun? Buraya kimseye açıklama yapmak zorunda olmadan içinden geçenleri bırakabilirsin.
-      </p>
-
-      <div class="mood-selector" id="moodSelector">
-        <button type="button" class="mood-btn active" data-mood="Sakin">Sakin</button>
-        <button type="button" class="mood-btn" data-mood="Umutlu">Umutlu</button>
-        <button type="button" class="mood-btn" data-mood="Yorgun">Yorgun</button>
-        <button type="button" class="mood-btn" data-mood="Düşünceli">Düşünceli</button>
-        <button type="button" class="mood-btn" data-mood="Kaygılı">Kaygılı</button>
-        <button type="button" class="mood-btn" data-mood="Huzurlu">Huzurlu</button>
-      </div>
-
-      <textarea id="journalInput" class="journal-textarea" placeholder="Bugün içimden geçenler..."></textarea>
-
-      <div class="journal-controls">
-        <span class="privacy-note">Notların yalnızca senin cihazında (tarayıcında) saklanır; dışarıya gönderilmez.</span>
-        <button type="button" class="btn-gold" onclick="gunlukKaydet()">Bugünü Kaydet</button>
-      </div>
-
-      <div class="saved-entries" id="savedEntries"></div>
-    </section>
-
-    <!-- 3. YAZAR ALANI -->
-    <section id="yazar" class="card">
-      <div class="section-header">
-        <h2 class="section-title">Yazar Hakkında</h2>
-        <span class="date-badge">Sosyal Hizmet</span>
-      </div>
-
-      <div class="author-card">
-        <div class="author-photo-wrap">
-          <img src="profil.jpg" alt="Nihal ÇELİK" class="author-photo" />
+        <div class="mood-selector" id="moodSelector">
+          <button type="button" class="mood-btn active" data-mood="Sakin">Sakin</button>
+          <button type="button" class="mood-btn" data-mood="Umutlu">Umutlu</button>
+          <button type="button" class="mood-btn" data-mood="Yorgun">Yorgun</button>
+          <button type="button" class="mood-btn" data-mood="Düşünceli">Düşünceli</button>
+          <button type="button" class="mood-btn" data-mood="Kaygılı">Kaygılı</button>
+          <button type="button" class="mood-btn" data-mood="Huzurlu">Huzurlu</button>
         </div>
-        <div class="author-info">
-          <div class="author-label">Hazırlayan &amp; Yazar</div>
+
+        <textarea id="journalInput" class="journal-textarea" placeholder="Bugün içimden geçenler..."></textarea>
+
+        <div class="journal-controls">
+          <span class="privacy-note">Notların yalnızca senin cihazında (tarayıcında) saklanır; dışarıya gönderilmez.</span>
+          <button type="button" class="btn-gold" onclick="gunlukKaydet()">Bugünü Kaydet</button>
+        </div>
+
+        <div class="saved-entries" id="savedEntries"></div>
+      </section>
+
+      <!-- 3. FOTOĞRAFSIZ YAZAR ALANI -->
+      <section id="yazar" class="card">
+        <div class="section-header">
+          <h2 class="section-title">Hakkında</h2>
+          <span class="date-badge">Sosyal Hizmet</span>
+        </div>
+
+        <div class="author-note">
+          <div class="author-label">Hazırlayan</div>
           <h3 class="author-name">Nihal ÇELİK</h3>
           <div class="author-role">İstanbul Sabahattin Zaim Üniversitesi • Sosyal Hizmet Bölümü 2. Sınıf Öğrencisi</div>
           <p class="author-bio">
             İnsanların duyulmaya, anlaşılmaya ve bazen sadece yargılanmadan içini dökmeye ihtiyaç duyduğuna inanıyorum. Sosyal hizmet eğitimimle birlikte insan odaklı, iyileştirici ve umut veren küçük dokunuşları bu sayfada bir araya getiriyorum.
           </p>
         </div>
-      </div>
-    </section>
+      </section>
 
-  </main>
+    </main>
+  </div>
 
   <footer>
     © 2026 <span>Nihal ÇELİK</span> • İstanbul Sabahattin Zaim Üniversitesi Sosyal Hizmet Bölümü
   </footer>
 
   <script>
-    /* Scroll Kelime Sahnesi Mantığı */
-    const scrollSection = document.getElementById('kelime-akisi');
-    const wordRibbon = document.getElementById('wordRibbon');
-    const scrollQuote = document.getElementById('scrollQuote');
-    let scrollTicking = false;
+    /* ÇOK SAHNELİ SİNEMATİK SCROLL MOTORU */
+    const cinemaTrack = document.getElementById('yolculuk');
+    const cinemaStage = document.getElementById('cinemaStage');
+    const mainHeader = document.getElementById('mainHeader');
+    const layerOne = document.getElementById('layerOne');
+    const heroIntro = document.getElementById('heroIntro');
+    const fallWords = document.querySelectorAll('.fall-word');
+    const vesselCore = document.getElementById('vesselCore');
+    const layerTwo = document.getElementById('layerTwo');
+    const stationsTrack = document.getElementById('stationsTrack');
+    const layerThree = document.getElementById('layerThree');
+    const journeyRoad = document.getElementById('journeyRoad');
+    const travelerDot = document.getElementById('travelerDot');
+    const waveOne = document.getElementById('waveOne');
+    const waveTwo = document.getElementById('waveTwo');
+    const waveThree = document.getElementById('waveThree');
+    const scrollCue = document.getElementById('scrollCue');
 
-    function kelimeSahnesiniGuncelle() {
-      scrollTicking = false;
-      if (!scrollSection || !wordRibbon || !scrollQuote) return;
+    function lerp(a, b, t) {
+      return a + (b - a) * t;
+    }
 
-      const rect = scrollSection.getBoundingClientRect();
-      const scrollableDistance = rect.height - window.innerHeight;
-      let progress = 0;
+    function clamp01(v) {
+      return Math.min(1, Math.max(0, v));
+    }
 
-      if (scrollableDistance > 0) {
-        progress = Math.min(1, Math.max(0, -rect.top / scrollableDistance));
+    function renkKaristir(c1, c2, t) {
+      const r = Math.round(lerp(c1[0], c2[0], t));
+      const g = Math.round(lerp(c1[1], c2[1], t));
+      const b = Math.round(lerp(c1[2], c2[2], t));
+      return `rgb(${r}, ${g}, ${b})`;
+    }
+
+    let rafId = null;
+
+    function sahneyiGuncelle() {
+      rafId = null;
+      const rect = cinemaTrack.getBoundingClientRect();
+      const totalScroll = rect.height - window.innerHeight;
+      const p = totalScroll > 0 ? clamp01(-rect.top / totalScroll) : 0;
+
+      /* Arka plan rengi: Krem (#F3F3F1) -> Gece (#121722) -> Derin Okyanus (#0C1B2A) */
+      const cream = [243, 243, 241];
+      const night = [18, 23, 34];
+      const ocean = [12, 27, 42];
+
+      if (p < 0.36) {
+        const t = clamp01((p - 0.22) / 0.14);
+        cinemaStage.style.backgroundColor = renkKaristir(cream, night, t);
+      } else if (p < 0.72) {
+        cinemaStage.style.backgroundColor = renkKaristir(night, night, 1);
+      } else {
+        const t = clamp01((p - 0.72) / 0.18);
+        cinemaStage.style.backgroundColor = renkKaristir(night, ocean, t);
       }
 
-      const shiftX = (0.45 - progress) * 280;
-      wordRibbon.style.transform = `translate3d(${shiftX}px, 0, 0)`;
-      scrollQuote.classList.toggle('is-visible', progress > 0.25);
+      const karanlikMod = p > 0.27 && p < 0.99;
+      mainHeader.classList.toggle('dark-nav', karanlikMod);
+      scrollCue.classList.toggle('light', karanlikMod);
+      scrollCue.style.opacity = p > 0.92 ? '0' : '1';
+
+      /* SAHNE 1 (0.00 - 0.34): Yukarıdan düşen duygu kelimeleri */
+      const s1Fade = 1 - clamp01((p - 0.24) / 0.10);
+      layerOne.style.opacity = s1Fade;
+      heroIntro.style.transform = `translateY(${-p * 90}px)`;
+
+      fallWords.forEach((word) => {
+        const targetX = parseFloat(word.dataset.x);
+        const targetY = parseFloat(word.dataset.y);
+        const targetRot = parseFloat(word.dataset.rot);
+        const delay = parseFloat(word.dataset.delay);
+
+        const localP = clamp01((p - delay * 0.4) / 0.20);
+        const startY = -240;
+        const curY = lerp(startY, targetY, localP);
+        const curX = lerp(targetX * 1.4, targetX, localP);
+        const curRot = lerp(targetRot * 2.4, targetRot, localP);
+
+        /* 0.20 sonrasında kelimeler merkezdeki kapsüle doğru toplanır */
+        const mergeP = clamp01((p - 0.20) / 0.10);
+        const finalX = lerp(curX, 0, mergeP);
+        const finalY = lerp(curY, 165, mergeP);
+        const finalScale = lerp(1, 0.45, mergeP);
+
+        word.style.opacity = clamp01(localP * 1.6) * (1 - mergeP * 0.85);
+        word.style.transform = `translate3d(${finalX}px, ${finalY}px, 0) rotate(${curRot}deg) scale(${finalScale})`;
+      });
+
+      const vesselScale = lerp(0.86, 1.08, clamp01(p / 0.25));
+      vesselCore.style.transform = `scale(${vesselScale})`;
+
+      /* SAHNE 2 (0.30 - 0.68): Gece atmosferi & yatay duygu istasyonları */
+      const s2In = clamp01((p - 0.28) / 0.08);
+      const s2Out = 1 - clamp01((p - 0.62) / 0.08);
+      const s2Opacity = Math.min(s2In, s2Out);
+      layerTwo.style.opacity = s2Opacity;
+      layerTwo.classList.toggle('active', s2Opacity > 0.35);
+
+      const s2Progress = clamp01((p - 0.30) / 0.36);
+      const maxShift = Math.max(420, stationsTrack.scrollWidth - window.innerWidth + 140);
+      const trackX = lerp(window.innerWidth * 0.22, -maxShift * 0.68, s2Progress);
+      stationsTrack.style.transform = `translate3d(${trackX}px, 0, 0)`;
+
+      /* SAHNE 3 (0.64 - 1.00): Kuşbakışı yolculuk & okyanus dalgaları */
+      const s3In = clamp01((p - 0.64) / 0.10);
+      layerThree.style.opacity = s3In;
+
+      const s3Progress = clamp01((p - 0.66) / 0.32);
+      if (journeyRoad && journeyRoad.getTotalLength) {
+        const len = journeyRoad.getTotalLength();
+        const pt = journeyRoad.getPointAtLength(len * s3Progress);
+        travelerDot.setAttribute('transform', `translate(${pt.x}, ${pt.y})`);
+      }
+
+      waveOne.setAttribute('r', (80 + s3Progress * 95).toFixed(1));
+      waveTwo.setAttribute('r', (150 + s3Progress * 130).toFixed(1));
+      waveThree.setAttribute('r', (230 + s3Progress * 165).toFixed(1));
     }
 
     window.addEventListener('scroll', () => {
-      if (!scrollTicking) {
-        window.requestAnimationFrame(kelimeSahnesiniGuncelle);
-        scrollTicking = true;
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(sahneyiGuncelle);
       }
     }, { passive: true });
 
-    window.addEventListener('resize', kelimeSahnesiniGuncelle);
-    kelimeSahnesiniGuncelle();
+    window.addEventListener('resize', sahneyiGuncelle);
+    sahneyiGuncelle();
+
+    /* Duygu Kartına Tıklayınca İlgili Mesajı Seçip Aşağı Götürme */
+    function duyguyaGit(motivasyonIndex, duyguAdi) {
+      if (typeof motivasyonuGoster === 'function') {
+        aktifIndex = motivasyonIndex % motivasyonlar.length;
+        motivasyonuGoster(aktifIndex);
+      }
+      const moodBtns = document.querySelectorAll('.mood-btn');
+      moodBtns.forEach((btn) => {
+        const eslesti = btn.getAttribute('data-mood') === duyguAdi;
+        btn.classList.toggle('active', eslesti);
+        if (eslesti) seciliDuygu = duyguAdi;
+      });
+      document.getElementById('motivasyon').scrollIntoView({ behavior: 'smooth' });
+    }
 
     /* Tarih ve Günlük Motivasyonlar */
     const bugun = new Date();
@@ -717,39 +1017,39 @@
 
     const motivasyonlar = [
       {
-        tema: "Kendine Şefkat",
-        mesaj: "Her şeyi aynı gün çözmek zorunda değilsin. Bugün sadece elinden gelen kadarını yapmak ve dinlenmeye izin vermek de ilerlemenin bir parçasıdır.",
-        adim: "5 dakika ekranlardan uzaklaş ve derin bir nefes alıp omuzlarını gevşet."
+        tema: "Kaygıyı Yavaşlatmak",
+        mesaj: "Zihnindeki tüm senaryoları şu dakika çözmek zorunda değilsin. Şu an güvendesin ve sadece tek bir nefese odaklanman yeterli.",
+        adim: "5 dakika ekranlardan uzaklaş, omuzlarını gevşet ve 4 saniye nefes alıp 6 saniyede ver."
       },
       {
-        tema: "Küçük Başlangıçlar",
-        mesaj: "Gözünde büyüyen işler çoğu zaman tek seferde bitirilmesi gerekmediği için ağırdır. Bugün sadece ilk 10 dakikalık adımı atman yeterli.",
-        adim: "Ertelediğin tek bir işi seç ve sadece ilk küçük parçasını tamamla."
+        tema: "Kendine Şefkat",
+        mesaj: "Yorgun hissetmen zayıflık değil, insan olmanın en doğal hali. Bugün sadece elinden gelen kadarını yapmak ve dinlenmek de ilerlemenin parçasıdır.",
+        adim: "Bugün kendine fazladan 15 dakikalık sessiz bir mola armağan et."
       },
       {
         tema: "Duygularına Alan Açmak",
-        mesaj: "Bugün kendini enerjik hissetmiyorsan bu zayıflık değil, insani bir durumdur. Duygularını bastırmak yerine onlara nazikçe yer aç.",
-        adim: "Aşağıdaki günlük alanına şu an hissettiğin tek bir duyguyu dürüstçe yaz."
+        mesaj: "Kırılgan hissettiğin anlarda kendini yargılamak yerine duygularına nazikçe yer aç. Duyulmayı hak ediyorsun.",
+        adim: "Aşağıdaki günlük alanına şu an içinden geçen tek bir cümleyi dürüstçe bırak."
       },
       {
         tema: "Kendi Hızın",
         mesaj: "Başkalarının temposu senin ölçün değil. Kendi yolunda, kendi ritminle attığın her adım seni olman gereken yere yaklaştırıyor.",
-        adim: "Bugün kendini başkalarıyla kıyasladığın bir düşünceyi fark et ve nazikçe bırak."
+        adim: "Kendini başkalarıyla kıyasladığın bir düşünceyi fark et ve nazikçe bırak."
       },
       {
-        tema: "Bugünün Değeri",
-        mesaj: "Dünün keşkeleri ya da yarının belirsizlikleri yerine şu an elinde olan tek zaman dilimine odaklan: bugün hâlâ yeni bir sayfa açabilirsin.",
-        adim: "Bugün seni gülümseten veya iyi hissettiren küçücük bir anı not et."
+        tema: "Umut & Yeniden Başlamak",
+        mesaj: "Dünün keşkeleri yerine şu an elinde olan zamana odaklan: bugün hâlâ yeni ve sakin bir sayfa açabilirsin.",
+        adim: "Bugün seni iyi hissettiren küçücük bir detayı aşağıya not et."
       },
       {
         tema: "İçsel Dayanıklılık",
         mesaj: "Daha önce geçmez sandığın pek çok zorlu günün içinden geçip bugüne geldin. İçindeki o sessiz güç hâlâ seninle.",
-        adim: "Kendine bugün teşekkür etmek istediğin bir özelliğini hatırlat."
+        adim: "Bugün kendine teşekkür etmek istediğin bir özelliğini hatırla."
       },
       {
-        tema: "Sınır Koyabilmek",
-        mesaj: "Herkese yetişmeye çalışırken kendini en sona bırakma. Bugün kendi enerjini korumak için hayır diyebilmek en sağlıklı tercih olabilir.",
-        adim: "Bugün sadece kendin için ayıracağın 20 dakikalık bir zaman dilimi belirle."
+        tema: "Sınır & Huzur",
+        mesaj: "Herkese yetişmeye çalışırken kendini en sona bırakma. Kendi enerjini korumak için sınır koyabilmek en sağlıklı seçimdir.",
+        adim: "Bugün yalnızca sana iyi gelen bir aktiviteye 20 dakika ayır."
       }
     ];
 
