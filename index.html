@@ -69,7 +69,7 @@
     }
 
     .nav-container {
-      max-width: 1080px;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 15px 24px;
       display: flex;
@@ -92,7 +92,7 @@
     }
 
     header.dark-nav .brand,
-    header.dark-nav nav button,
+    header.dark-nav nav button.nav-trigger,
     header.dark-nav nav a {
       color: var(--text-light);
     }
@@ -106,7 +106,7 @@
 
     nav {
       display: flex;
-      gap: 18px;
+      gap: 16px;
       flex-wrap: wrap;
       align-items: center;
     }
@@ -118,7 +118,7 @@
       font-family: 'Plus Jakarta Sans', sans-serif;
       text-decoration: none;
       color: var(--text-dark);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 500;
       cursor: pointer;
       padding: 4px 2px;
@@ -129,6 +129,45 @@
     nav button.nav-trigger:hover,
     nav button.nav-trigger.is-selected {
       color: var(--gold-primary);
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--gold-light);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+      transition: background 0.35s ease, border-color 0.35s ease;
+    }
+
+    header.dark-nav .lang-switch {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(196, 160, 90, 0.38);
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.22s ease, color 0.22s ease;
+    }
+
+    header.dark-nav .lang-btn {
+      color: rgba(245, 242, 235, 0.72);
+    }
+
+    .lang-btn.active {
+      background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+      color: #FFFFFF;
     }
 
     /* SİNEMATİK ÇOK SAHNELİ SCROLL ALANI */
@@ -228,7 +267,7 @@
     .vessel-core {
       position: absolute;
       bottom: 18px;
-      width: 220px;
+      width: 230px;
       height: 54px;
       border-radius: 999px;
       background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
@@ -236,8 +275,8 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.85rem;
-      letter-spacing: 1.6px;
+      font-size: 0.82rem;
+      letter-spacing: 1.5px;
       text-transform: uppercase;
       font-weight: 600;
       box-shadow: 0 14px 34px rgba(143, 111, 54, 0.35);
@@ -1087,16 +1126,20 @@
 
   <header id="mainHeader">
     <div class="nav-container">
-      <a href="#yolculuk" class="brand">
+      <a href="#yolculuk" class="brand" data-i18n="brandName">
         <span class="brand-dot"></span>
         İçsel Pusula
       </a>
       <nav>
-        <a href="#yolculuk">Duygu Yolculuğu</a>
-        <button type="button" class="nav-trigger" data-nav-door="motivasyon" onclick="kapıyıAc('motivasyon')">Günlük Motivasyon</button>
-        <button type="button" class="nav-trigger" data-nav-door="nefes-molasi" onclick="kapıyıAc('nefes-molasi')">Nefes Molası</button>
-        <button type="button" class="nav-trigger" data-nav-door="gunluk" onclick="kapıyıAc('gunluk')">İçini Dök</button>
-        <button type="button" class="nav-trigger" data-nav-door="hakkinda" onclick="kapıyıAc('hakkinda')">Hakkında</button>
+        <a href="#yolculuk" data-i18n="navJourney">Duygu Yolculuğu</a>
+        <button type="button" class="nav-trigger" data-nav-door="motivasyon" data-i18n="navMotivation" onclick="kapıyıAc('motivasyon')">Günlük Motivasyon</button>
+        <button type="button" class="nav-trigger" data-nav-door="nefes-molasi" data-i18n="navBreath" onclick="kapıyıAc('nefes-molasi')">Nefes Molası</button>
+        <button type="button" class="nav-trigger" data-nav-door="gunluk" data-i18n="navJournal" onclick="kapıyıAc('gunluk')">İçini Dök</button>
+        <button type="button" class="nav-trigger" data-nav-door="hakkinda" data-i18n="navAbout" onclick="kapıyıAc('hakkinda')">Hakkında</button>
+        <div class="lang-switch" role="group" aria-label="Language selector">
+          <button type="button" id="btnLangTr" class="lang-btn active" onclick="dilDegistir('tr')">TR</button>
+          <button type="button" id="btnLangEn" class="lang-btn" onclick="dilDegistir('en')">EN</button>
+        </div>
       </nav>
     </div>
   </header>
@@ -1108,61 +1151,61 @@
       <!-- SAHNE 1: DÜŞEN VE BİRLEŞEN DUYGU KELİMELERİ -->
       <div id="layerOne" class="stage-layer">
         <div id="heroIntro" class="hero-intro">
-          <span class="eyebrow">İçsel Pusula</span>
-          <h1>Bugün Kendine İyi Gel</h1>
-          <p>Sayfayı yavaşça aşağı kaydır; zihnindeki dağınık kelimeler aşağı süzülüp tek bir sakin nefeste toplansın.</p>
+          <span class="eyebrow" data-i18n="heroEyebrow">İçsel Pusula</span>
+          <h1 data-i18n="heroTitle">Bugün Kendine İyi Gel</h1>
+          <p data-i18n="heroSubtitle">Sayfayı yavaşça aşağı kaydır; zihnindeki dağınık kelimeler aşağı süzülüp tek bir sakin nefeste toplansın.</p>
         </div>
 
         <div class="falling-words-arena">
-          <div class="fall-word" data-x="-170" data-y="45" data-rot="-8" data-delay="0.00">Telaş</div>
-          <div class="fall-word" data-x="165" data-y="35" data-rot="7" data-delay="0.06">Yorgunluk</div>
-          <div class="fall-word highlight" data-x="-85" data-y="112" data-rot="-4" data-delay="0.12">Nefes Al</div>
-          <div class="fall-word highlight" data-x="95" data-y="108" data-rot="5" data-delay="0.18">Şefkat</div>
-          <div id="vesselCore" class="vessel-core">İçsel Yolculuk</div>
+          <div class="fall-word" data-x="-170" data-y="45" data-rot="-8" data-delay="0.00" data-i18n="wordRush">Telaş</div>
+          <div class="fall-word" data-x="165" data-y="35" data-rot="7" data-delay="0.06" data-i18n="wordTired">Yorgunluk</div>
+          <div class="fall-word highlight" data-x="-85" data-y="112" data-rot="-4" data-delay="0.12" data-i18n="wordBreathe">Nefes Al</div>
+          <div class="fall-word highlight" data-x="95" data-y="108" data-rot="5" data-delay="0.18" data-i18n="wordCompassion">Şefkat</div>
+          <div id="vesselCore" class="vessel-core" data-i18n="vesselLabel">İçsel Yolculuk</div>
         </div>
       </div>
 
       <!-- SAHNE 2: GECE ATMOSFERİ & YATAY DUYGU İSTASYONLARI -->
       <div id="layerTwo" class="stage-layer night-layer">
         <div class="night-header">
-          <h2>Her Duygunun Sende<br><span>Bir Yeri Var</span></h2>
-          <p>Bir duygu kartına dokun; seni doğrudan o duyguya iyi gelecek mesaja ve günlük alanına götürsün.</p>
+          <h2 data-i18n-html="nightTitle">Her Duygunun Sende<br><span>Bir Yeri Var</span></h2>
+          <p data-i18n="nightSubtitle">Bir duygu kartına dokun; seni doğrudan o duyguya iyi gelecek mesaja ve günlük alanına götürsün.</p>
         </div>
 
         <div id="stationsTrack" class="emotion-stations-track">
           <div class="emotion-card" onclick="duyguyaGit(0, 'Kaygılı')">
-            <span class="emotion-card-tag">Durak 01</span>
-            <h3>Kaygı &amp; Telaş</h3>
-            <p>Zihnin aynı anda on farklı ihtimali taşırken durup sadece şu ana dönmek.</p>
-            <span class="emotion-card-cta">Bu durakta mola ver →</span>
+            <span class="emotion-card-tag" data-i18n="station1Tag">Durak 01</span>
+            <h3 data-i18n="station1Title">Kaygı &amp; Telaş</h3>
+            <p data-i18n="station1Desc">Zihnin aynı anda on farklı ihtimali taşırken durup sadece şu ana dönmek.</p>
+            <span class="emotion-card-cta" data-i18n="stationCta">Bu durakta mola ver →</span>
           </div>
 
           <div class="emotion-card" onclick="duyguyaGit(1, 'Yorgun')">
-            <span class="emotion-card-tag">Durak 02</span>
-            <h3>Yorgunluk</h3>
-            <p>Her şeye yetişmeye çalışmaktan yorulduğunda kendine dinlenme hakkı tanımak.</p>
-            <span class="emotion-card-cta">Bu durakta mola ver →</span>
+            <span class="emotion-card-tag" data-i18n="station2Tag">Durak 02</span>
+            <h3 data-i18n="station2Title">Yorgunluk</h3>
+            <p data-i18n="station2Desc">Her şeye yetişmeye çalışmaktan yorulduğunda kendine dinlenme hakkı tanımak.</p>
+            <span class="emotion-card-cta" data-i18n="stationCta">Bu durakta mola ver →</span>
           </div>
 
           <div class="emotion-card" onclick="duyguyaGit(2, 'Kırgın')">
-            <span class="emotion-card-tag">Durak 03</span>
-            <h3>Kırgınlık &amp; Hassasiyet</h3>
-            <p>Duygularını saklamak yerine onlara yargısız ve şefkatli bir alan açmak.</p>
-            <span class="emotion-card-cta">Bu durakta mola ver →</span>
+            <span class="emotion-card-tag" data-i18n="station3Tag">Durak 03</span>
+            <h3 data-i18n="station3Title">Kırgınlık &amp; Hassasiyet</h3>
+            <p data-i18n="station3Desc">Duygularını saklamak yerine onlara yargısız ve şefkatli bir alan açmak.</p>
+            <span class="emotion-card-cta" data-i18n="stationCta">Bu durakta mola ver →</span>
           </div>
 
           <div class="emotion-card" onclick="duyguyaGit(4, 'Umutlu')">
-            <span class="emotion-card-tag">Durak 04</span>
-            <h3>Umut &amp; Yeniden Başlamak</h3>
-            <p>Dünün yükünü geride bırakıp bugün küçücük yeni bir adım atabilmek.</p>
-            <span class="emotion-card-cta">Bu durakta mola ver →</span>
+            <span class="emotion-card-tag" data-i18n="station4Tag">Durak 04</span>
+            <h3 data-i18n="station4Title">Umut &amp; Yeniden Başlamak</h3>
+            <p data-i18n="station4Desc">Dünün yükünü geride bırakıp bugün küçücük yeni bir adım atabilmek.</p>
+            <span class="emotion-card-cta" data-i18n="stationCta">Bu durakta mola ver →</span>
           </div>
 
           <div class="emotion-card" onclick="duyguyaGit(6, 'Huzurlu')">
-            <span class="emotion-card-tag">Durak 05</span>
-            <h3>Sınır &amp; Huzur</h3>
-            <p>Kendi enerjini koruyarak kendine nazik bir alan ayırabilmek.</p>
-            <span class="emotion-card-cta">Bu durakta mola ver →</span>
+            <span class="emotion-card-tag" data-i18n="station5Tag">Durak 05</span>
+            <h3 data-i18n="station5Title">Sınır &amp; Huzur</h3>
+            <p data-i18n="station5Desc">Kendi enerjini koruyarak kendine nazik bir alan ayırabilmek.</p>
+            <span class="emotion-card-cta" data-i18n="stationCta">Bu durakta mola ver →</span>
           </div>
         </div>
       </div>
@@ -1201,12 +1244,12 @@
         </svg>
 
         <div class="aerial-caption">
-          <h2>Yolun Seni Kendine Çıkarıyor</h2>
-          <p>Duygularını fark ettin; şimdi aşağıda hangi durağa basarsan o sahne senin için açılsın.</p>
+          <h2 data-i18n="aerialTitle">Yolun Seni Kendine Çıkarıyor</h2>
+          <p data-i18n="aerialSubtitle">Duygularını fark ettin; şimdi aşağıda hangi durağa basarsan o sahne senin için açılsın.</p>
         </div>
       </div>
 
-      <div id="scrollCue" class="scroll-cue">Aşağı Kaydır ↓</div>
+      <div id="scrollCue" class="scroll-cue" data-i18n="scrollCue">Aşağı Kaydır ↓</div>
     </div>
   </section>
 
@@ -1215,74 +1258,74 @@
     <main class="container">
 
       <div id="portalIntro" class="portal-intro on-dark">
-        <span class="eyebrow">İçsel Pusula • Duraklar</span>
-        <h2>Bugün Hangi Kapıyı Açmak İstersin?</h2>
-        <p>Hepsi alt alta yığılmaz; hangi bölüme basarsan yalnızca o sahne animasyonla açılır.</p>
+        <span class="eyebrow" data-i18n="portalEyebrow">İçsel Pusula • Duraklar</span>
+        <h2 data-i18n="portalTitle">Bugün Hangi Kapıyı Açmak İstersin?</h2>
+        <p data-i18n="portalSubtitle">Hepsi alt alta yığılmaz; hangi bölüme basarsan yalnızca o sahne animasyonla açılır.</p>
       </div>
 
       <!-- 4 AYRI KAPI BUTONU -->
       <div class="doors-grid" role="tablist" aria-label="Bölüm kapıları">
         <button type="button" class="door-btn is-open" data-door="motivasyon" onclick="kapıyıAc('motivasyon')">
-          <span class="door-num">Kapı 01</span>
-          <span class="door-title">Günün Motivasyonu</span>
-          <span class="door-sub">Bugünün odağı ve küçük adımı</span>
-          <span class="door-status">Açık • Sahneyi Gör</span>
+          <span class="door-num" data-i18n="door1Num">Kapı 01</span>
+          <span class="door-title" data-i18n="door1Title">Günün Motivasyonu</span>
+          <span class="door-sub" data-i18n="door1Sub">Bugünün odağı ve küçük adımı</span>
+          <span class="door-status" data-door-status>Açık • Sahneyi Gör</span>
         </button>
 
         <button type="button" class="door-btn" data-door="nefes-molasi" onclick="kapıyıAc('nefes-molasi')">
-          <span class="door-num">Kapı 02</span>
-          <span class="door-title">Nefes Alma Egzersizi</span>
-          <span class="door-sub">4 · 4 · 6 sakin nefes halkası</span>
-          <span class="door-status">Açmak için tıkla →</span>
+          <span class="door-num" data-i18n="door2Num">Kapı 02</span>
+          <span class="door-title" data-i18n="door2Title">Nefes Alma Egzersizi</span>
+          <span class="door-sub" data-i18n="door2Sub">4 · 4 · 6 sakin nefes halkası</span>
+          <span class="door-status" data-door-status>Açmak için tıkla →</span>
         </button>
 
         <button type="button" class="door-btn" data-door="gunluk" onclick="kapıyıAc('gunluk')">
-          <span class="door-num">Kapı 03</span>
-          <span class="door-title">İçini Dök &amp; Günlüğün</span>
-          <span class="door-sub">10 duygu tonu ve kişisel notların</span>
-          <span class="door-status">Açmak için tıkla →</span>
+          <span class="door-num" data-i18n="door3Num">Kapı 03</span>
+          <span class="door-title" data-i18n="door3Title">İçini Dök &amp; Günlüğün</span>
+          <span class="door-sub" data-i18n="door3Sub">10 duygu tonu ve kişisel notların</span>
+          <span class="door-status" data-door-status>Açmak için tıkla →</span>
         </button>
 
         <button type="button" class="door-btn" data-door="hakkinda" onclick="kapıyıAc('hakkinda')">
-          <span class="door-num">Kapı 04</span>
-          <span class="door-title">Hakkında</span>
-          <span class="door-sub">Nihal Çelik • Sosyal Hizmet</span>
-          <span class="door-status">Açmak için tıkla →</span>
+          <span class="door-num" data-i18n="door4Num">Kapı 04</span>
+          <span class="door-title" data-i18n="door4Title">Hakkında</span>
+          <span class="door-sub" data-i18n="door4Sub">Nihal Çelik • Sosyal Hizmet</span>
+          <span class="door-status" data-door-status>Açmak için tıkla →</span>
         </button>
       </div>
 
       <!-- AÇILAN TEK SAHNE ALANI -->
       <div class="active-panel-shell">
-        <div id="emptyStageHint" class="empty-stage-hint" style="display: none;">
+        <div id="emptyStageHint" class="empty-stage-hint" style="display: none;" data-i18n="emptyHint">
           Şu an tüm kapılar kapalı. Yukarıdaki dört duraktan birine basarak dilediğin sahneyi açabilirsin.
         </div>
 
         <!-- 1. GÜNLÜK MOTİVASYON SAHNESİ -->
         <section id="motivasyon" class="card scene-motivasyon is-active">
           <div class="section-header">
-            <h2 class="section-title">Günün Motivasyonu</h2>
+            <h2 class="section-title" data-i18n="motTitle">Günün Motivasyonu</h2>
             <div class="header-right">
               <span class="date-badge" id="todayDate"></span>
-              <button type="button" class="close-panel-btn" onclick="kapıyıKapat()">Kapat</button>
+              <button type="button" class="close-panel-btn" data-i18n="closeBtn" onclick="kapıyıKapat()">Kapat</button>
             </div>
           </div>
 
           <div id="motivationBox" class="motivation-box">
             <span class="motivation-tag" id="motivationTheme">Bugünün Odağı</span>
             <p class="motivation-text" id="motivationText"></p>
-            <p class="motivation-action"><strong>Bugün için küçük bir adım:</strong> <span id="motivationStep"></span></p>
+            <p class="motivation-action"><strong data-i18n="motStepLabel">Bugün için küçük bir adım:</strong> <span id="motivationStep"></span></p>
           </div>
 
-          <button type="button" class="btn-gold" onclick="yeniMotivasyonGetir()">Yeni Bir Motivasyon Al</button>
+          <button type="button" class="btn-gold" data-i18n="motNewBtn" onclick="yeniMotivasyonGetir()">Yeni Bir Motivasyon Al</button>
         </section>
 
         <!-- 2. NEFES ALMA EGZERSİZİ SAHNESİ -->
         <section id="nefes-molasi" class="card scene-nefes">
           <div class="section-header">
-            <h2 class="section-title">Nefes Alma Egzersizi</h2>
+            <h2 class="section-title" data-i18n="breathTitle">Nefes Alma Egzersizi</h2>
             <div class="header-right">
-              <span class="date-badge">4 · 4 · 6 Ritim</span>
-              <button type="button" class="close-panel-btn" onclick="kapıyıKapat()">Kapat</button>
+              <span class="date-badge" data-i18n="breathBadge">4 · 4 · 6 Ritim</span>
+              <button type="button" class="close-panel-btn" data-i18n="closeBtn" onclick="kapıyıKapat()">Kapat</button>
             </div>
           </div>
 
@@ -1296,17 +1339,17 @@
             </div>
 
             <div class="breath-info">
-              <p class="breath-desc">
+              <p class="breath-desc" data-i18n="breathDesc">
                 Zihnindeki gürültü yükseldiğinde tek bir nefese dön. Rehberli ritmi başlatıp halkanın genişleyip daralışıyla birlikte omuzlarını gevşetebilirsin.
               </p>
               <div class="breath-rhythm-bar">
-                <span class="rhythm-pill">4 sn Nefes Al</span>
-                <span class="rhythm-pill">4 sn Tut</span>
-                <span class="rhythm-pill">6 sn Yavaşça Ver</span>
+                <span class="rhythm-pill" data-i18n="pillInhale">4 sn Nefes Al</span>
+                <span class="rhythm-pill" data-i18n="pillHold">4 sn Tut</span>
+                <span class="rhythm-pill" data-i18n="pillExhale">6 sn Yavaşça Ver</span>
               </div>
               <div class="breath-controls">
                 <button type="button" id="breathToggleBtn" class="btn-gold" onclick="nefesEgzersiziniDegistir()">Nefes Ritmini Başlat</button>
-                <button type="button" class="btn-outline-gold" onclick="duyguSec('Sakin'); kapıyıAc('gunluk');">Sakinlikle Günlüğe Geç</button>
+                <button type="button" class="btn-outline-gold" data-i18n="breathToJournal" onclick="duyguSec('Sakin'); kapıyıAc('gunluk');">Sakinlikle Günlüğe Geç</button>
               </div>
             </div>
           </div>
@@ -1315,14 +1358,14 @@
         <!-- 3. GÜNLÜK / İÇİNİ DÖKME SAHNESİ -->
         <section id="gunluk" class="card scene-gunluk" data-mood-tone="sakin">
           <div class="section-header">
-            <h2 class="section-title">İçini Dök &amp; Günlüğün</h2>
+            <h2 class="section-title" data-i18n="journalTitle">İçini Dök &amp; Günlüğün</h2>
             <div class="header-right">
-              <span class="date-badge">Kişisel Alanın</span>
-              <button type="button" class="close-panel-btn" onclick="kapıyıKapat()">Kapat</button>
+              <span class="date-badge" data-i18n="journalBadge">Kişisel Alanın</span>
+              <button type="button" class="close-panel-btn" data-i18n="closeBtn" onclick="kapıyıKapat()">Kapat</button>
             </div>
           </div>
 
-          <p class="journal-intro">
+          <p class="journal-intro" data-i18n="journalIntro">
             Bugün omuzlarında ne taşıyorsun, seni ne yordu ya da neye şükrediyorsun? Buraya kimseye açıklama yapmak zorunda olmadan içinden geçenleri bırakabilirsin.
           </p>
 
@@ -1346,8 +1389,8 @@
           <textarea id="journalInput" class="journal-textarea" placeholder="Bugün içimden geçenler..."></textarea>
 
           <div class="journal-controls">
-            <span class="privacy-note">Notların yalnızca senin cihazında (tarayıcında) saklanır; dışarıya gönderilmez.</span>
-            <button type="button" class="btn-gold" onclick="gunlukKaydet()">Bugünü Kaydet</button>
+            <span class="privacy-note" data-i18n="privacyNote">Notların yalnızca senin cihazında (tarayıcında) saklanır; dışarıya gönderilmez.</span>
+            <button type="button" class="btn-gold" data-i18n="saveJournalBtn" onclick="gunlukKaydet()">Bugünü Kaydet</button>
           </div>
 
           <div class="saved-entries" id="savedEntries"></div>
@@ -1356,18 +1399,18 @@
         <!-- 4. FOTOĞRAFSIZ HAKKINDA SAHNESİ -->
         <section id="hakkinda" class="card scene-hakkinda">
           <div class="section-header">
-            <h2 class="section-title">Hakkında</h2>
+            <h2 class="section-title" data-i18n="aboutTitle">Hakkında</h2>
             <div class="header-right">
-              <span class="date-badge">Sosyal Hizmet</span>
-              <button type="button" class="close-panel-btn" onclick="kapıyıKapat()">Kapat</button>
+              <span class="date-badge" data-i18n="aboutBadge">Sosyal Hizmet</span>
+              <button type="button" class="close-panel-btn" data-i18n="closeBtn" onclick="kapıyıKapat()">Kapat</button>
             </div>
           </div>
 
           <div class="author-note">
-            <div class="author-label">Hazırlayan</div>
+            <div class="author-label" data-i18n="authorLabel">Hazırlayan</div>
             <h3 class="author-name">Nihal Çelik</h3>
-            <div class="author-role">İstanbul Sabahattin Zaim Üniversitesi • Sosyal Hizmet Bölümü (2. Sınıf)</div>
-            <p class="author-bio">
+            <div class="author-role" data-i18n="authorRole">İstanbul Sabahattin Zaim Üniversitesi • Sosyal Hizmet Bölümü (2. Sınıf)</div>
+            <p class="author-bio" data-i18n="authorBio">
               İnsanların duyulmaya, anlaşılmaya ve bazen sadece yargılanmadan içini dökmeye ihtiyaç duyduğuna inanıyorum. Sosyal hizmet eğitimimle birlikte insan odaklı, iyileştirici ve umut veren küçük dokunuşları bu sayfada bir araya getiriyorum.
             </p>
           </div>
@@ -1382,6 +1425,374 @@
   </footer>
 
   <script>
+    /* ÇOK DİLLİ ÇEVİRİ VERİLERİ (TR / EN) */
+    const ceviriVerisi = {
+      tr: {
+        pageTitle: "İçsel Pusula | Duygu Yolculuğu & Günlük Motivasyon",
+        brandName: "İçsel Pusula",
+        navJourney: "Duygu Yolculuğu",
+        navMotivation: "Günlük Motivasyon",
+        navBreath: "Nefes Molası",
+        navJournal: "İçini Dök",
+        navAbout: "Hakkında",
+        heroEyebrow: "İçsel Pusula",
+        heroTitle: "Bugün Kendine İyi Gel",
+        heroSubtitle: "Sayfayı yavaşça aşağı kaydır; zihnindeki dağınık kelimeler aşağı süzülüp tek bir sakin nefeste toplansın.",
+        wordRush: "Telaş",
+        wordTired: "Yorgunluk",
+        wordBreathe: "Nefes Al",
+        wordCompassion: "Şefkat",
+        vesselLabel: "İçsel Yolculuk",
+        nightTitle: "Her Duygunun Sende<br><span>Bir Yeri Var</span>",
+        nightSubtitle: "Bir duygu kartına dokun; seni doğrudan o duyguya iyi gelecek mesaja ve günlük alanına götürsün.",
+        station1Tag: "Durak 01",
+        station1Title: "Kaygı & Telaş",
+        station1Desc: "Zihnin aynı anda on farklı ihtimali taşırken durup sadece şu ana dönmek.",
+        station2Tag: "Durak 02",
+        station2Title: "Yorgunluk",
+        station2Desc: "Her şeye yetişmeye çalışmaktan yorulduğunda kendine dinlenme hakkı tanımak.",
+        station3Tag: "Durak 03",
+        station3Title: "Kırgınlık & Hassasiyet",
+        station3Desc: "Duygularını saklamak yerine onlara yargısız ve şefkatli bir alan açmak.",
+        station4Tag: "Durak 04",
+        station4Title: "Umut & Yeniden Başlamak",
+        station4Desc: "Dünün yükünü geride bırakıp bugün küçücük yeni bir adım atabilmek.",
+        station5Tag: "Durak 05",
+        station5Title: "Sınır & Huzur",
+        station5Desc: "Kendi enerjini koruyarak kendine nazik bir alan ayırabilmek.",
+        stationCta: "Bu durakta mola ver →",
+        aerialTitle: "Yolun Seni Kendine Çıkarıyor",
+        aerialSubtitle: "Duygularını fark ettin; şimdi aşağıda hangi durağa basarsan o sahne senin için açılsın.",
+        scrollCue: "Aşağı Kaydır ↓",
+        portalEyebrow: "İçsel Pusula • Duraklar",
+        portalTitle: "Bugün Hangi Kapıyı Açmak İstersin?",
+        portalSubtitle: "Hepsi alt alta yığılmaz; hangi bölüme basarsan yalnızca o sahne animasyonla açılır.",
+        door1Num: "Kapı 01",
+        door1Title: "Günün Motivasyonu",
+        door1Sub: "Bugünün odağı ve küçük adımı",
+        door2Num: "Kapı 02",
+        door2Title: "Nefes Alma Egzersizi",
+        door2Sub: "4 · 4 · 6 sakin nefes halkası",
+        door3Num: "Kapı 03",
+        door3Title: "İçini Dök & Günlüğün",
+        door3Sub: "10 duygu tonu ve kişisel notların",
+        door4Num: "Kapı 04",
+        door4Title: "Hakkında",
+        door4Sub: "Nihal Çelik • Sosyal Hizmet",
+        doorOpenStatus: "Açık • Sahneyi Gör",
+        doorClosedStatus: "Açmak için tıkla →",
+        emptyHint: "Şu an tüm kapılar kapalı. Yukarıdaki dört duraktan birine basarak dilediğin sahneyi açabilirsin.",
+        closeBtn: "Kapat",
+        motTitle: "Günün Motivasyonu",
+        motStepLabel: "Bugün için küçük bir adım:",
+        motNewBtn: "Yeni Bir Motivasyon Al",
+        breathTitle: "Nefes Alma Egzersizi",
+        breathBadge: "4 · 4 · 6 Ritim",
+        breathDesc: "Zihnindeki gürültü yükseldiğinde tek bir nefese dön. Rehberli ritmi başlatıp halkanın genişleyip daralışıyla birlikte omuzlarını gevşetebilirsin.",
+        pillInhale: "4 sn Nefes Al",
+        pillHold: "4 sn Tut",
+        pillExhale: "6 sn Yavaşça Ver",
+        breathStartBtn: "Nefes Ritmini Başlat",
+        breathStopBtn: "Ritmi Durdur",
+        breathReadyPhase: "Hazır",
+        breathReadySub: "Ritmi başlat",
+        breathToJournal: "Sakinlikle Günlüğe Geç",
+        journalTitle: "İçini Dök & Günlüğün",
+        journalBadge: "Kişisel Alanın",
+        journalIntro: "Bugün omuzlarında ne taşıyorsun, seni ne yordu ya da neye şükrediyorsun? Buraya kimseye açıklama yapmak zorunda olmadan içinden geçenleri bırakabilirsin.",
+        journalPlaceholder: "Bugün içimden geçenler...",
+        privacyNote: "Notların yalnızca senin cihazında (tarayıcında) saklanır; dışarıya gönderilmez.",
+        saveJournalBtn: "Bugünü Kaydet",
+        emptyJournalAlert: "Kaydetmeden önce birkaç cümle yazabilirsin.",
+        moodLabelPrefix: "Ruh Hali",
+        deleteEntryBtn: "Sil",
+        aboutTitle: "Hakkında",
+        aboutBadge: "Sosyal Hizmet",
+        authorLabel: "Hazırlayan",
+        authorRole: "İstanbul Sabahattin Zaim Üniversitesi • Sosyal Hizmet Bölümü (2. Sınıf)",
+        authorBio: "İnsanların duyulmaya, anlaşılmaya ve bazen sadece yargılanmadan içini dökmeye ihtiyaç duyduğuna inanıyorum. Sosyal hizmet eğitimimle birlikte insan odaklı, iyileştirici ve umut veren küçük dokunuşları bu sayfada bir araya getiriyorum.",
+        dateLocale: "tr-TR",
+        dateOptions: { day: 'numeric', month: 'long', year: 'numeric', weekday: 'long' },
+        entryDateOptions: { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' },
+        motivations: [
+          {
+            tema: "Kaygıyı Yavaşlatmak",
+            mesaj: "Zihnindeki tüm senaryoları şu dakika çözmek zorunda değilsin. Şu an güvendesin ve sadece tek bir nefese odaklanman yeterli.",
+            adim: "5 dakika ekranlardan uzaklaş, omuzlarını gevşet ve 4 saniye nefes alıp 6 saniyede ver."
+          },
+          {
+            tema: "Kendine Şefkat",
+            mesaj: "Yorgun hissetmen zayıflık değil, insan olmanın en doğal hali. Bugün sadece elinden gelen kadarını yapmak ve dinlenmek de ilerlemenin parçasıdır.",
+            adim: "Bugün kendine fazladan 15 dakikalık sessiz bir mola armağan et."
+          },
+          {
+            tema: "Duygularına Alan Açmak",
+            mesaj: "Kırgın ya da hassas hissettiğin anlarda kendini yargılamak yerine duygularına nazikçe yer aç. Duyulmayı hak ediyorsun.",
+            adim: "Günlük kapısını açıp şu an içinden geçen tek bir cümleyi dürüstçe bırak."
+          },
+          {
+            tema: "Kendi Hızın",
+            mesaj: "Başkalarının temposu senin ölçün değil. Kendi yolunda, kendi ritminle attığın her adım seni olman gereken yere yaklaştırıyor.",
+            adim: "Kendini başkalarıyla kıyasladığın bir düşünceyi fark et ve nazikçe bırak."
+          },
+          {
+            tema: "Umut & Yeniden Başlamak",
+            mesaj: "Dünün keşkeleri yerine şu an elinde olan zamana odaklan: bugün hâlâ yeni ve sakin bir sayfa açabilirsin.",
+            adim: "Bugün seni iyi hissettiren küçücük bir detayı günlüğüne not et."
+          },
+          {
+            tema: "İçsel Dayanıklılık",
+            mesaj: "Daha önce geçmez sandığın pek çok zorlu günün içinden geçip bugüne geldin. İçindeki o sessiz güç hâlâ seninle.",
+            adim: "Bugün kendine teşekkür etmek istediğin bir özelliğini hatırla."
+          },
+          {
+            tema: "Sınır & Huzur",
+            mesaj: "Herkese yetişmeye çalışırken kendini en sona bırakma. Kendi enerjini korumak için sınır koyabilmek en sağlıklı seçimdir.",
+            adim: "Bugün yalnızca sana iyi gelen bir aktiviteye 20 dakika ayır."
+          }
+        ],
+        moods: {
+          "Sakin": { label: "Sakin", whisper: "Sakin bir alan: acele etmeden, içinden geldiği gibi yazabilirsin." },
+          "Umutlu": { label: "Umutlu", whisper: "Umutlu bir kıvılcım: bugün seni heyecanlandıran o küçük ışığı buraya bırak." },
+          "Yorgun": { label: "Yorgun", whisper: "Yorgun bir gün: uzun cümleler kurmak zorunda değilsin, tek bir kelime bile yeter." },
+          "Düşünceli": { label: "Düşünceli", whisper: "Düşünceli bir an: zihninde dönüp duran o düşünceyi kağıda serip biraz hafifleyebilirsin." },
+          "Kaygılı": { label: "Kaygılı", whisper: "Kaygılı bir zihin: seni sıkan şeyi buraya yazmak onu görünür ve daha yönetilebilir kılar." },
+          "Huzurlu": { label: "Huzurlu", whisper: "Huzurlu bir mola: şu an iyi hissettiren bu dengeyi kendin için not et." },
+          "Kırgın": { label: "Kırgın", whisper: "Kırgın bir kalp: incindiğini fark etmek ve bunu saklamadan kabul etmek iyileşmenin ilk adımıdır." },
+          "Minnettar": { label: "Minnettar", whisper: "Minnettar bir bakış: bugün şükrettiğin o küçük ayrıntıyı ileride dönüp okumak için kaydet." },
+          "Bunalmış": { label: "Bunalmış", whisper: "Bunalmış hissettiğinde her şeyi çözmeye çalışma; önce derin bir nefes al, sonra tek bir cümle yaz." },
+          "Cesur": { label: "Cesur", whisper: "Cesur bir adım: bugün kendi adına attığın o küçük ama kıymetli adımı kendine hatırlat." }
+        },
+        breathPhases: {
+          inhale: "Nefes Al",
+          hold: "Tut",
+          exhale: "Ver",
+          secSuffix: "sn"
+        }
+      },
+
+      en: {
+        pageTitle: "Inner Compass | Emotional Journey & Daily Motivation",
+        brandName: "Inner Compass",
+        navJourney: "Emotional Journey",
+        navMotivation: "Daily Motivation",
+        navBreath: "Breath Pause",
+        navJournal: "Let It Out",
+        navAbout: "About",
+        heroEyebrow: "Inner Compass",
+        heroTitle: "Be Kind to Yourself Today",
+        heroSubtitle: "Scroll gently down; let scattered thoughts in your mind drift down and gather into one calm breath.",
+        wordRush: "Rush",
+        wordTired: "Fatigue",
+        wordBreathe: "Breathe",
+        wordCompassion: "Compassion",
+        vesselLabel: "Inner Journey",
+        nightTitle: "Every Emotion in You<br><span>Has Its Place</span>",
+        nightSubtitle: "Tap an emotion card to go straight to a soothing message and your journal space.",
+        station1Tag: "Stop 01",
+        station1Title: "Anxiety & Rush",
+        station1Desc: "Pausing to return to the present moment when your mind holds ten possibilities at once.",
+        station2Tag: "Stop 02",
+        station2Title: "Fatigue",
+        station2Desc: "Giving yourself permission to rest when trying to keep up with everything wears you down.",
+        station3Tag: "Stop 03",
+        station3Title: "Hurt & Sensitivity",
+        station3Desc: "Opening a gentle, judgment-free space for your feelings instead of hiding them.",
+        station4Tag: "Stop 04",
+        station4Title: "Hope & Starting Fresh",
+        station4Desc: "Leaving yesterday's weight behind and taking one tiny new step today.",
+        station5Tag: "Stop 05",
+        station5Title: "Boundaries & Peace",
+        station5Desc: "Protecting your energy and carving out a tender space for yourself.",
+        stationCta: "Pause at this stop →",
+        aerialTitle: "The Path Brings You Back to Yourself",
+        aerialSubtitle: "You noticed your feelings; now open whichever doorway below calls to you.",
+        scrollCue: "Scroll Down ↓",
+        portalEyebrow: "Inner Compass • Doorways",
+        portalTitle: "Which Door Would You Like to Open Today?",
+        portalSubtitle: "Nothing stacks up endlessly; whichever section you tap opens smoothly on its own.",
+        door1Num: "Door 01",
+        door1Title: "Daily Motivation",
+        door1Sub: "Today's focus and small step",
+        door2Num: "Door 02",
+        door2Title: "Breathing Exercise",
+        door2Sub: "4 · 4 · 6 calm breathing ring",
+        door3Num: "Door 03",
+        door3Title: "Let It Out & Journal",
+        door3Sub: "10 emotional tones & personal notes",
+        door4Num: "Door 04",
+        door4Title: "About",
+        door4Sub: "Nihal Çelik • Social Work",
+        doorOpenStatus: "Open • Viewing Scene",
+        doorClosedStatus: "Click to open →",
+        emptyHint: "All doors are currently closed. Tap any of the four stations above to open a scene.",
+        closeBtn: "Close",
+        motTitle: "Daily Motivation",
+        motStepLabel: "One small step for today:",
+        motNewBtn: "Get Another Motivation",
+        breathTitle: "Breathing Exercise",
+        breathBadge: "4 · 4 · 6 Rhythm",
+        breathDesc: "When inner noise rises, return to a single breath. Start the guided rhythm and soften your shoulders as the ring expands and settles.",
+        pillInhale: "4s Inhale",
+        pillHold: "4s Hold",
+        pillExhale: "6s Slow Exhale",
+        breathStartBtn: "Start Breathing Rhythm",
+        breathStopBtn: "Stop Rhythm",
+        breathReadyPhase: "Ready",
+        breathReadySub: "Start rhythm",
+        breathToJournal: "Move to Journal Calmly",
+        journalTitle: "Let It Out & Journal",
+        journalBadge: "Your Private Space",
+        journalIntro: "What are you carrying on your shoulders today, what tired you out, or what are you grateful for? Leave what is on your mind here without needing to explain yourself.",
+        journalPlaceholder: "What's on my mind today...",
+        privacyNote: "Your notes stay only on your device (browser) and are never sent anywhere.",
+        saveJournalBtn: "Save Today",
+        emptyJournalAlert: "Please write a few words before saving.",
+        moodLabelPrefix: "Mood",
+        deleteEntryBtn: "Delete",
+        aboutTitle: "About",
+        aboutBadge: "Social Work",
+        authorLabel: "Created By",
+        authorRole: "Istanbul Sabahattin Zaim University • Department of Social Work (2nd Year)",
+        authorBio: "I believe people need to be heard, understood, and sometimes simply let things out without judgment. Alongside my social work education, I bring together small, human-centered, healing, and hopeful touches on this page.",
+        dateLocale: "en-US",
+        dateOptions: { day: 'numeric', month: 'long', year: 'numeric', weekday: 'long' },
+        entryDateOptions: { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' },
+        motivations: [
+          {
+            tema: "Slowing Down Anxiety",
+            mesaj: "You don't have to solve every scenario in your mind this very minute. You are safe right now, and focusing on a single breath is enough.",
+            adim: "Step away from screens for 5 minutes, drop your shoulders, inhale for 4 seconds, and exhale for 6."
+          },
+          {
+            tema: "Self-Compassion",
+            mesaj: "Feeling tired is not a weakness; it is a natural part of being human. Doing what you can today and resting is also progress.",
+            adim: "Gift yourself an extra 15 minutes of quiet rest today."
+          },
+          {
+            tema: "Making Room for Feelings",
+            mesaj: "When you feel hurt or sensitive, offer your emotions gentle space instead of judging yourself. You deserve to be heard.",
+            adim: "Open the journal door and leave one honest sentence about what you feel right now."
+          },
+          {
+            tema: "Your Own Pace",
+            mesaj: "Other people's tempo is not your measure. Every step you take at your own rhythm brings you closer to where you belong.",
+            adim: "Notice any thought comparing yourself to others and let it pass gently."
+          },
+          {
+            tema: "Hope & Starting Fresh",
+            mesaj: "Instead of yesterday's regrets, focus on the time in your hands right now: today you can still open a calm new page.",
+            adim: "Note one tiny detail that made you feel good today in your journal."
+          },
+          {
+            tema: "Inner Resilience",
+            mesaj: "You have already walked through many hard days you thought wouldn't pass to reach today. That quiet strength is still with you.",
+            adim: "Recall one trait of yours that you want to thank yourself for today."
+          },
+          {
+            tema: "Boundaries & Peace",
+            mesaj: "Don't put yourself last while trying to keep up with everything. Setting boundaries to protect your energy is a healthy choice.",
+            adim: "Dedicate 20 minutes today solely to something that nurtures you."
+          }
+        ],
+        moods: {
+          "Sakin": { label: "Calm", whisper: "A calm space: write at your own pace, just as it comes." },
+          "Umutlu": { label: "Hopeful", whisper: "A hopeful spark: leave the little light exciting you today right here." },
+          "Yorgun": { label: "Tired", whisper: "A tired day: you don't need long sentences; even one word is enough." },
+          "Düşünceli": { label: "Thoughtful", whisper: "A thoughtful moment: lay out the recurring thought on paper and lighten your load." },
+          "Kaygılı": { label: "Anxious", whisper: "An anxious mind: writing down what tightens your chest makes it visible and easier to hold." },
+          "Huzurlu": { label: "Peaceful", whisper: "A peaceful pause: note this calm balance for yourself while it feels good." },
+          "Kırgın": { label: "Hurt", whisper: "A tender heart: noticing that you're hurt and accepting it honestly is the first step to healing." },
+          "Minnettar": { label: "Grateful", whisper: "A grateful lens: save that small detail you're thankful for to read again later." },
+          "Bunalmış": { label: "Overwhelmed", whisper: "When feeling overwhelmed, don't solve everything at once—take a deep breath first, then write one line." },
+          "Cesur": { label: "Brave", whisper: "A brave step: remind yourself of the small yet meaningful step you took for yourself today." }
+        },
+        breathPhases: {
+          inhale: "Inhale",
+          hold: "Hold",
+          exhale: "Exhale",
+          secSuffix: "s"
+        }
+      }
+    };
+
+    let aktifDil = "tr";
+
+    function dilMetni(anahtar) {
+      return ceviriVerisi[aktifDil][anahtar];
+    }
+
+    function dilDegistir(yeniDil) {
+      if (!ceviriVerisi[yeniDil]) return;
+      aktifDil = yeniDil;
+      document.documentElement.lang = yeniDil;
+      document.title = dilMetni("pageTitle");
+
+      document.getElementById("btnLangTr").classList.toggle("active", yeniDil === "tr");
+      document.getElementById("btnLangEn").classList.toggle("active", yeniDil === "en");
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (ceviriVerisi[aktifDil][key] !== undefined) {
+          if (el.classList.contains("brand")) {
+            const dot = el.querySelector(".brand-dot");
+            el.textContent = "";
+            if (dot) el.appendChild(dot);
+            el.appendChild(document.createTextNode(" " + ceviriVerisi[aktifDil][key]));
+          } else {
+            el.textContent = ceviriVerisi[aktifDil][key];
+          }
+        }
+      });
+
+      document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-html");
+        if (ceviriVerisi[aktifDil][key] !== undefined) {
+          el.innerHTML = ceviriVerisi[aktifDil][key];
+        }
+      });
+
+      const journalInputEl = document.getElementById("journalInput");
+      if (journalInputEl) {
+        journalInputEl.placeholder = dilMetni("journalPlaceholder");
+      }
+
+      document.getElementById("todayDate").textContent = new Date().toLocaleDateString(
+        dilMetni("dateLocale"),
+        dilMetni("dateOptions")
+      );
+
+      motivasyonuGoster(aktifIndex);
+
+      document.querySelectorAll(".mood-btn").forEach((btn) => {
+        const moodKey = btn.getAttribute("data-mood");
+        const moodInfo = ceviriVerisi[aktifDil].moods[moodKey];
+        if (moodInfo) {
+          btn.textContent = moodInfo.label;
+        }
+      });
+
+      duyguSec(seciliDuygu, false);
+
+      allDoorBtns.forEach((btn) => {
+        const isOpen = btn.classList.contains("is-open");
+        const statusEl = btn.querySelector("[data-door-status]");
+        if (statusEl) {
+          statusEl.textContent = isOpen ? dilMetni("doorOpenStatus") : dilMetni("doorClosedStatus");
+        }
+      });
+
+      if (!nefesAktif) {
+        if (breathToggleBtn) breathToggleBtn.textContent = dilMetni("breathStartBtn");
+        if (breathPhaseLabel) breathPhaseLabel.textContent = dilMetni("breathReadyPhase");
+        if (breathSecondLabel) breathSecondLabel.textContent = dilMetni("breathReadySub");
+      } else if (breathToggleBtn) {
+        breathToggleBtn.textContent = dilMetni("breathStopBtn");
+      }
+
+      gunlukleriYukle(false);
+    }
+
     /* ÇOK SAHNELİ SİNEMATİK SCROLL MOTORU */
     const cinemaTrack = document.getElementById('yolculuk');
     const cinemaStage = document.getElementById('cinemaStage');
@@ -1558,9 +1969,9 @@
       allDoorBtns.forEach((btn) => {
         const secili = btn.getAttribute('data-door') === hedefId;
         btn.classList.toggle('is-open', secili);
-        const durumEl = btn.querySelector('.door-status');
+        const durumEl = btn.querySelector('[data-door-status]');
         if (durumEl) {
-          durumEl.textContent = secili ? 'Açık • Sahneyi Gör' : 'Açmak için tıkla →';
+          durumEl.textContent = secili ? dilMetni("doorOpenStatus") : dilMetni("doorClosedStatus");
         }
       });
 
@@ -1582,8 +1993,8 @@
       allCards.forEach((card) => card.classList.remove('is-active'));
       allDoorBtns.forEach((btn) => {
         btn.classList.remove('is-open');
-        const durumEl = btn.querySelector('.door-status');
-        if (durumEl) durumEl.textContent = 'Açmak için tıkla →';
+        const durumEl = btn.querySelector('[data-door-status]');
+        if (durumEl) durumEl.textContent = dilMetni("doorClosedStatus");
       });
       allNavTriggers.forEach((navBtn) => navBtn.classList.remove('is-selected'));
       if (emptyStageHint) {
@@ -1597,20 +2008,20 @@
         nefesAktif = false;
         clearInterval(nefesTimer);
         nefesTimer = null;
-        if (breathToggleBtn) breathToggleBtn.textContent = "Nefes Ritmini Başlat";
-        if (breathPhaseLabel) breathPhaseLabel.textContent = "Hazır";
-        if (breathSecondLabel) breathSecondLabel.textContent = "Ritmi başlat";
+        if (breathToggleBtn) breathToggleBtn.textContent = dilMetni("breathStartBtn");
+        if (breathPhaseLabel) breathPhaseLabel.textContent = dilMetni("breathReadyPhase");
+        if (breathSecondLabel) breathSecondLabel.textContent = dilMetni("breathReadySub");
         nefesOlceginiAyarla(0.96);
         return;
       }
 
       nefesAktif = true;
-      if (breathToggleBtn) breathToggleBtn.textContent = "Ritmi Durdur";
+      if (breathToggleBtn) breathToggleBtn.textContent = dilMetni("breathStopBtn");
 
       const fazlar = [
-        { ad: "Nefes Al", sure: 4, basOlcek: 0.88, bitOlcek: 1.22 },
-        { ad: "Tut", sure: 4, basOlcek: 1.22, bitOlcek: 1.22 },
-        { ad: "Ver", sure: 6, basOlcek: 1.22, bitOlcek: 0.88 }
+        { key: "inhale", sure: 4, basOlcek: 0.88, bitOlcek: 1.22 },
+        { key: "hold", sure: 4, basOlcek: 1.22, bitOlcek: 1.22 },
+        { key: "exhale", sure: 6, basOlcek: 1.22, bitOlcek: 0.88 }
       ];
 
       let fazIdx = 0;
@@ -1621,9 +2032,11 @@
         const kalan = faz.sure - saniye;
         const ilerleme = (saniye + 1) / faz.sure;
         const anlikOlcek = lerp(faz.basOlcek, faz.bitOlcek, ilerleme);
+        const phaseText = ceviriVerisi[aktifDil].breathPhases[faz.key];
+        const secSuffix = ceviriVerisi[aktifDil].breathPhases.secSuffix;
 
-        if (breathPhaseLabel) breathPhaseLabel.textContent = faz.ad;
-        if (breathSecondLabel) breathSecondLabel.textContent = `${kalan} sn`;
+        if (breathPhaseLabel) breathPhaseLabel.textContent = phaseText;
+        if (breathSecondLabel) breathSecondLabel.textContent = `${kalan} ${secSuffix}`;
         nefesOlceginiAyarla(anlikOlcek);
 
         saniye += 1;
@@ -1639,61 +2052,25 @@
 
     /* Duygu Kartına Tıklayınca İlgili Mesajı Seçip Motivasyon Kapısını Açma */
     function duyguyaGit(motivasyonIndex, duyguAdi) {
-      if (typeof motivasyonuGoster === 'function') {
-        aktifIndex = motivasyonIndex % motivasyonlar.length;
-        motivasyonuGoster(aktifIndex);
-      }
+      const liste = ceviriVerisi[aktifDil].motivations;
+      aktifIndex = motivasyonIndex % liste.length;
+      motivasyonuGoster(aktifIndex);
       duyguSec(duyguAdi);
       kapıyıAc('motivasyon');
     }
 
     /* Tarih ve Günlük Motivasyonlar */
     const bugun = new Date();
-    const tarihSecenekleri = { day: 'numeric', month: 'long', year: 'numeric', weekday: 'long' };
-    document.getElementById('todayDate').textContent = bugun.toLocaleDateString('tr-TR', tarihSecenekleri);
+    document.getElementById('todayDate').textContent = bugun.toLocaleDateString(
+      dilMetni("dateLocale"),
+      dilMetni("dateOptions")
+    );
 
-    const motivasyonlar = [
-      {
-        tema: "Kaygıyı Yavaşlatmak",
-        mesaj: "Zihnindeki tüm senaryoları şu dakika çözmek zorunda değilsin. Şu an güvendesin ve sadece tek bir nefese odaklanman yeterli.",
-        adim: "5 dakika ekranlardan uzaklaş, omuzlarını gevşet ve 4 saniye nefes alıp 6 saniyede ver."
-      },
-      {
-        tema: "Kendine Şefkat",
-        mesaj: "Yorgun hissetmen zayıflık değil, insan olmanın en doğal hali. Bugün sadece elinden gelen kadarını yapmak ve dinlenmek de ilerlemenin parçasıdır.",
-        adim: "Bugün kendine fazladan 15 dakikalık sessiz bir mola armağan et."
-      },
-      {
-        tema: "Duygularına Alan Açmak",
-        mesaj: "Kırgın ya da hassas hissettiğin anlarda kendini yargılamak yerine duygularına nazikçe yer aç. Duyulmayı hak ediyorsun.",
-        adim: "Günlük kapısını açıp şu an içinden geçen tek bir cümleyi dürüstçe bırak."
-      },
-      {
-        tema: "Kendi Hızın",
-        mesaj: "Başkalarının temposu senin ölçün değil. Kendi yolunda, kendi ritminle attığın her adım seni olman gereken yere yaklaştırıyor.",
-        adim: "Kendini başkalarıyla kıyasladığın bir düşünceyi fark et ve nazikçe bırak."
-      },
-      {
-        tema: "Umut & Yeniden Başlamak",
-        mesaj: "Dünün keşkeleri yerine şu an elinde olan zamana odaklan: bugün hâlâ yeni ve sakin bir sayfa açabilirsin.",
-        adim: "Bugün seni iyi hissettiren küçücük bir detayı günlüğüne not et."
-      },
-      {
-        tema: "İçsel Dayanıklılık",
-        mesaj: "Daha önce geçmez sandığın pek çok zorlu günün içinden geçip bugüne geldin. İçindeki o sessiz güç hâlâ seninle.",
-        adim: "Bugün kendine teşekkür etmek istediğin bir özelliğini hatırla."
-      },
-      {
-        tema: "Sınır & Huzur",
-        mesaj: "Herkese yetişmeye çalışırken kendini en sona bırakma. Kendi enerjini korumak için sınır koyabilmek en sağlıklı seçimdir.",
-        adim: "Bugün yalnızca sana iyi gelen bir aktiviteye 20 dakika ayır."
-      }
-    ];
-
-    let aktifIndex = bugun.getDate() % motivasyonlar.length;
+    let aktifIndex = bugun.getDate() % ceviriVerisi.tr.motivations.length;
 
     function motivasyonuGoster(index) {
-      const secilen = motivasyonlar[index];
+      const liste = ceviriVerisi[aktifDil].motivations;
+      const secilen = liste[index % liste.length];
       document.getElementById('motivationTheme').textContent = secilen.tema;
       document.getElementById('motivationText').textContent = secilen.mesaj;
       document.getElementById('motivationStep').textContent = secilen.adim;
@@ -1705,28 +2082,16 @@
     }
 
     function yeniMotivasyonGetir() {
+      const liste = ceviriVerisi[aktifDil].motivations;
       let yeniIndex;
       do {
-        yeniIndex = Math.floor(Math.random() * motivasyonlar.length);
-      } while (yeniIndex === aktifIndex && motivasyonlar.length > 1);
+        yeniIndex = Math.floor(Math.random() * liste.length);
+      } while (yeniIndex === aktifIndex && liste.length > 1);
       aktifIndex = yeniIndex;
       motivasyonuGoster(aktifIndex);
     }
 
     motivasyonuGoster(aktifIndex);
-
-    const duyguNotlari = {
-      "Sakin": "Sakin bir alan: acele etmeden, içinden geldiği gibi yazabilirsin.",
-      "Umutlu": "Umutlu bir kıvılcım: bugün seni heyecanlandıran o küçük ışığı buraya bırak.",
-      "Yorgun": "Yorgun bir gün: uzun cümleler kurmak zorunda değilsin, tek bir kelime bile yeter.",
-      "Düşünceli": "Düşünceli bir an: zihninde dönüp duran o düşünceyi kağıda serip biraz hafifleyebilirsin.",
-      "Kaygılı": "Kaygılı bir zihin: seni sıkan şeyi buraya yazmak onu görünür ve daha yönetilebilir kılar.",
-      "Huzurlu": "Huzurlu bir mola: şu an iyi hissettiren bu dengeyi kendin için not et.",
-      "Kırgın": "Kırgın bir kalp: incindiğini fark etmek ve bunu saklamadan kabul etmek iyileşmenin ilk adımıdır.",
-      "Minnettar": "Minnettar bir bakış: bugün şükrettiğin o küçük ayrıntıyı ileride dönüp okumak için kaydet.",
-      "Bunalmış": "Bunalmış hissettiğinde her şeyi çözmeye çalışma; önce derin bir nefes al, sonra tek bir cümle yaz.",
-      "Cesur": "Cesur bir adım: bugün kendi adına attığın o küçük ama kıymetli adımı kendine hatırlat."
-    };
 
     const gunlukKart = document.getElementById('gunluk');
     let seciliDuygu = "Sakin";
@@ -1744,7 +2109,7 @@
         .replace(/ç/g, 'c');
     }
 
-    function duyguSec(duyguAdi) {
+    function duyguSec(duyguAdi, animasyonYap = true) {
       seciliDuygu = duyguAdi;
       moodButtons.forEach(b => {
         b.classList.toggle('active', b.getAttribute('data-mood') === duyguAdi);
@@ -1752,17 +2117,20 @@
       if (gunlukKart) {
         gunlukKart.setAttribute('data-mood-tone', duyguTonAdi(duyguAdi));
       }
+      const moodInfo = ceviriVerisi[aktifDil].moods[duyguAdi];
       if (moodWhisper) {
-        moodWhisper.textContent = duyguNotlari[duyguAdi] || "İçinden geçenleri buraya bırakabilirsin.";
-        moodWhisper.classList.remove('pulse');
-        void moodWhisper.offsetWidth;
-        moodWhisper.classList.add('pulse');
+        moodWhisper.textContent = moodInfo ? moodInfo.whisper : "";
+        if (animasyonYap) {
+          moodWhisper.classList.remove('pulse');
+          void moodWhisper.offsetWidth;
+          moodWhisper.classList.add('pulse');
+        }
       }
     }
 
     moodButtons.forEach(btn => {
       btn.addEventListener('click', () => {
-        duyguSec(btn.getAttribute('data-mood'));
+        duyguSec(btn.getAttribute('data-mood'), true);
       });
     });
 
@@ -1772,15 +2140,22 @@
       listeAlani.innerHTML = '';
 
       kayitlar.forEach((kayit, idx) => {
+        const moodInfo = ceviriVerisi[aktifDil].moods[kayit.duygu];
+        const gorunenDuygu = moodInfo ? moodInfo.label : kayit.duygu;
+        const moodPrefix = dilMetni("moodLabelPrefix");
+        const silEtiketi = dilMetni("deleteEntryBtn");
+
         const div = document.createElement('div');
         div.className = 'entry-item' + (yeniEklendiMi && idx === 0 ? ' just-added' : '');
         div.innerHTML = `
           <div class="entry-meta">
-            <span>${kayit.tarih} • Ruh Hali: ${kayit.duygu}</span>
-            <button class="delete-entry" onclick="gunlukSil(${idx})">Sil</button>
+            <span></span>
+            <button type="button" class="delete-entry" onclick="gunlukSil(${idx})"></button>
           </div>
           <div class="entry-content"></div>
         `;
+        div.querySelector('.entry-meta span').textContent = `${kayit.tarih} • ${moodPrefix}: ${gorunenDuygu}`;
+        div.querySelector('.delete-entry').textContent = silEtiketi;
         div.querySelector('.entry-content').textContent = kayit.metin;
         listeAlani.appendChild(div);
       });
@@ -1790,18 +2165,15 @@
       const input = document.getElementById('journalInput');
       const metin = input.value.trim();
       if (!metin) {
-        alert('Kaydetmeden önce birkaç cümle yazabilirsin.');
+        alert(dilMetni("emptyJournalAlert"));
         return;
       }
 
       const kayitlar = JSON.parse(localStorage.getItem('nihal_gunluk_kayitlari') || '[]');
-      const simdi = new Date().toLocaleDateString('tr-TR', {
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit'
-      });
+      const simdi = new Date().toLocaleDateString(
+        dilMetni("dateLocale"),
+        dilMetni("entryDateOptions")
+      );
 
       kayitlar.unshift({
         tarih: simdi,
