@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nihal Çelik | İçsel Yolculuk &amp; Günlük Motivasyon</title>
+  <title>İçsel Pusula | Duygu Yolculuğu &amp; Günlük Motivasyon</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -57,14 +57,14 @@
       left: 0;
       width: 100%;
       z-index: 150;
-      background: rgba(243, 243, 241, 0.85);
+      background: rgba(243, 243, 241, 0.86);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid rgba(196, 160, 90, 0.28);
       transition: background 0.4s ease, color 0.4s ease, border-color 0.4s ease;
     }
 
     header.dark-nav {
-      background: rgba(18, 23, 34, 0.85);
+      background: rgba(18, 23, 34, 0.86);
       border-bottom-color: rgba(196, 160, 90, 0.22);
     }
 
@@ -81,7 +81,7 @@
 
     .brand {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.5rem;
+      font-size: 1.55rem;
       font-weight: 700;
       color: var(--text-dark);
       text-decoration: none;
@@ -92,6 +92,7 @@
     }
 
     header.dark-nav .brand,
+    header.dark-nav nav button,
     header.dark-nav nav a {
       color: var(--text-light);
     }
@@ -105,19 +106,28 @@
 
     nav {
       display: flex;
-      gap: 20px;
+      gap: 18px;
       flex-wrap: wrap;
+      align-items: center;
     }
 
-    nav a {
+    nav a,
+    nav button.nav-trigger {
+      background: none;
+      border: none;
+      font-family: 'Plus Jakarta Sans', sans-serif;
       text-decoration: none;
       color: var(--text-dark);
       font-size: 0.9rem;
       font-weight: 500;
-      transition: color 0.3s ease;
+      cursor: pointer;
+      padding: 4px 2px;
+      transition: color 0.25s ease;
     }
 
-    nav a:hover {
+    nav a:hover,
+    nav button.nav-trigger:hover,
+    nav button.nav-trigger.is-selected {
       color: var(--gold-primary);
     }
 
@@ -384,40 +394,167 @@
       color: var(--gold-light);
     }
 
-    /* ALT BÖLÜMLER — SİNEMATİK DUYGU SAHNELERİ */
-    .content-wrap {
-      background: linear-gradient(180deg, #0C1B2A 0%, #142232 9%, #EAE8E2 22%, var(--bg-light) 100%);
+    /* İNTERAKTİF KAPI SEÇİCİ ALANI (ALT ALTA YIĞILMA YOK) */
+    .portal-wrap {
+      background: linear-gradient(180deg, #0C1B2A 0%, #152434 14%, var(--bg-light) 36%, var(--bg-light) 100%);
       position: relative;
       z-index: 10;
-      padding: 72px 24px 76px;
+      padding: 72px 24px 80px;
+      min-height: 85vh;
     }
 
     .container {
-      max-width: 920px;
+      max-width: 960px;
       margin: 0 auto;
     }
 
+    .portal-intro {
+      text-align: center;
+      max-width: 620px;
+      margin: 0 auto 32px;
+    }
+
+    .portal-intro .eyebrow {
+      background: rgba(250, 249, 246, 0.92);
+    }
+
+    .portal-intro h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.8vw, 2.85rem);
+      font-weight: 600;
+      color: var(--text-dark);
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .portal-intro p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* 4 Ayrı Sinematik Kapı */
+    .doors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .door-btn {
+      position: relative;
+      text-align: left;
+      background: var(--bg-card);
+      border: 1px solid var(--gold-light);
+      border-radius: 18px;
+      padding: 20px 18px;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(34, 36, 38, 0.05);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease, background 0.28s ease;
+    }
+
+    .door-btn:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold-primary);
+      box-shadow: 0 16px 34px rgba(143, 111, 54, 0.14);
+    }
+
+    .door-btn.is-open {
+      background: linear-gradient(150deg, #162536, #20344A);
+      border-color: var(--gold-primary);
+      box-shadow: 0 18px 38px rgba(12, 27, 42, 0.22);
+      transform: translateY(-3px);
+    }
+
+    .door-num {
+      font-size: 0.72rem;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      font-weight: 600;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .door-btn.is-open .door-num {
+      color: var(--gold-light);
+    }
+
+    .door-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1.2;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .door-btn.is-open .door-title {
+      color: #FFFFFF;
+    }
+
+    .door-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .door-btn.is-open .door-sub {
+      color: rgba(245, 242, 235, 0.78);
+    }
+
+    .door-status {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--gold-dark);
+    }
+
+    .door-btn.is-open .door-status {
+      color: var(--gold-primary);
+    }
+
+    /* Seçili Kapının Açılan Sahnesi */
+    .active-panel-shell {
+      min-height: 60px;
+    }
+
+    .empty-stage-hint {
+      text-align: center;
+      padding: 28px 20px;
+      border: 1px dashed var(--gold-light);
+      border-radius: 18px;
+      background: rgba(250, 249, 246, 0.65);
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
     .card {
+      display: none;
       position: relative;
       overflow: hidden;
       background-color: var(--bg-card);
       border: 1px solid var(--gold-light);
       border-radius: 22px;
       padding: 36px 34px;
-      box-shadow: 0 18px 42px rgba(20, 34, 50, 0.08);
-      margin-bottom: 44px;
+      box-shadow: 0 20px 46px rgba(20, 34, 50, 0.10);
     }
 
-    /* Kartların Ekrana Sinematik Girişi */
-    .reveal-card {
-      opacity: 0;
-      transform: translateY(42px) scale(0.975);
-      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease;
+    .card.is-active {
+      display: block;
+      animation: panelUnfold 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    .reveal-card.is-revealed {
-      opacity: 1;
-      transform: translateY(0) scale(1);
+    @keyframes panelUnfold {
+      0% {
+        opacity: 0;
+        transform: translateY(22px) scale(0.985);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
     }
 
     .section-header {
@@ -431,9 +568,16 @@
       border-bottom: 1px solid rgba(180, 145, 80, 0.25);
     }
 
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
     .section-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.8rem;
+      font-size: 1.85rem;
       font-weight: 600;
       color: var(--text-dark);
     }
@@ -447,16 +591,24 @@
       font-weight: 500;
     }
 
-    .reveal-card.is-revealed .date-badge {
-      animation: badgeFloat 3.8s ease-in-out infinite;
+    .close-panel-btn {
+      background: transparent;
+      border: 1px solid var(--gold-light);
+      color: var(--text-muted);
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      transition: all 0.2s ease;
     }
 
-    @keyframes badgeFloat {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-3px); }
+    .close-panel-btn:hover {
+      border-color: var(--gold-primary);
+      color: var(--gold-dark);
     }
 
-    /* 1. MOTİVASYON SAHNESİ — KAYDIRMAYLA DÖNÜŞEN KUTU */
+    /* 1. MOTİVASYON SAHNESİ */
     .scene-motivasyon {
       background: linear-gradient(155deg, #FCFBF8, #F4EFE4);
     }
@@ -466,14 +618,13 @@
       background: linear-gradient(145deg, #FFFFFF, #F7F3E9);
       border-left: 4px solid var(--gold-primary);
       border-radius: 14px;
-      padding: 28px 28px;
+      padding: 28px;
       margin-bottom: 24px;
       box-shadow: inset 0 0 0 1px rgba(196, 160, 90, 0.16);
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
 
     .motivation-box.shift-anim {
-      animation: sceneDriftIn 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: sceneDriftIn 0.5s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     @keyframes sceneDriftIn {
@@ -493,7 +644,7 @@
 
     .motivation-text {
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(1.3rem, 2.3vw, 1.55rem);
+      font-size: clamp(1.32rem, 2.3vw, 1.58rem);
       font-weight: 600;
       color: var(--text-dark);
       line-height: 1.55;
@@ -531,7 +682,7 @@
     }
 
     .btn-outline-gold {
-      background: rgba(255, 255, 255, 0.65);
+      background: rgba(255, 255, 255, 0.72);
       color: var(--gold-dark);
       border: 1px solid var(--gold-primary);
       padding: 11px 20px;
@@ -548,13 +699,12 @@
       transform: translateY(-1px);
     }
 
-    /* 2. NEFES SAHNESİ — DERİN LACİVERT / ALTIN ATMOSFER */
+    /* 2. NEFES SAHNESİ */
     .scene-nefes {
-      background: radial-gradient(circle at 18% 22%, rgba(196, 160, 90, 0.16), transparent 48%),
+      background: radial-gradient(circle at 18% 22%, rgba(196, 160, 90, 0.18), transparent 48%),
                   linear-gradient(145deg, #132232, #1B2E42 65%, #121E2C);
-      border-color: rgba(196, 160, 90, 0.42);
+      border-color: rgba(196, 160, 90, 0.45);
       color: var(--text-light);
-      box-shadow: 0 22px 48px rgba(12, 27, 42, 0.22);
     }
 
     .scene-nefes .section-header {
@@ -570,8 +720,13 @@
       color: var(--gold-light);
     }
 
+    .scene-nefes .close-panel-btn {
+      border-color: rgba(196, 160, 90, 0.35);
+      color: rgba(245, 242, 235, 0.78);
+    }
+
     .scene-nefes .breath-desc {
-      color: rgba(245, 242, 235, 0.82);
+      color: rgba(245, 242, 235, 0.84);
     }
 
     .scene-nefes .rhythm-pill {
@@ -584,10 +739,6 @@
       background: rgba(255, 255, 255, 0.06);
       color: #FAF6EE;
       border-color: rgba(196, 160, 90, 0.55);
-    }
-
-    .scene-nefes .btn-outline-gold:hover {
-      background: rgba(196, 160, 90, 0.2);
     }
 
     .breath-layout {
@@ -615,7 +766,7 @@
       border-radius: 50%;
       border: 1.5px solid rgba(196, 160, 90, 0.55);
       background: radial-gradient(circle, rgba(196, 160, 90, 0.24), rgba(124, 198, 254, 0.04));
-      transform: scale(0.86);
+      transform: scale(0.92);
       transition: transform 0.35s ease-out;
       will-change: transform;
     }
@@ -635,7 +786,7 @@
       justify-content: center;
       text-align: center;
       padding: 10px;
-      transform: scale(0.92);
+      transform: scale(0.96);
       transition: transform 0.35s ease-out;
       will-change: transform;
     }
@@ -686,53 +837,22 @@
       flex-wrap: wrap;
     }
 
-    /* 3. GÜNLÜK SAHNESİ — DUYGU İKLİMİNE GÖRE DÖNÜŞEN ALAN */
+    /* 3. GÜNLÜK SAHNESİ */
     .scene-gunluk {
       background: linear-gradient(160deg, #FAF8F3, #F2ECE0);
-      transition: background 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease;
+      transition: background 0.45s ease;
     }
 
-    .scene-gunluk[data-mood-tone="sakin"] {
-      background: linear-gradient(160deg, #FAF8F3, #EEF2EE);
-    }
-
-    .scene-gunluk[data-mood-tone="umutlu"] {
-      background: linear-gradient(160deg, #FFFDF7, #F6E9C8);
-    }
-
-    .scene-gunluk[data-mood-tone="yorgun"] {
-      background: linear-gradient(160deg, #F6F5F2, #E6E4EC);
-    }
-
-    .scene-gunluk[data-mood-tone="dusunceli"] {
-      background: linear-gradient(160deg, #F8F7FB, #E8E5F2);
-    }
-
-    .scene-gunluk[data-mood-tone="kaygili"] {
-      background: linear-gradient(160deg, #F9F7F4, #ECE7DE);
-    }
-
-    .scene-gunluk[data-mood-tone="huzurlu"] {
-      background: linear-gradient(160deg, #F5F9F8, #E4EFEA);
-    }
-
-    .scene-gunluk[data-mood-tone="kirgin"] {
-      background: linear-gradient(160deg, #FCF7F6, #F3E2DF);
-    }
-
-    .scene-gunluk[data-mood-tone="minnettar"] {
-      background: linear-gradient(160deg, #FCF9F0, #F3E5BE);
-    }
-
-    .scene-gunluk[data-mood-tone="bunaliş"],
-    .scene-gunluk[data-mood-tone="bunlamiş"],
-    .scene-gunluk[data-mood-tone="bunalmis"] {
-      background: linear-gradient(160deg, #F4F5F7, #DFE3EA);
-    }
-
-    .scene-gunluk[data-mood-tone="cesur"] {
-      background: linear-gradient(160deg, #FBF7EE, #EFE0BA);
-    }
+    .scene-gunluk[data-mood-tone="sakin"] { background: linear-gradient(160deg, #FAF8F3, #EEF2EE); }
+    .scene-gunluk[data-mood-tone="umutlu"] { background: linear-gradient(160deg, #FFFDF7, #F6E9C8); }
+    .scene-gunluk[data-mood-tone="yorgun"] { background: linear-gradient(160deg, #F6F5F2, #E6E4EC); }
+    .scene-gunluk[data-mood-tone="dusunceli"] { background: linear-gradient(160deg, #F8F7FB, #E8E5F2); }
+    .scene-gunluk[data-mood-tone="kaygili"] { background: linear-gradient(160deg, #F9F7F4, #ECE7DE); }
+    .scene-gunluk[data-mood-tone="huzurlu"] { background: linear-gradient(160deg, #F5F9F8, #E4EFEA); }
+    .scene-gunluk[data-mood-tone="kirgin"] { background: linear-gradient(160deg, #FCF7F6, #F3E2DF); }
+    .scene-gunluk[data-mood-tone="minnettar"] { background: linear-gradient(160deg, #FCF9F0, #F3E5BE); }
+    .scene-gunluk[data-mood-tone="bunalmis"] { background: linear-gradient(160deg, #F4F5F7, #DFE3EA); }
+    .scene-gunluk[data-mood-tone="cesur"] { background: linear-gradient(160deg, #FBF7EE, #EFE0BA); }
 
     .journal-intro {
       font-size: 0.94rem;
@@ -745,7 +865,7 @@
       font-size: 1.2rem;
       font-weight: 600;
       color: var(--gold-dark);
-      background: linear-gradient(90deg, rgba(196, 160, 90, 0.18), rgba(255, 255, 255, 0.55));
+      background: linear-gradient(90deg, rgba(196, 160, 90, 0.18), rgba(255, 255, 255, 0.6));
       border-left: 3.5px solid var(--gold-primary);
       border-radius: 12px;
       padding: 11px 16px;
@@ -770,14 +890,14 @@
     }
 
     .mood-btn {
-      background-color: rgba(255, 255, 255, 0.75);
+      background-color: rgba(255, 255, 255, 0.78);
       color: var(--text-dark);
       border: 1px solid var(--gold-light);
       padding: 7px 15px;
       border-radius: 999px;
       font-size: 0.84rem;
       cursor: pointer;
-      transition: transform 0.22s ease, background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      transition: transform 0.22s ease, background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
       font-family: 'Plus Jakarta Sans', sans-serif;
     }
 
@@ -786,8 +906,7 @@
       background-color: var(--gold-primary);
       color: #FFFFFF;
       border-color: var(--gold-primary);
-      transform: translateY(-2px) scale(1.03);
-      box-shadow: 0 6px 14px rgba(196, 160, 90, 0.26);
+      transform: translateY(-2px);
     }
 
     .journal-textarea {
@@ -803,13 +922,11 @@
       line-height: 1.7;
       resize: vertical;
       outline: none;
-      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
     }
 
     .journal-textarea:focus {
       border-color: var(--gold-primary);
-      box-shadow: 0 0 0 4px rgba(196, 160, 90, 0.18), 0 10px 24px rgba(196, 160, 90, 0.10);
-      transform: translateY(-1px);
+      box-shadow: 0 0 0 4px rgba(196, 160, 90, 0.18);
     }
 
     .journal-controls {
@@ -834,31 +951,19 @@
     }
 
     .entry-item {
-      background-color: rgba(255, 255, 255, 0.78);
+      background-color: rgba(255, 255, 255, 0.82);
       border: 1px solid var(--gold-light);
       border-radius: 12px;
       padding: 16px 18px;
-      transition: transform 0.25s ease, border-color 0.25s ease;
-    }
-
-    .entry-item:hover {
-      transform: translateX(4px);
-      border-color: var(--gold-primary);
-    }
-
-    @keyframes entrySlideIn {
-      from {
-        opacity: 0;
-        transform: translateY(-16px) scale(0.97);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
     }
 
     .entry-item.just-added {
-      animation: entrySlideIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: entrySlideIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes entrySlideIn {
+      from { opacity: 0; transform: translateY(-14px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .entry-meta {
@@ -890,7 +995,7 @@
       color: #A33A3A;
     }
 
-    /* 4. FOTOĞRAFSIZ HAKKINDA SAHNESİ — KADEMELİ SÜZÜLME */
+    /* 4. FOTOĞRAFSIZ HAKKINDA SAHNESİ */
     .scene-hakkinda {
       background: linear-gradient(150deg, #FCFBF8, #F3EFE4);
     }
@@ -898,43 +1003,7 @@
     .author-note {
       position: relative;
       padding-left: 26px;
-      transition: transform 0.35s ease;
-    }
-
-    .author-note:hover {
-      transform: translateX(4px);
-    }
-
-    .author-note::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 3.5px;
-      height: 0;
-      background: linear-gradient(180deg, var(--gold-primary), var(--gold-dark));
-      border-radius: 999px;
-      transition: height 0.95s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .reveal-card.is-revealed .author-note::before {
-      height: 100%;
-    }
-
-    .reveal-card .stagger-item {
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.65s ease, transform 0.65s ease;
-    }
-
-    .reveal-card.is-revealed .stagger-item:nth-child(1) { transition-delay: 0.10s; }
-    .reveal-card.is-revealed .stagger-item:nth-child(2) { transition-delay: 0.22s; }
-    .reveal-card.is-revealed .stagger-item:nth-child(3) { transition-delay: 0.34s; }
-    .reveal-card.is-revealed .stagger-item:nth-child(4) { transition-delay: 0.46s; }
-
-    .reveal-card.is-revealed .stagger-item {
-      opacity: 1;
-      transform: translateY(0);
+      border-left: 3.5px solid var(--gold-primary);
     }
 
     .author-label {
@@ -1007,14 +1076,14 @@
     <div class="nav-container">
       <a href="#yolculuk" class="brand">
         <span class="brand-dot"></span>
-        Nihal Çelik
+        İçsel Pusula
       </a>
       <nav>
         <a href="#yolculuk">Duygu Yolculuğu</a>
-        <a href="#motivasyon">Günlük Motivasyon</a>
-        <a href="#nefes-molasi">Nefes Molası</a>
-        <a href="#gunluk">İçini Dök</a>
-        <a href="#yazar">Hakkında</a>
+        <button type="button" class="nav-trigger" data-nav-door="motivasyon" onclick="kapıyıAc('motivasyon')">Günlük Motivasyon</button>
+        <button type="button" class="nav-trigger" data-nav-door="nefes-molasi" onclick="kapıyıAc('nefes-molasi')">Nefes Molası</button>
+        <button type="button" class="nav-trigger" data-nav-door="gunluk" onclick="kapıyıAc('gunluk')">İçini Dök</button>
+        <button type="button" class="nav-trigger" data-nav-door="yazar" onclick="kapıyıAc('yazar')">Hakkında</button>
       </nav>
     </div>
   </header>
@@ -1026,7 +1095,7 @@
       <!-- SAHNE 1: DÜŞEN VE BİRLEŞEN DUYGU KELİMELERİ -->
       <div id="layerOne" class="stage-layer">
         <div id="heroIntro" class="hero-intro">
-          <span class="eyebrow">İçsel Durak</span>
+          <span class="eyebrow">İçsel Pusula</span>
           <h1>Bugün Kendine İyi Gel</h1>
           <p>Sayfayı yavaşça aşağı kaydır; zihnindeki dağınık kelimeler aşağı süzülüp tek bir sakin nefeste toplansın.</p>
         </div>
@@ -1120,7 +1189,7 @@
 
         <div class="aerial-caption">
           <h2>Yolun Seni Kendine Çıkarıyor</h2>
-          <p>Duygularını fark ettin; şimdi aşağıda günün mesajını alabilir ve içinden geçenleri özgürce yazabilirsin.</p>
+          <p>Duygularını fark ettin; şimdi aşağıda hangi durağa basarsan o sahne senin için açılsın.</p>
         </div>
       </div>
 
@@ -1128,119 +1197,175 @@
     </div>
   </section>
 
-  <!-- ANA İÇERİK BÖLÜMLERİ — SİNEMATİK DUYGU SAHNELERİ -->
-  <div class="content-wrap">
+  <!-- İNTERAKTİF KAPI SEÇİCİ & AÇILAN SAHNELER -->
+  <div id="duraklar" class="portal-wrap">
     <main class="container">
 
-      <!-- 1. GÜNLÜK MOTİVASYON SAHNESİ -->
-      <section id="motivasyon" class="card reveal-card scene-motivasyon">
-        <div class="section-header">
-          <h2 class="section-title">Günün Motivasyonu</h2>
-          <span class="date-badge" id="todayDate"></span>
+      <div class="portal-intro">
+        <span class="eyebrow">İçsel Pusula • Duraklar</span>
+        <h2>Bugün Hangi Kapıyı Açmak İstersin?</h2>
+        <p>Hepsi alt alta yığılmaz; hangi bölüme basarsan yalnızca o sahne animasyonla açılır.</p>
+      </div>
+
+      <!-- 4 AYRI KAPI BUTONU -->
+      <div class="doors-grid" role="tablist" aria-label="Bölüm kapıları">
+        <button type="button" class="door-btn is-open" data-door="motivasyon" onclick="kapıyıAc('motivasyon')">
+          <span class="door-num">Kapı 01</span>
+          <span class="door-title">Günün Motivasyonu</span>
+          <span class="door-sub">Bugünün odağı ve küçük adımı</span>
+          <span class="door-status">Açık • Sahneyi Gör</span>
+        </button>
+
+        <button type="button" class="door-btn" data-door="nefes-molasi" onclick="kapıyıAc('nefes-molasi')">
+          <span class="door-num">Kapı 02</span>
+          <span class="door-title">Nefes Alma Egzersizi</span>
+          <span class="door-sub">4 · 4 · 6 sakin nefes halkası</span>
+          <span class="door-status">Açmak için tıkla →</span>
+        </button>
+
+        <button type="button" class="door-btn" data-door="gunluk" onclick="kapıyıAc('gunluk')">
+          <span class="door-num">Kapı 03</span>
+          <span class="door-title">İçini Dök &amp; Günlüğün</span>
+          <span class="door-sub">10 duygu tonu ve kişisel notların</span>
+          <span class="door-status">Açmak için tıkla →</span>
+        </button>
+
+        <button type="button" class="door-btn" data-door="yazar" onclick="kapıyıAc('yazar')">
+          <span class="door-num">Kapı 04</span>
+          <span class="door-title">Hakkında</span>
+          <span class="door-sub">Pusulanın ardındaki vizyon</span>
+          <span class="door-status">Açmak için tıkla →</span>
+        </button>
+      </div>
+
+      <!-- AÇILAN TEK SAHNE ALANI -->
+      <div class="active-panel-shell">
+        <div id="emptyStageHint" class="empty-stage-hint" style="display: none;">
+          Şu an tüm kapılar kapalı. Yukarıdaki dört duraktan birine basarak dilediğin sahneyi açabilirsin.
         </div>
 
-        <div id="motivationBox" class="motivation-box">
-          <span class="motivation-tag" id="motivationTheme">Bugünün Odağı</span>
-          <p class="motivation-text" id="motivationText"></p>
-          <p class="motivation-action"><strong>Bugün için küçük bir adım:</strong> <span id="motivationStep"></span></p>
-        </div>
-
-        <button class="btn-gold" onclick="yeniMotivasyonGetir()">Yeni Bir Motivasyon Al</button>
-      </section>
-
-      <!-- 2. NEFES ALMA EGZERSİZİ SAHNESİ -->
-      <section id="nefes-molasi" class="card reveal-card scene-nefes">
-        <div class="section-header">
-          <h2 class="section-title">Nefes Alma Egzersizi</h2>
-          <span class="date-badge">4 · 4 · 6 Ritim</span>
-        </div>
-
-        <div class="breath-layout">
-          <div class="breath-visual-wrap" aria-hidden="true">
-            <div id="breathHalo" class="breath-halo"></div>
-            <div id="breathCircle" class="breath-circle">
-              <span id="breathPhaseLabel" class="breath-phase-label">Hazır</span>
-              <span id="breathSecondLabel" class="breath-second-label">Kaydır veya başlat</span>
+        <!-- 1. GÜNLÜK MOTİVASYON SAHNESİ -->
+        <section id="motivasyon" class="card scene-motivasyon is-active">
+          <div class="section-header">
+            <h2 class="section-title">Günün Motivasyonu</h2>
+            <div class="header-right">
+              <span class="date-badge" id="todayDate"></span>
+              <button type="button" class="close-panel-btn" onclick="kapıyıKapat()">Kapat</button>
             </div>
           </div>
 
-          <div class="breath-info">
-            <p class="breath-desc">
-              Sayfayı kaydırdıkça halka seninle birlikte nefes alıp verir; istersen rehberli ritmi başlatıp sadece omuzlarını gevşetmeye odaklanabilirsin.
-            </p>
-            <div class="breath-rhythm-bar">
-              <span class="rhythm-pill">4 sn Nefes Al</span>
-              <span class="rhythm-pill">4 sn Tut</span>
-              <span class="rhythm-pill">6 sn Yavaşça Ver</span>
-            </div>
-            <div class="breath-controls">
-              <button type="button" id="breathToggleBtn" class="btn-gold" onclick="nefesEgzersiziniDegistir()">Nefes Ritmini Başlat</button>
-              <button type="button" class="btn-outline-gold" onclick="duyguSec('Sakin'); document.getElementById('gunluk').scrollIntoView({ behavior: 'smooth' });">Sakinlikle Günlüğe Geç</button>
+          <div id="motivationBox" class="motivation-box">
+            <span class="motivation-tag" id="motivationTheme">Bugünün Odağı</span>
+            <p class="motivation-text" id="motivationText"></p>
+            <p class="motivation-action"><strong>Bugün için küçük bir adım:</strong> <span id="motivationStep"></span></p>
+          </div>
+
+          <button type="button" class="btn-gold" onclick="yeniMotivasyonGetir()">Yeni Bir Motivasyon Al</button>
+        </section>
+
+        <!-- 2. NEFES ALMA EGZERSİZİ SAHNESİ -->
+        <section id="nefes-molasi" class="card scene-nefes">
+          <div class="section-header">
+            <h2 class="section-title">Nefes Alma Egzersizi</h2>
+            <div class="header-right">
+              <span class="date-badge">4 · 4 · 6 Ritim</span>
+              <button type="button" class="close-panel-btn" onclick="kapıyıKapat()">Kapat</button>
             </div>
           </div>
-        </div>
-      </section>
 
-      <!-- 3. GÜNLÜK / İÇİNİ DÖKME SAHNESİ -->
-      <section id="gunluk" class="card reveal-card scene-gunluk" data-mood-tone="sakin">
-        <div class="section-header">
-          <h2 class="section-title">İçini Dök &amp; Günlüğün</h2>
-          <span class="date-badge">Kişisel Alanın</span>
-        </div>
+          <div class="breath-layout">
+            <div class="breath-visual-wrap" aria-hidden="true">
+              <div id="breathHalo" class="breath-halo"></div>
+              <div id="breathCircle" class="breath-circle">
+                <span id="breathPhaseLabel" class="breath-phase-label">Hazır</span>
+                <span id="breathSecondLabel" class="breath-second-label">Ritmi başlat</span>
+              </div>
+            </div>
 
-        <p class="journal-intro">
-          Bugün omuzlarında ne taşıyorsun, seni ne yordu ya da neye şükrediyorsun? Buraya kimseye açıklama yapmak zorunda olmadan içinden geçenleri bırakabilirsin.
-        </p>
+            <div class="breath-info">
+              <p class="breath-desc">
+                Zihnindeki gürültü yükseldiğinde tek bir nefese dön. Rehberli ritmi başlatıp halkanın genişleyip daralışıyla birlikte omuzlarını gevşetebilirsin.
+              </p>
+              <div class="breath-rhythm-bar">
+                <span class="rhythm-pill">4 sn Nefes Al</span>
+                <span class="rhythm-pill">4 sn Tut</span>
+                <span class="rhythm-pill">6 sn Yavaşça Ver</span>
+              </div>
+              <div class="breath-controls">
+                <button type="button" id="breathToggleBtn" class="btn-gold" onclick="nefesEgzersiziniDegistir()">Nefes Ritmini Başlat</button>
+                <button type="button" class="btn-outline-gold" onclick="duyguSec('Sakin'); kapıyıAc('gunluk');">Sakinlikle Günlüğe Geç</button>
+              </div>
+            </div>
+          </div>
+        </section>
 
-        <div id="moodWhisper" class="mood-whisper">
-          Sakin bir alan: acele etmeden, içinden geldiği gibi yazabilirsin.
-        </div>
+        <!-- 3. GÜNLÜK / İÇİNİ DÖKME SAHNESİ -->
+        <section id="gunluk" class="card scene-gunluk" data-mood-tone="sakin">
+          <div class="section-header">
+            <h2 class="section-title">İçini Dök &amp; Günlüğün</h2>
+            <div class="header-right">
+              <span class="date-badge">Kişisel Alanın</span>
+              <button type="button" class="close-panel-btn" onclick="kapıyıKapat()">Kapat</button>
+            </div>
+          </div>
 
-        <div class="mood-selector" id="moodSelector">
-          <button type="button" class="mood-btn active" data-mood="Sakin">Sakin</button>
-          <button type="button" class="mood-btn" data-mood="Umutlu">Umutlu</button>
-          <button type="button" class="mood-btn" data-mood="Yorgun">Yorgun</button>
-          <button type="button" class="mood-btn" data-mood="Düşünceli">Düşünceli</button>
-          <button type="button" class="mood-btn" data-mood="Kaygılı">Kaygılı</button>
-          <button type="button" class="mood-btn" data-mood="Huzurlu">Huzurlu</button>
-          <button type="button" class="mood-btn" data-mood="Kırgın">Kırgın</button>
-          <button type="button" class="mood-btn" data-mood="Minnettar">Minnettar</button>
-          <button type="button" class="mood-btn" data-mood="Bunalmış">Bunalmış</button>
-          <button type="button" class="mood-btn" data-mood="Cesur">Cesur</button>
-        </div>
-
-        <textarea id="journalInput" class="journal-textarea" placeholder="Bugün içimden geçenler..."></textarea>
-
-        <div class="journal-controls">
-          <span class="privacy-note">Notların yalnızca senin cihazında (tarayıcında) saklanır; dışarıya gönderilmez.</span>
-          <button type="button" class="btn-gold" onclick="gunlukKaydet()">Bugünü Kaydet</button>
-        </div>
-
-        <div class="saved-entries" id="savedEntries"></div>
-      </section>
-
-      <!-- 4. FOTOĞRAFSIZ HAKKINDA SAHNESİ -->
-      <section id="yazar" class="card reveal-card scene-hakkinda">
-        <div class="section-header">
-          <h2 class="section-title">Hakkında</h2>
-          <span class="date-badge">Sosyal Hizmet</span>
-        </div>
-
-        <div class="author-note">
-          <div class="author-label stagger-item">Hazırlayan</div>
-          <h3 class="author-name stagger-item">Nihal ÇELİK</h3>
-          <div class="author-role stagger-item">İstanbul Sabahattin Zaim Üniversitesi • Sosyal Hizmet Bölümü 2. Sınıf Öğrencisi</div>
-          <p class="author-bio stagger-item">
-            İnsanların duyulmaya, anlaşılmaya ve bazen sadece yargılanmadan içini dökmeye ihtiyaç duyduğuna inanıyorum. Sosyal hizmet eğitimimle birlikte insan odaklı, iyileştirici ve umut veren küçük dokunuşları bu sayfada bir araya getiriyorum.
+          <p class="journal-intro">
+            Bugün omuzlarında ne taşıyorsun, seni ne yordu ya da neye şükrediyorsun? Buraya kimseye açıklama yapmak zorunda olmadan içinden geçenleri bırakabilirsin.
           </p>
-        </div>
-      </section>
+
+          <div id="moodWhisper" class="mood-whisper">
+            Sakin bir alan: acele etmeden, içinden geldiği gibi yazabilirsin.
+          </div>
+
+          <div class="mood-selector" id="moodSelector">
+            <button type="button" class="mood-btn active" data-mood="Sakin">Sakin</button>
+            <button type="button" class="mood-btn" data-mood="Umutlu">Umutlu</button>
+            <button type="button" class="mood-btn" data-mood="Yorgun">Yorgun</button>
+            <button type="button" class="mood-btn" data-mood="Düşünceli">Düşünceli</button>
+            <button type="button" class="mood-btn" data-mood="Kaygılı">Kaygılı</button>
+            <button type="button" class="mood-btn" data-mood="Huzurlu">Huzurlu</button>
+            <button type="button" class="mood-btn" data-mood="Kırgın">Kırgın</button>
+            <button type="button" class="mood-btn" data-mood="Minnettar">Minnettar</button>
+            <button type="button" class="mood-btn" data-mood="Bunalmış">Bunalmış</button>
+            <button type="button" class="mood-btn" data-mood="Cesur">Cesur</button>
+          </div>
+
+          <textarea id="journalInput" class="journal-textarea" placeholder="Bugün içimden geçenler..."></textarea>
+
+          <div class="journal-controls">
+            <span class="privacy-note">Notların yalnızca senin cihazında (tarayıcında) saklanır; dışarıya gönderilmez.</span>
+            <button type="button" class="btn-gold" onclick="gunlukKaydet()">Bugünü Kaydet</button>
+          </div>
+
+          <div class="saved-entries" id="savedEntries"></div>
+        </section>
+
+        <!-- 4. FOTOĞRAFSIZ HAKKINDA SAHNESİ -->
+        <section id="yazar" class="card scene-hakkinda">
+          <div class="section-header">
+            <h2 class="section-title">Hakkında</h2>
+            <div class="header-right">
+              <span class="date-badge">İçsel Pusula</span>
+              <button type="button" class="close-panel-btn" onclick="kapıyıKapat()">Kapat</button>
+            </div>
+          </div>
+
+          <div class="author-note">
+            <div class="author-label">Yol Arkadaşı</div>
+            <h3 class="author-name">İçsel Pusula</h3>
+            <div class="author-role">Duygulara Alan Açan, Nefes Aldıran ve Yön Veren Dijital Durak</div>
+            <p class="author-bio">
+              İnsanların duyulmaya, anlaşılmaya ve bazen sadece yargılanmadan içini dökmeye ihtiyaç duyduğuna inanıyoruz. Sosyal hizmet bakışının insan odaklı, şefkatli ve güçlendirici yaklaşımıyla; günlük hayatın koşturmacasında durup kendine iyi gelebileceğin bu sakin alanı bir araya getirdik.
+            </p>
+          </div>
+        </section>
+      </div>
 
     </main>
   </div>
 
   <footer>
-    © 2026 <span>Nihal ÇELİK</span> • İstanbul Sabahattin Zaim Üniversitesi Sosyal Hizmet Bölümü
+    © 2026 <span>İçsel Pusula</span> • Kendine Bir Mola &amp; İçsel Yolculuk Alanı
   </footer>
 
   <script>
@@ -1268,6 +1393,7 @@
     const breathPhaseLabel = document.getElementById('breathPhaseLabel');
     const breathSecondLabel = document.getElementById('breathSecondLabel');
     const breathToggleBtn = document.getElementById('breathToggleBtn');
+    const emptyStageHint = document.getElementById('emptyStageHint');
 
     let nefesAktif = false;
     let nefesTimer = null;
@@ -1377,16 +1503,68 @@
       waveTwo.setAttribute('r', (150 + s3Progress * 130).toFixed(1));
       waveThree.setAttribute('r', (230 + s3Progress * 165).toFixed(1));
 
-      /* Alt bölümlerin kaydırmayla eşlik eden derinlik hareketi */
-      if (motivationBox) {
-        const mRect = motivationBox.getBoundingClientRect();
-        const mRatio = clamp01(1 - Math.abs(mRect.top - window.innerHeight * 0.45) / (window.innerHeight * 0.7));
-        motivationBox.style.transform = `translateY(${((1 - mRatio) * 10).toFixed(1)}px)`;
+      if (!nefesAktif) {
+        const scrollWave = 1.02 + Math.sin(window.scrollY * 0.0045) * 0.14;
+        nefesOlceginiAyarla(scrollWave);
+      }
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(sahneyiGuncelle);
+      }
+    }, { passive: true });
+
+    window.addEventListener('resize', sahneyiGuncelle);
+    sahneyiGuncelle();
+
+    /* KAPI AÇMA / KAPAMA MANTIĞI (TEK SAHNE AÇILIR) */
+    const allCards = document.querySelectorAll('.active-panel-shell .card');
+    const allDoorBtns = document.querySelectorAll('.door-btn');
+    const allNavTriggers = document.querySelectorAll('.nav-trigger');
+
+    function kapıyıAc(hedefId) {
+      allCards.forEach((card) => {
+        card.classList.remove('is-active');
+        if (card.id === hedefId) {
+          void card.offsetWidth;
+          card.classList.add('is-active');
+        }
+      });
+
+      allDoorBtns.forEach((btn) => {
+        const secili = btn.getAttribute('data-door') === hedefId;
+        btn.classList.toggle('is-open', secili);
+        const durumEl = btn.querySelector('.door-status');
+        if (durumEl) {
+          durumEl.textContent = secili ? 'Açık • Sahneyi Gör' : 'Açmak için tıkla →';
+        }
+      });
+
+      allNavTriggers.forEach((navBtn) => {
+        navBtn.classList.toggle('is-selected', navBtn.getAttribute('data-nav-door') === hedefId);
+      });
+
+      if (emptyStageHint) {
+        emptyStageHint.style.display = 'none';
       }
 
-      if (!nefesAktif) {
-        const scrollWave = 1.02 + Math.sin(window.scrollY * 0.0045) * 0.16;
-        nefesOlceginiAyarla(scrollWave);
+      const duraklarAlani = document.getElementById('duraklar');
+      if (duraklarAlani) {
+        duraklarAlani.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function kapıyıKapat() {
+      allCards.forEach((card) => card.classList.remove('is-active'));
+      allDoorBtns.forEach((btn) => {
+        btn.classList.remove('is-open');
+        const durumEl = btn.querySelector('.door-status');
+        if (durumEl) durumEl.textContent = 'Açmak için tıkla →';
+      });
+      allNavTriggers.forEach((navBtn) => navBtn.classList.remove('is-selected'));
+      if (emptyStageHint) {
+        emptyStageHint.style.display = 'block';
       }
     }
 
@@ -1398,7 +1576,7 @@
         nefesTimer = null;
         if (breathToggleBtn) breathToggleBtn.textContent = "Nefes Ritmini Başlat";
         if (breathPhaseLabel) breathPhaseLabel.textContent = "Hazır";
-        if (breathSecondLabel) breathSecondLabel.textContent = "Kaydır veya başlat";
+        if (breathSecondLabel) breathSecondLabel.textContent = "Ritmi başlat";
         nefesOlceginiAyarla(0.96);
         return;
       }
@@ -1436,44 +1614,14 @@
       nefesTimer = setInterval(adimCalistir, 1000);
     }
 
-    /* KARTLARIN EKRANA YUMUŞAK GİRİŞİ */
-    const revealCards = document.querySelectorAll('.reveal-card');
-
-    function kartlariKontrolEt() {
-      const triggerLine = window.innerHeight * 0.90;
-      revealCards.forEach((card) => {
-        const top = card.getBoundingClientRect().top;
-        if (top < triggerLine) {
-          card.classList.add('is-revealed');
-        }
-      });
-    }
-
-    window.addEventListener('scroll', () => {
-      if (!rafId) {
-        rafId = window.requestAnimationFrame(() => {
-          sahneyiGuncelle();
-          kartlariKontrolEt();
-        });
-      }
-    }, { passive: true });
-
-    window.addEventListener('resize', () => {
-      sahneyiGuncelle();
-      kartlariKontrolEt();
-    });
-
-    sahneyiGuncelle();
-    kartlariKontrolEt();
-
-    /* Duygu Kartına Tıklayınca İlgili Mesajı Seçip Aşağı Götürme */
+    /* Duygu Kartına Tıklayınca İlgili Mesajı Seçip Motivasyon Kapısını Açma */
     function duyguyaGit(motivasyonIndex, duyguAdi) {
       if (typeof motivasyonuGoster === 'function') {
         aktifIndex = motivasyonIndex % motivasyonlar.length;
         motivasyonuGoster(aktifIndex);
       }
       duyguSec(duyguAdi);
-      document.getElementById('motivasyon').scrollIntoView({ behavior: 'smooth' });
+      kapıyıAc('motivasyon');
     }
 
     /* Tarih ve Günlük Motivasyonlar */
@@ -1495,7 +1643,7 @@
       {
         tema: "Duygularına Alan Açmak",
         mesaj: "Kırgın ya da hassas hissettiğin anlarda kendini yargılamak yerine duygularına nazikçe yer aç. Duyulmayı hak ediyorsun.",
-        adim: "Aşağıdaki günlük alanına şu an içinden geçen tek bir cümleyi dürüstçe bırak."
+        adim: "Günlük kapısını açıp şu an içinden geçen tek bir cümleyi dürüstçe bırak."
       },
       {
         tema: "Kendi Hızın",
@@ -1505,7 +1653,7 @@
       {
         tema: "Umut & Yeniden Başlamak",
         mesaj: "Dünün keşkeleri yerine şu an elinde olan zamana odaklan: bugün hâlâ yeni ve sakin bir sayfa açabilirsin.",
-        adim: "Bugün seni iyi hissettiren küçücük bir detayı aşağıya not et."
+        adim: "Bugün seni iyi hissettiren küçücük bir detayı günlüğüne not et."
       },
       {
         tema: "İçsel Dayanıklılık",
