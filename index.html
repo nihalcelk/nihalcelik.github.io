@@ -384,12 +384,12 @@
       color: var(--gold-light);
     }
 
-    /* ALT BÖLÜMLER */
+    /* ALT BÖLÜMLER — SİNEMATİK DUYGU SAHNELERİ */
     .content-wrap {
-      background: var(--bg-light);
+      background: linear-gradient(180deg, #0C1B2A 0%, #142232 9%, #EAE8E2 22%, var(--bg-light) 100%);
       position: relative;
       z-index: 10;
-      padding: 64px 24px 72px;
+      padding: 72px 24px 76px;
     }
 
     .container {
@@ -398,19 +398,21 @@
     }
 
     .card {
+      position: relative;
+      overflow: hidden;
       background-color: var(--bg-card);
       border: 1px solid var(--gold-light);
-      border-radius: 18px;
-      padding: 34px 32px;
-      box-shadow: 0 12px 35px rgba(38, 40, 42, 0.05);
-      margin-bottom: 36px;
+      border-radius: 22px;
+      padding: 36px 34px;
+      box-shadow: 0 18px 42px rgba(20, 34, 50, 0.08);
+      margin-bottom: 44px;
     }
 
-    /* Kartların Ekrana Belirgin ve Akıcı Girişi */
+    /* Kartların Ekrana Sinematik Girişi */
     .reveal-card {
       opacity: 0;
-      transform: translateY(34px) scale(0.985);
-      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(42px) scale(0.975);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease;
     }
 
     .reveal-card.is-revealed {
@@ -424,14 +426,14 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
       padding-bottom: 14px;
       border-bottom: 1px solid rgba(180, 145, 80, 0.25);
     }
 
     .section-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.75rem;
+      font-size: 1.8rem;
       font-weight: 600;
       color: var(--text-dark);
     }
@@ -443,11 +445,10 @@
       padding: 5px 12px;
       border-radius: 8px;
       font-weight: 500;
-      transition: transform 0.3s ease, background-color 0.3s ease;
     }
 
     .reveal-card.is-revealed .date-badge {
-      animation: badgeFloat 3.6s ease-in-out infinite;
+      animation: badgeFloat 3.8s ease-in-out infinite;
     }
 
     @keyframes badgeFloat {
@@ -455,35 +456,54 @@
       50% { transform: translateY(-3px); }
     }
 
+    /* 1. MOTİVASYON SAHNESİ — KAYDIRMAYLA DÖNÜŞEN KUTU */
+    .scene-motivasyon {
+      background: linear-gradient(155deg, #FCFBF8, #F4EFE4);
+    }
+
     .motivation-box {
-      background: linear-gradient(145deg, #FFFFFF, #F7F4ED);
-      border-left: 3.5px solid var(--gold-primary);
-      border-radius: 12px;
-      padding: 26px;
-      margin-bottom: 22px;
+      position: relative;
+      background: linear-gradient(145deg, #FFFFFF, #F7F3E9);
+      border-left: 4px solid var(--gold-primary);
+      border-radius: 14px;
+      padding: 28px 28px;
+      margin-bottom: 24px;
+      box-shadow: inset 0 0 0 1px rgba(196, 160, 90, 0.16);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .motivation-box.shift-anim {
+      animation: sceneDriftIn 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes sceneDriftIn {
+      0% { opacity: 0.35; transform: translateY(10px) scale(0.99); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .motivation-tag {
       font-size: 0.78rem;
       font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 1.4px;
+      letter-spacing: 1.6px;
       color: var(--gold-dark);
       margin-bottom: 8px;
       display: block;
     }
 
     .motivation-text {
-      font-size: 1.12rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.3rem, 2.3vw, 1.55rem);
+      font-weight: 600;
       color: var(--text-dark);
-      line-height: 1.8;
+      line-height: 1.55;
     }
 
     .motivation-action {
-      margin-top: 14px;
-      padding-top: 12px;
+      margin-top: 16px;
+      padding-top: 14px;
       border-top: 1px dashed var(--gold-light);
-      font-size: 0.92rem;
+      font-size: 0.93rem;
       color: var(--text-muted);
     }
 
@@ -511,7 +531,7 @@
     }
 
     .btn-outline-gold {
-      background: transparent;
+      background: rgba(255, 255, 255, 0.65);
       color: var(--gold-dark);
       border: 1px solid var(--gold-primary);
       padding: 11px 20px;
@@ -528,19 +548,60 @@
       transform: translateY(-1px);
     }
 
-    /* Nefes Alma Egzersizi Alanı */
+    /* 2. NEFES SAHNESİ — DERİN LACİVERT / ALTIN ATMOSFER */
+    .scene-nefes {
+      background: radial-gradient(circle at 18% 22%, rgba(196, 160, 90, 0.16), transparent 48%),
+                  linear-gradient(145deg, #132232, #1B2E42 65%, #121E2C);
+      border-color: rgba(196, 160, 90, 0.42);
+      color: var(--text-light);
+      box-shadow: 0 22px 48px rgba(12, 27, 42, 0.22);
+    }
+
+    .scene-nefes .section-header {
+      border-bottom-color: rgba(196, 160, 90, 0.28);
+    }
+
+    .scene-nefes .section-title {
+      color: #FAF6EE;
+    }
+
+    .scene-nefes .date-badge {
+      background-color: rgba(196, 160, 90, 0.18);
+      color: var(--gold-light);
+    }
+
+    .scene-nefes .breath-desc {
+      color: rgba(245, 242, 235, 0.82);
+    }
+
+    .scene-nefes .rhythm-pill {
+      background-color: rgba(255, 255, 255, 0.07);
+      border-color: rgba(196, 160, 90, 0.36);
+      color: var(--gold-light);
+    }
+
+    .scene-nefes .btn-outline-gold {
+      background: rgba(255, 255, 255, 0.06);
+      color: #FAF6EE;
+      border-color: rgba(196, 160, 90, 0.55);
+    }
+
+    .scene-nefes .btn-outline-gold:hover {
+      background: rgba(196, 160, 90, 0.2);
+    }
+
     .breath-layout {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 28px;
+      gap: 32px;
       flex-wrap: wrap;
     }
 
     .breath-visual-wrap {
       position: relative;
-      width: 176px;
-      height: 176px;
+      width: 184px;
+      height: 184px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -552,22 +613,22 @@
       position: absolute;
       inset: 0;
       border-radius: 50%;
-      border: 1px solid rgba(196, 160, 90, 0.45);
-      background: radial-gradient(circle, rgba(196, 160, 90, 0.14), rgba(196, 160, 90, 0.02));
-      transform: scale(0.84);
-      transition: transform 0.35s ease-out, border-color 0.35s ease;
+      border: 1.5px solid rgba(196, 160, 90, 0.55);
+      background: radial-gradient(circle, rgba(196, 160, 90, 0.24), rgba(124, 198, 254, 0.04));
+      transform: scale(0.86);
+      transition: transform 0.35s ease-out;
       will-change: transform;
     }
 
     .breath-circle {
       position: relative;
       z-index: 2;
-      width: 128px;
-      height: 128px;
+      width: 132px;
+      height: 132px;
       border-radius: 50%;
-      background: linear-gradient(145deg, #FFFFFF, #F5EEDB);
+      background: linear-gradient(145deg, #24394E, #162535);
       border: 2px solid var(--gold-primary);
-      box-shadow: 0 10px 26px rgba(180, 145, 80, 0.22);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32), 0 0 24px rgba(196, 160, 90, 0.22);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -575,22 +636,22 @@
       text-align: center;
       padding: 10px;
       transform: scale(0.92);
-      transition: transform 0.35s ease-out, box-shadow 0.35s ease;
+      transition: transform 0.35s ease-out;
       will-change: transform;
     }
 
     .breath-phase-label {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.35rem;
+      font-size: 1.4rem;
       font-weight: 700;
-      color: var(--gold-dark);
+      color: var(--gold-light);
       line-height: 1.15;
     }
 
     .breath-second-label {
       font-size: 0.78rem;
-      color: var(--text-muted);
-      margin-top: 3px;
+      color: rgba(245, 242, 235, 0.78);
+      margin-top: 4px;
       font-weight: 500;
     }
 
@@ -601,7 +662,6 @@
 
     .breath-desc {
       font-size: 0.95rem;
-      color: var(--text-muted);
       margin-bottom: 14px;
     }
 
@@ -614,9 +674,6 @@
 
     .rhythm-pill {
       font-size: 0.78rem;
-      color: var(--gold-dark);
-      background-color: var(--gold-tint);
-      border: 1px solid rgba(196, 160, 90, 0.3);
       padding: 4px 12px;
       border-radius: 999px;
       font-weight: 500;
@@ -629,7 +686,54 @@
       flex-wrap: wrap;
     }
 
-    /* Günlük Alanı & Animasyonları */
+    /* 3. GÜNLÜK SAHNESİ — DUYGU İKLİMİNE GÖRE DÖNÜŞEN ALAN */
+    .scene-gunluk {
+      background: linear-gradient(160deg, #FAF8F3, #F2ECE0);
+      transition: background 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease;
+    }
+
+    .scene-gunluk[data-mood-tone="sakin"] {
+      background: linear-gradient(160deg, #FAF8F3, #EEF2EE);
+    }
+
+    .scene-gunluk[data-mood-tone="umutlu"] {
+      background: linear-gradient(160deg, #FFFDF7, #F6E9C8);
+    }
+
+    .scene-gunluk[data-mood-tone="yorgun"] {
+      background: linear-gradient(160deg, #F6F5F2, #E6E4EC);
+    }
+
+    .scene-gunluk[data-mood-tone="dusunceli"] {
+      background: linear-gradient(160deg, #F8F7FB, #E8E5F2);
+    }
+
+    .scene-gunluk[data-mood-tone="kaygili"] {
+      background: linear-gradient(160deg, #F9F7F4, #ECE7DE);
+    }
+
+    .scene-gunluk[data-mood-tone="huzurlu"] {
+      background: linear-gradient(160deg, #F5F9F8, #E4EFEA);
+    }
+
+    .scene-gunluk[data-mood-tone="kirgin"] {
+      background: linear-gradient(160deg, #FCF7F6, #F3E2DF);
+    }
+
+    .scene-gunluk[data-mood-tone="minnettar"] {
+      background: linear-gradient(160deg, #FCF9F0, #F3E5BE);
+    }
+
+    .scene-gunluk[data-mood-tone="bunaliş"],
+    .scene-gunluk[data-mood-tone="bunlamiş"],
+    .scene-gunluk[data-mood-tone="bunalmis"] {
+      background: linear-gradient(160deg, #F4F5F7, #DFE3EA);
+    }
+
+    .scene-gunluk[data-mood-tone="cesur"] {
+      background: linear-gradient(160deg, #FBF7EE, #EFE0BA);
+    }
+
     .journal-intro {
       font-size: 0.94rem;
       color: var(--text-muted);
@@ -637,14 +741,16 @@
     }
 
     .mood-whisper {
-      font-size: 0.88rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
       color: var(--gold-dark);
-      background: linear-gradient(90deg, rgba(196, 160, 90, 0.16), rgba(196, 160, 90, 0.05));
-      border-left: 3px solid var(--gold-primary);
-      border-radius: 10px;
-      padding: 10px 14px;
-      margin-bottom: 16px;
-      transition: opacity 0.35s ease, transform 0.35s ease;
+      background: linear-gradient(90deg, rgba(196, 160, 90, 0.18), rgba(255, 255, 255, 0.55));
+      border-left: 3.5px solid var(--gold-primary);
+      border-radius: 12px;
+      padding: 11px 16px;
+      margin-bottom: 18px;
+      line-height: 1.45;
     }
 
     .mood-whisper.pulse {
@@ -652,7 +758,7 @@
     }
 
     @keyframes whisperPulse {
-      0% { transform: translateX(-6px); opacity: 0.5; }
+      0% { transform: translateX(-8px); opacity: 0.45; }
       100% { transform: translateX(0); opacity: 1; }
     }
 
@@ -664,10 +770,10 @@
     }
 
     .mood-btn {
-      background-color: var(--bg-light);
+      background-color: rgba(255, 255, 255, 0.75);
       color: var(--text-dark);
       border: 1px solid var(--gold-light);
-      padding: 7px 14px;
+      padding: 7px 15px;
       border-radius: 999px;
       font-size: 0.84rem;
       cursor: pointer;
@@ -681,7 +787,7 @@
       color: #FFFFFF;
       border-color: var(--gold-primary);
       transform: translateY(-2px) scale(1.03);
-      box-shadow: 0 6px 14px rgba(196, 160, 90, 0.25);
+      box-shadow: 0 6px 14px rgba(196, 160, 90, 0.26);
     }
 
     .journal-textarea {
@@ -690,7 +796,7 @@
       padding: 16px 18px;
       border-radius: 12px;
       border: 1px solid var(--gold-light);
-      background-color: #FFFFFF;
+      background-color: rgba(255, 255, 255, 0.92);
       color: var(--text-dark);
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 0.95rem;
@@ -728,7 +834,7 @@
     }
 
     .entry-item {
-      background-color: var(--bg-light);
+      background-color: rgba(255, 255, 255, 0.78);
       border: 1px solid var(--gold-light);
       border-radius: 12px;
       padding: 16px 18px;
@@ -784,10 +890,14 @@
       color: #A33A3A;
     }
 
-    /* Fotoğrafsız Hakkında Bölümü & Kademeli Animasyon */
+    /* 4. FOTOĞRAFSIZ HAKKINDA SAHNESİ — KADEMELİ SÜZÜLME */
+    .scene-hakkinda {
+      background: linear-gradient(150deg, #FCFBF8, #F3EFE4);
+    }
+
     .author-note {
       position: relative;
-      padding-left: 24px;
+      padding-left: 26px;
       transition: transform 0.35s ease;
     }
 
@@ -838,7 +948,7 @@
 
     .author-name {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.8rem;
+      font-size: 1.85rem;
       font-weight: 700;
       color: var(--text-dark);
       margin-bottom: 4px;
@@ -852,9 +962,9 @@
     }
 
     .author-bio {
-      font-size: 0.93rem;
+      font-size: 0.94rem;
       color: var(--text-dark);
-      line-height: 1.75;
+      line-height: 1.8;
     }
 
     footer {
@@ -1018,18 +1128,18 @@
     </div>
   </section>
 
-  <!-- ANA İÇERİK BÖLÜMLERİ -->
+  <!-- ANA İÇERİK BÖLÜMLERİ — SİNEMATİK DUYGU SAHNELERİ -->
   <div class="content-wrap">
     <main class="container">
 
-      <!-- 1. GÜNLÜK MOTİVASYON ALANI -->
-      <section id="motivasyon" class="card reveal-card">
+      <!-- 1. GÜNLÜK MOTİVASYON SAHNESİ -->
+      <section id="motivasyon" class="card reveal-card scene-motivasyon">
         <div class="section-header">
           <h2 class="section-title">Günün Motivasyonu</h2>
           <span class="date-badge" id="todayDate"></span>
         </div>
 
-        <div class="motivation-box">
+        <div id="motivationBox" class="motivation-box">
           <span class="motivation-tag" id="motivationTheme">Bugünün Odağı</span>
           <p class="motivation-text" id="motivationText"></p>
           <p class="motivation-action"><strong>Bugün için küçük bir adım:</strong> <span id="motivationStep"></span></p>
@@ -1038,8 +1148,8 @@
         <button class="btn-gold" onclick="yeniMotivasyonGetir()">Yeni Bir Motivasyon Al</button>
       </section>
 
-      <!-- 1.5 NEFES ALMA EGZERSİZİ (ANİMASYONLARA EŞLİK EDEN SAKİN DURAK) -->
-      <section id="nefes-molasi" class="card reveal-card">
+      <!-- 2. NEFES ALMA EGZERSİZİ SAHNESİ -->
+      <section id="nefes-molasi" class="card reveal-card scene-nefes">
         <div class="section-header">
           <h2 class="section-title">Nefes Alma Egzersizi</h2>
           <span class="date-badge">4 · 4 · 6 Ritim</span>
@@ -1071,8 +1181,8 @@
         </div>
       </section>
 
-      <!-- 2. GÜNLÜK / İÇİNİ DÖKME ALANI -->
-      <section id="gunluk" class="card reveal-card">
+      <!-- 3. GÜNLÜK / İÇİNİ DÖKME SAHNESİ -->
+      <section id="gunluk" class="card reveal-card scene-gunluk" data-mood-tone="sakin">
         <div class="section-header">
           <h2 class="section-title">İçini Dök &amp; Günlüğün</h2>
           <span class="date-badge">Kişisel Alanın</span>
@@ -1109,8 +1219,8 @@
         <div class="saved-entries" id="savedEntries"></div>
       </section>
 
-      <!-- 3. FOTOĞRAFSIZ HAKKINDA ALANI -->
-      <section id="yazar" class="card reveal-card">
+      <!-- 4. FOTOĞRAFSIZ HAKKINDA SAHNESİ -->
+      <section id="yazar" class="card reveal-card scene-hakkinda">
         <div class="section-header">
           <h2 class="section-title">Hakkında</h2>
           <span class="date-badge">Sosyal Hizmet</span>
@@ -1152,6 +1262,7 @@
     const waveThree = document.getElementById('waveThree');
     const scrollCue = document.getElementById('scrollCue');
 
+    const motivationBox = document.getElementById('motivationBox');
     const breathCircle = document.getElementById('breathCircle');
     const breathHalo = document.getElementById('breathHalo');
     const breathPhaseLabel = document.getElementById('breathPhaseLabel');
@@ -1177,9 +1288,9 @@
     }
 
     function nefesOlceginiAyarla(buyumeOrani) {
-      const clampScale = Math.min(1.22, Math.max(0.84, buyumeOrani));
+      const clampScale = Math.min(1.24, Math.max(0.84, buyumeOrani));
       if (breathCircle) {
-        breathCircle.style.transform = `scale(${(0.88 + (clampScale - 0.84) * 0.55).toFixed(3)})`;
+        breathCircle.style.transform = `scale(${(0.88 + (clampScale - 0.84) * 0.56).toFixed(3)})`;
       }
       if (breathHalo) {
         breathHalo.style.transform = `scale(${clampScale.toFixed(3)})`;
@@ -1266,9 +1377,15 @@
       waveTwo.setAttribute('r', (150 + s3Progress * 130).toFixed(1));
       waveThree.setAttribute('r', (230 + s3Progress * 165).toFixed(1));
 
-      /* Nefes halkasına sayfa kaydırmasıyla eşlik eden yumuşak dalga */
+      /* Alt bölümlerin kaydırmayla eşlik eden derinlik hareketi */
+      if (motivationBox) {
+        const mRect = motivationBox.getBoundingClientRect();
+        const mRatio = clamp01(1 - Math.abs(mRect.top - window.innerHeight * 0.45) / (window.innerHeight * 0.7));
+        motivationBox.style.transform = `translateY(${((1 - mRatio) * 10).toFixed(1)}px)`;
+      }
+
       if (!nefesAktif) {
-        const scrollWave = 1.0 + Math.sin(window.scrollY * 0.0045) * 0.14;
+        const scrollWave = 1.02 + Math.sin(window.scrollY * 0.0045) * 0.16;
         nefesOlceginiAyarla(scrollWave);
       }
     }
@@ -1290,9 +1407,9 @@
       if (breathToggleBtn) breathToggleBtn.textContent = "Ritmi Durdur";
 
       const fazlar = [
-        { ad: "Nefes Al", sure: 4, basOlcek: 0.88, bitOlcek: 1.20 },
-        { ad: "Tut", sure: 4, basOlcek: 1.20, bitOlcek: 1.20 },
-        { ad: "Ver", sure: 6, basOlcek: 1.20, bitOlcek: 0.88 }
+        { ad: "Nefes Al", sure: 4, basOlcek: 0.88, bitOlcek: 1.22 },
+        { ad: "Tut", sure: 4, basOlcek: 1.22, bitOlcek: 1.22 },
+        { ad: "Ver", sure: 6, basOlcek: 1.22, bitOlcek: 0.88 }
       ];
 
       let fazIdx = 0;
@@ -1409,6 +1526,11 @@
       document.getElementById('motivationTheme').textContent = secilen.tema;
       document.getElementById('motivationText').textContent = secilen.mesaj;
       document.getElementById('motivationStep').textContent = secilen.adim;
+      if (motivationBox) {
+        motivationBox.classList.remove('shift-anim');
+        void motivationBox.offsetWidth;
+        motivationBox.classList.add('shift-anim');
+      }
     }
 
     function yeniMotivasyonGetir() {
@@ -1435,15 +1557,30 @@
       "Cesur": "Cesur bir adım: bugün kendi adına attığın o küçük ama kıymetli adımı kendine hatırlat."
     };
 
+    const gunlukKart = document.getElementById('gunluk');
     let seciliDuygu = "Sakin";
     const moodButtons = document.querySelectorAll('.mood-btn');
     const moodWhisper = document.getElementById('moodWhisper');
+
+    function duyguTonAdi(duyguAdi) {
+      return duyguAdi
+        .toLowerCase()
+        .replace(/ğ/g, 'g')
+        .replace(/ü/g, 'u')
+        .replace(/ş/g, 's')
+        .replace(/ı/g, 'i')
+        .replace(/ö/g, 'o')
+        .replace(/ç/g, 'c');
+    }
 
     function duyguSec(duyguAdi) {
       seciliDuygu = duyguAdi;
       moodButtons.forEach(b => {
         b.classList.toggle('active', b.getAttribute('data-mood') === duyguAdi);
       });
+      if (gunlukKart) {
+        gunlukKart.setAttribute('data-mood-tone', duyguTonAdi(duyguAdi));
+      }
       if (moodWhisper) {
         moodWhisper.textContent = duyguNotlari[duyguAdi] || "İçinden geçenleri buraya bırakabilirsin.";
         moodWhisper.classList.remove('pulse');
