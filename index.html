@@ -2201,8 +2201,38 @@
     gunlukleriYukle(false);
   </script>
 
+<style id="mobil-duzen-v2">
+@media (max-width: 768px) {
+  html, body {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+  header, nav, .navbar, .nav-links {
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+  section, .portal-wrap, .motivation-box, .breath-layout, .btn-gold, .btn-outline-gold {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .motivation-box {
+    padding: 16px 14px;
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+  .breath-layout, .breath-rhythm-bar, .breath-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .btn-gold, .btn-outline-gold {
+    width: 100%;
+    text-align: center;
+  }
+}
+</style>
 </body>
 </html>
+
 
 
 
