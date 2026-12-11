@@ -2210,14 +2210,14 @@
 
 
 
-<style id="mobil-duzen-v10">
+
+<style id="mobil-duzen-v11">
 @media (max-width: 768px) {
   html, body {
     max-width: 100%;
     overflow-x: clip;
   }
 
-  /* 1) Ust bar asagi inince ekranda takili kalmasin, sayfa ile birlikte kaybolsun */
   #mainHeader {
     position: relative !important;
     top: auto !important;
@@ -2227,7 +2227,6 @@
     box-sizing: border-box !important;
   }
 
-  /* Ust satirda marka basligi solda/ortada belirgin, altinda tek satir kaydirilabilir menu */
   #mainHeader .nav-container {
     display: flex !important;
     flex-direction: column !important;
@@ -2276,18 +2275,17 @@
     margin-left: 2px !important;
   }
 
-  /* 2) Dusen kelimeler dar ekranda saga-sola tasmasin */
+  /* Dusen kelimeler kutu icinde kesilmesin ve rahat okunsun */
   .falling-words-arena {
     max-width: 100% !important;
-    overflow: hidden !important;
+    overflow: visible !important;
   }
   .fall-word {
-    font-size: 0.85rem !important;
-    padding: 7px 14px !important;
-    max-width: 44vw !important;
+    font-size: 0.96rem !important;
+    padding: 8px 15px !important;
+    max-width: none !important;
   }
 
-  /* 3) Gece sahnesi / yol ve duraklar bolumu yatayda ekran icine otursun */
   #layerTwo, .night-layer {
     max-width: 100% !important;
     overflow-x: clip !important;
@@ -2306,6 +2304,7 @@
 </style>
 </body>
 </html>
+
 
 
 
