@@ -2204,70 +2204,58 @@
 
 
 
-<style id="mobil-duzen-v5">
+
+<style id="mobil-duzen-v6">
 @media (max-width: 768px) {
   html, body {
     max-width: 100%;
     overflow-x: clip;
+    scroll-behavior: smooth;
   }
   header, #mainHeader, nav, .navbar, .nav-links, .nav-menu, .header-links {
-    position: relative !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    min-width: 0 !important;
-    box-sizing: border-box !important;
-    display: flex !important;
-    flex-wrap: wrap !important;
-    justify-content: center !important;
-    align-items: center !important;
-    gap: 6px 8px !important;
-    padding: 10px 8px !important;
-    margin: 0 auto !important;
-    left: auto !important;
-    right: auto !important;
-    top: auto !important;
-    transform: none !important;
-    height: auto !important;
+    max-width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 6px 10px;
+    padding: 10px 12px;
   }
-  header *, nav *, .navbar *, .nav-links *, .nav-menu *, .header-links * {
-    max-width: 100% !important;
-    min-width: 0 !important;
-    box-sizing: border-box !important;
-    white-space: normal !important;
-    position: static !important;
-    float: none !important;
+  header h1, #mainHeader h1, .hero h1, h1 {
+    font-size: 1.35rem;
+    line-height: 1.25;
+    max-width: 100%;
+    text-align: center;
   }
-  header a, nav a, .navbar a, .nav-links a, .nav-menu a, header button, nav button {
-    font-size: 0.82rem !important;
-    line-height: 1.25 !important;
-    padding: 6px 8px !important;
-    margin: 0 !important;
-    width: auto !important;
+  #yolculuk, .cinema-track, .stage-layer {
+    max-width: 100%;
+    box-sizing: border-box;
   }
-  section, #yolculuk, .cinema-track, .stage-layer, .portal-wrap, .motivation-box {
-    max-width: 100% !important;
-    box-sizing: border-box !important;
+  #yolculuk *, .cinema-track *, .stage-layer * {
+    max-width: 100%;
+    box-sizing: border-box;
   }
   .motivation-box {
-    padding: 16px 14px !important;
-    overflow-wrap: anywhere !important;
-    word-break: break-word !important;
+    padding: 16px 14px;
+    box-sizing: border-box;
+    overflow-wrap: break-word;
+    word-break: break-word;
   }
   .breath-layout, .breath-rhythm-bar, .breath-controls {
-    flex-direction: column !important;
-    align-items: stretch !important;
-    gap: 12px !important;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
   }
   .btn-gold, .btn-outline-gold {
-    width: 100% !important;
-    max-width: 100% !important;
-    box-sizing: border-box !important;
-    text-align: center !important;
+    width: 100%;
+    text-align: center;
   }
 }
 </style>
 </body>
 </html>
+
 
 
 
