@@ -2206,8 +2206,129 @@
 
 
 
+<style id="mobil-duzen-v7">
+@media (max-width: 768px) {
+  html, body {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  /* 1) Ust menuyu tek satirda kompakt ve tasmasiz tut */
+  header, #mainHeader, nav, .navbar, .nav-links, .nav-menu, .header-links {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 8px !important;
+    padding: 8px 12px !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  header::-webkit-scrollbar, nav::-webkit-scrollbar, .nav-links::-webkit-scrollbar, .nav-menu::-webkit-scrollbar {
+    display: none;
+  }
+  header a, nav a, .navbar a, .nav-links a, .nav-menu a, header button, nav button {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    font-size: 0.78rem !important;
+    padding: 5px 9px !important;
+    width: auto !important;
+  }
+
+  /* 2) Dusen kelimelerin mobilde kenardan tasmasini ve asiri acilmasini sinirla */
+  .cinema-track .fall-word,
+  .cinema-track [class*="word"],
+  [data-x], [data-y] {
+    max-width: calc(100vw - 32px) !important;
+  }
+
+  /* 3) Yol sahnesinde "Asagi Kaydir" yazisinin yol uzerinde yigilmasini azalt */
+  .cinema-track .scroll-cue,
+  #yolculuk .scroll-cue {
+    font-size: 0.7rem !important;
+    letter-spacing: 0.14em !important;
+    bottom: 12px !important;
+    opacity: 0.75 !important;
+  }
+
+  /* 4) Kart, motivasyon kutusu ve nefes alanini mobilde rahatlat */
+  .motivation-box {
+    padding: 16px 14px !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    overflow-wrap: break-word !important;
+    word-break: break-word !important;
+  }
+  .breath-layout, .breath-rhythm-bar, .breath-controls {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+  }
+  .btn-gold, .btn-outline-gold {
+    width: 100% !important;
+    text-align: center !important;
+  }
+}
+</style>
+<script id="mobil-fix-js">
+(function () {
+  function hedefeGit(hedefId) {
+    if (!hedefId) return false;
+    var el = document.getElementById(hedefId) || document.querySelector('[data-section="' + hedefId + '"], [data-target="' + hedefId + '"], .' + hedefId);
+    if (!el) return false;
+    var rect = el.getBoundingClientRect();
+    var header = document.querySelector('header, #mainHeader, nav');
+    var offset = header ? header.offsetHeight + 12 : 16;
+    var topPos = rect.top + window.scrollY - offset;
+    window.scrollTo({ top: Math.max(0, topPos), behavior: 'smooth' });
+    return true;
+  }
+
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest('a, button');
+    if (!link) return;
+
+    var metin = (link.textContent || '').toLowerCase().trim();
+    var href = link.getAttribute('href') || '';
+
+    if (href.startsWith('#') && href.length > 1) {
+      var id = href.slice(1);
+      if (document.getElementById(id)) {
+        e.preventDefault();
+        hedefeGit(id);
+        return;
+      }
+    }
+
+    if (metin.indexOf('hakkında') !== -1 || metin.indexOf('about') !== -1) {
+      var kapiHakkimda = Array.from(document.querySelectorAll('[id*="hakkimda"], [id*="about"], [class*="hakkimda"], [class*="about"], [data-door*="about"], [data-door*="hakkimda"]')).find(function (n) { return n !== link; });
+      if (kapiHakkimda) {
+        e.preventDefault();
+        kapiHakkimda.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (typeof kapiHakkimda.click === 'function' && kapiHakkimda.tagName !== 'A') {
+          setTimeout(function () { kapiHakkimda.click(); }, 250);
+        }
+      }
+    } else if (metin.indexOf('nefes') !== -1 || metin.indexOf('breath') !== -1) {
+      var kapiNefes = Array.from(document.querySelectorAll('[id*="nefes"], [id*="breath"], [class*="nefes"], [class*="breath"], [data-door*="breath"], [data-door*="nefes"]')).find(function (n) { return n !== link; });
+      if (kapiNefes) {
+        e.preventDefault();
+        kapiNefes.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (typeof kapiNefes.click === 'function' && kapiNefes.tagName !== 'A') {
+          setTimeout(function () { kapiNefes.click(); }, 250);
+        }
+      }
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>
+
 
 
 
