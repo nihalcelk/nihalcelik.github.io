@@ -2206,74 +2206,7 @@
 
 
 
-<style id="mobil-duzen-v7">
-@media (max-width: 768px) {
-  html, body {
-    max-width: 100%;
-    overflow-x: clip;
-  }
 
-  /* 1) Ust menuyu tek satirda kompakt ve tasmasiz tut */
-  header, #mainHeader, nav, .navbar, .nav-links, .nav-menu, .header-links {
-    display: flex !important;
-    flex-wrap: nowrap !important;
-    align-items: center !important;
-    justify-content: flex-start !important;
-    overflow-x: auto !important;
-    overflow-y: hidden !important;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    gap: 8px !important;
-    padding: 8px 12px !important;
-    max-width: 100% !important;
-    box-sizing: border-box !important;
-  }
-  header::-webkit-scrollbar, nav::-webkit-scrollbar, .nav-links::-webkit-scrollbar, .nav-menu::-webkit-scrollbar {
-    display: none;
-  }
-  header a, nav a, .navbar a, .nav-links a, .nav-menu a, header button, nav button {
-    flex: 0 0 auto !important;
-    white-space: nowrap !important;
-    font-size: 0.78rem !important;
-    padding: 5px 9px !important;
-    width: auto !important;
-  }
-
-  /* 2) Dusen kelimelerin mobilde kenardan tasmasini ve asiri acilmasini sinirla */
-  .cinema-track .fall-word,
-  .cinema-track [class*="word"],
-  [data-x], [data-y] {
-    max-width: calc(100vw - 32px) !important;
-  }
-
-  /* 3) Yol sahnesinde "Asagi Kaydir" yazisinin yol uzerinde yigilmasini azalt */
-  .cinema-track .scroll-cue,
-  #yolculuk .scroll-cue {
-    font-size: 0.7rem !important;
-    letter-spacing: 0.14em !important;
-    bottom: 12px !important;
-    opacity: 0.75 !important;
-  }
-
-  /* 4) Kart, motivasyon kutusu ve nefes alanini mobilde rahatlat */
-  .motivation-box {
-    padding: 16px 14px !important;
-    max-width: 100% !important;
-    box-sizing: border-box !important;
-    overflow-wrap: break-word !important;
-    word-break: break-word !important;
-  }
-  .breath-layout, .breath-rhythm-bar, .breath-controls {
-    flex-direction: column !important;
-    align-items: stretch !important;
-    gap: 12px !important;
-  }
-  .btn-gold, .btn-outline-gold {
-    width: 100% !important;
-    text-align: center !important;
-  }
-}
-</style>
 <script id="mobil-fix-js">
 (function () {
   function hedefeGit(hedefId) {
@@ -2326,8 +2259,59 @@
   }, true);
 })();
 </script>
+<style id="mobil-duzen-v8">
+@media (max-width: 768px) {
+  html, body {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  /* Ust menu: tum ogeler gorunsun, iki satirda dengeli dagilsin */
+  header, #mainHeader, nav, .navbar, .nav-links, .nav-menu, .header-links {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    align-items: center !important;
+    overflow: visible !important;
+    gap: 6px 10px !important;
+    padding: 10px 10px !important;
+    max-width: 100% !important;
+    height: auto !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Ustteki ana marka/site basligi daha belirgin dursun */
+  header .brand, header .logo, #mainHeader .brand, #mainHeader .logo,
+  header h1, #mainHeader h1, .brand-title, .site-title {
+    font-size: 1.25rem !important;
+    line-height: 1.2 !important;
+    font-weight: 600 !important;
+  }
+
+  /* Menu link ve butonlari ekran icine sigsin, kesilmesin */
+  header a, nav a, .navbar a, .nav-links a, .nav-menu a, header button, nav button {
+    font-size: 0.8rem !important;
+    line-height: 1.25 !important;
+    padding: 5px 8px !important;
+    white-space: nowrap !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Yatay kayan durak/yol kartlari mobilde ekran genisligine otursun */
+  [class*="station"], [class*="durak"], [class*="track"], [class*="slider"], [class*="carousel"] {
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  [class*="station"] > *, [class*="durak"] > *, .stations-track > *, .duraklar-track > * {
+    max-width: calc(100vw - 32px) !important;
+    box-sizing: border-box !important;
+  }
+}
+</style>
 </body>
 </html>
+
 
 
 
