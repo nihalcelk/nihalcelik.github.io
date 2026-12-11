@@ -2259,20 +2259,24 @@
   }, true);
 })();
 </script>
-<style id="mobil-duzen-v8">
+
+<style id="mobil-duzen-v9">
 @media (max-width: 768px) {
   html, body {
     max-width: 100%;
     overflow-x: clip;
   }
 
-  /* Ust menu: tum ogeler gorunsun, iki satirda dengeli dagilsin */
+  /* Asagi kaydirinca ust sekme sabit kalmasin, sayfa ile birlikte kaybolsun */
   header, #mainHeader, nav, .navbar, .nav-links, .nav-menu, .header-links {
+    position: relative !important;
+    top: auto !important;
+    bottom: auto !important;
+    z-index: 1 !important;
     display: flex !important;
     flex-wrap: wrap !important;
     justify-content: center !important;
     align-items: center !important;
-    overflow: visible !important;
     gap: 6px 10px !important;
     padding: 10px 10px !important;
     max-width: 100% !important;
@@ -2280,7 +2284,6 @@
     box-sizing: border-box !important;
   }
 
-  /* Ustteki ana marka/site basligi daha belirgin dursun */
   header .brand, header .logo, #mainHeader .brand, #mainHeader .logo,
   header h1, #mainHeader h1, .brand-title, .site-title {
     font-size: 1.25rem !important;
@@ -2288,7 +2291,6 @@
     font-weight: 600 !important;
   }
 
-  /* Menu link ve butonlari ekran icine sigsin, kesilmesin */
   header a, nav a, .navbar a, .nav-links a, .nav-menu a, header button, nav button {
     font-size: 0.8rem !important;
     line-height: 1.25 !important;
@@ -2297,20 +2299,11 @@
     max-width: 100% !important;
     box-sizing: border-box !important;
   }
-
-  /* Yatay kayan durak/yol kartlari mobilde ekran genisligine otursun */
-  [class*="station"], [class*="durak"], [class*="track"], [class*="slider"], [class*="carousel"] {
-    max-width: 100% !important;
-    box-sizing: border-box !important;
-  }
-  [class*="station"] > *, [class*="durak"] > *, .stations-track > *, .duraklar-track > * {
-    max-width: calc(100vw - 32px) !important;
-    box-sizing: border-box !important;
-  }
 }
 </style>
 </body>
 </html>
+
 
 
 
