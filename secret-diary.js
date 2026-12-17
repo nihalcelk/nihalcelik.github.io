@@ -28,65 +28,6 @@
     return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
 
-  function getActiveTabText() {
-    const candidates = Array.from(
-      document.querySelectorAll("nav a, nav button, header a, header button, .kapilar > *, [aria-selected='true'], [aria-current='page'], .active, .is-active")
-    );
-    for (const el of candidates) {
-      const style = window.getComputedStyle(el);
-      const cls = (el.className || "").toString().toLowerCase();
-      const selected = el.getAttribute("aria-selected") === "true" || el.getAttribute("aria-current") === "page";
-      const isMarkedActive = selected || cls.includes("active") || style.backgroundColor.includes("18, 28, 45") || style.backgroundColor.includes("rgb(24");
-      if (isMarkedActive) {
-        const txt = (el.textContent || "").toLowerCase();
-        if (txt.includes("içini dök")) return "diary";
-        if (txt.includes("hakkında") || txt.includes("nefes") || txt.includes("duygu") || txt.includes("motivasyon")) return "other";
-      }
-    }
-    return "unknown";
-  }
-
-  function hideLegacyDiaryPrompt(mount) {
-    const root = mount.parentElement || document.body;
-    root.querySelectorAll("textarea, input[type='text']").forEach((el) => {
-      if (!mount.contains(el)) el.classList.add("sd-hidden");
-    });
-    root.querySelectorAll("button, p, div, span, label").forEach((el) => {
-      if (mount.contains(el) || el.contains(mount)) return;
-      const txt = (el.textContent || "").trim();
-      if (
-        txt.includes("Bugün omuzlarında ne taşıyorsun") ||
-        txt.includes("Sakin bir alan: acele etmeden") ||
-        txt.includes("Notların yalnızca senin cihazında") ||
-        txt === "Bugünü Kaydet"
-      ) {
-        el.classList.add("sd-hidden");
-      }
-    });
-  }
-
-  function syncVisibility() {
-    const mount = document.getElementById("secretDiaryMount");
-    if (!mount) return;
-    hideLegacyDiaryPrompt(mount);
-
-    const activeTab = getActiveTabText();
-    if (activeTab === "diary") {
-      mount.classList.remove("sd-hidden");
-      return;
-    }
-    if (activeTab === "other") {
-      mount.classList.add("sd-hidden");
-      return;
-    }
-
-    const headingVisible = Array.from(document.querySelectorAll("h1, h2, h3, h4")).some((h) => {
-      const r = h.getBoundingClientRect();
-      return r.width > 0 && r.height > 0 && (h.textContent || "").includes("İçini Dök");
-    });
-    mount.classList.toggle("sd-hidden", !headingVisible);
-  }
-
   async function sendResetEmail(email, code) {
     if (EMAILJS_CONFIG.publicKey && EMAILJS_CONFIG.serviceId && EMAILJS_CONFIG.templateId && typeof emailjs !== "undefined") {
       emailjs.init(EMAILJS_CONFIG.publicKey);
@@ -148,7 +89,6 @@
         if (newPass.length < 4) { document.getElementById("sdUnlockMsg").textContent = "Yeni şifre en az 4 karakter olmalı."; return; }
         state.passwordHash = await hashText(newPass); state.locked = false; pendingResetCode = null; activePanel = null; saveState(); render();
       });
-      syncVisibility();
       return;
     }
 
@@ -256,11 +196,8 @@
       }
       saveState(); document.getElementById("sdSettingsMsg").textContent = "Ayarlar kaydedildi.";
     });
-    syncVisibility();
   }
 
   document.addEventListener("DOMContentLoaded", render);
-  document.addEventListener("click", () => setTimeout(syncVisibility, 60));
-  window.addEventListener("hashchange", syncVisibility);
   render();
 })();
