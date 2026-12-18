@@ -3019,77 +3019,16 @@
 
 
 
-<style id="sahne-odak-v4-style">
+
+
+<style id="sahne-odak-v5-style">
   html {
-    scroll-behavior: auto !important;
+    scroll-behavior: smooth;
   }
-  #gunluk, #nefes, #motivasyon, #hakkinda, [data-scene] {
-    scroll-margin-top: 96px !important;
+  #yolculuk, #gunluk, #nefes, #motivasyon, #hakkinda, [data-scene], section[id] {
+    scroll-margin-top: 96px;
   }
 </style>
-<script id="sahne-odak-v4">
-(() => {
-  const MAP = [
-    { keys: ["motivasyon", "günün motivasyonu"], ids: ["motivasyon", "günün-motivasyonu", "gunun-motivasyonu"] },
-    { keys: ["nefes", "nefes molası", "nefes alma"], ids: ["nefes", "nefes-molasi", "nefes-egzersizi"] },
-    { keys: ["içini dök", "günlüğün", "gunluk", "günlük"], ids: ["gunluk"] },
-    { keys: ["hakkında", "hakkinda"], ids: ["hakkinda"] }
-  ];
-
-  let scrollTimer = null;
-  let lastScrollAt = 0;
-
-  function hedefSahneBul(card) {
-    const raw = ((card?.dataset?.scene || card?.dataset?.target || card?.getAttribute("href") || "") + " " + (card?.textContent || "")).toLowerCase();
-
-    for (const item of MAP) {
-      if (item.keys.some(k => raw.includes(k))) {
-        for (const id of item.ids) {
-          const el = document.getElementById(id) || document.querySelector(`[data-scene="${id}"]`);
-          if (el) return el;
-        }
-      }
-    }
-
-    return [...document.querySelectorAll("#gunluk, #nefes, #motivasyon, #hakkinda, section.card")].find(el => {
-      const st = getComputedStyle(el);
-      const r = el.getBoundingClientRect();
-      return st.display !== "none" && st.visibility !== "hidden" && r.height > 160;
-    }) || null;
-  }
-
-  function tekSeferHizala(el) {
-    if (!el) return;
-    clearTimeout(scrollTimer);
-    scrollTimer = setTimeout(() => {
-      const now = Date.now();
-      if (now - lastScrollAt < 350) return;
-      const header = document.querySelector("header");
-      const headerH = header ? Math.ceil(header.getBoundingClientRect().height) : 78;
-      const r = el.getBoundingClientRect();
-      if (r.height === 0) return;
-      const y = Math.max(0, window.scrollY + r.top - headerH - 18);
-      if (Math.abs(window.scrollY - y) > 12) {
-        lastScrollAt = now;
-        window.scrollTo({ top: y, behavior: "auto" });
-      }
-    }, 220);
-  }
-
-  document.addEventListener("click", (e) => {
-    const card = e.target.closest("header a, nav a, [data-scene], [data-target], .kapi-kart, .door-card, .kapı-kart, button");
-    if (!card || card.closest("#gunlukKilitWrap")) return;
-
-    const text = (card.textContent || "").toLowerCase();
-    const isDoorOrNav = card.closest("header, nav") || card.matches("[data-scene], [data-target], .kapi-kart, .door-card") ||
-      ["motivasyon", "nefes", "içini dök", "günlüğün", "hakkında"].some(k => text.includes(k));
-    if (!isDoorOrNav) return;
-
-    const hedef = hedefSahneBul(card);
-    if (hedef) tekSeferHizala(hedef);
-  }, false);
-})();
-</script>
 </body>
 </html>
 
