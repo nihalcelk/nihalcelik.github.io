@@ -3015,48 +3015,74 @@
   document.addEventListener("click", () => setTimeout(baslat, 120));
 })();
 </script>
-<style id="footer-daraltma-v1">
-  footer, .site-footer, [class*="footer"] {
-    margin-top: 24px !important;
-    padding-top: 14px !important;
-    padding-bottom: 14px !important;
-    min-height: 0 !important;
+
+
+<style id="sahne-odak-v4-style">
+  html {
+    scroll-behavior: auto !important;
   }
-  main, .main-content, .page-wrap, .container:last-of-type {
-    padding-bottom: 12px !important;
-    margin-bottom: 0 !important;
-  }
-  #gunlukKilitWrap {
-    padding-top: 10px !important;
-    padding-bottom: 10px !important;
-  }
-  section[id], .card[id], [data-scene] {
-    scroll-margin-top: 92px !important;
+  #gunluk, #nefes, #motivasyon, #hakkinda, [data-scene] {
+    scroll-margin-top: 96px !important;
   }
 </style>
-<script id="footer-daraltma-script">
+<script id="sahne-odak-v4">
 (() => {
-  const hizala = (el) => {
+  const MAP = [
+    { keys: ["motivasyon", "günün motivasyonu"], ids: ["motivasyon", "günün-motivasyonu", "gunun-motivasyonu"] },
+    { keys: ["nefes", "nefes molası", "nefes alma"], ids: ["nefes", "nefes-molasi", "nefes-egzersizi"] },
+    { keys: ["içini dök", "günlüğün", "gunluk", "günlük"], ids: ["gunluk"] },
+    { keys: ["hakkında", "hakkinda"], ids: ["hakkinda"] }
+  ];
+
+  function hedefSahneBul(card) {
+    const raw = ((card?.dataset?.scene || card?.dataset?.target || card?.getAttribute("href") || "") + " " + (card?.textContent || "")).toLowerCase();
+
+    for (const item of MAP) {
+      if (item.keys.some(k => raw.includes(k))) {
+        for (const id of item.ids) {
+          const el = document.getElementById(id) || document.querySelector(`[data-scene="${id}"]`);
+          if (el) return el;
+        }
+      }
+    }
+
+    const acikKart = [...document.querySelectorAll("#gunluk, #nefes, #motivasyon, #hakkinda, section.card")].find(el => {
+      const st = getComputedStyle(el);
+      const r = el.getBoundingClientRect();
+      return st.display !== "none" && st.visibility !== "hidden" && r.height > 160;
+    });
+    return acikKart || null;
+  }
+
+  function tamHizala(el) {
     if (!el) return;
     const header = document.querySelector("header");
-    const headerH = header ? Math.ceil(header.getBoundingClientRect().height) : 76;
-    const r = el.getBoundingClientRect();
-    if (r.height === 0) return;
-    const targetY = Math.max(0, window.scrollY + r.top - headerH - 14);
-    window.scrollTo({ top: targetY, behavior: "smooth" });
-  };
+    const headerH = header ? Math.ceil(header.getBoundingClientRect().height) : 78;
+    const pay = headerH + 18;
+
+    const adim = () => {
+      const r = el.getBoundingClientRect();
+      if (r.height === 0) return;
+      const y = Math.max(0, window.scrollY + r.top - pay);
+      window.scrollTo({ top: y, behavior: "smooth" });
+    };
+
+    [80, 260, 520].forEach(ms => setTimeout(adim, ms));
+  }
 
   document.addEventListener("click", (e) => {
-    const card = e.target.closest("[data-scene], [data-target], .kapi-kart, .door-card, a[href^='#']");
+    const card = e.target.closest("header a, nav a, [data-scene], [data-target], .kapi-kart, .door-card, .kapı-kart, button");
     if (!card) return;
-    setTimeout(() => {
-      const visible = [...document.querySelectorAll("section.card, section[id], [data-scene]")].find(s => {
-        const rect = s.getBoundingClientRect();
-        return rect.height > 140 && getComputedStyle(s).display !== "none" && rect.top > 80;
-      });
-      if (visible) hizala(visible);
-    }, 200);
-  }, true);
+    if (card.closest("#gunlukKilitWrap")) return;
+
+    const text = (card.textContent || "").toLowerCase();
+    const isDoorOrNav = card.closest("header, nav") || card.matches("[data-scene], [data-target], .kapi-kart, .door-card") ||
+      ["motivasyon", "nefes", "içini dök", "günlüğün", "hakkında"].some(k => text.includes(k));
+    if (!isDoorOrNav) return;
+
+    const hedef = hedefSahneBul(card);
+    if (hedef) tamHizala(hedef);
+  }, false);
 })();
 </script>
 </body>
