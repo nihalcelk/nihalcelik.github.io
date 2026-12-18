@@ -3028,9 +3028,14 @@
     scroll-margin-top: 96px;
   }
 </style>
+
+
 <style id="pusula-dil-kaydirma-style">
+  html {
+    scroll-behavior: auto !important;
+  }
   #yolculuk, #gunluk, #nefes, #motivasyon, #hakkinda, [data-scene], section[id] {
-    scroll-margin-top: 98px !important;
+    scroll-margin-top: 96px !important;
   }
 </style>
 <script id="pusula-dil-kaydirma-script">
@@ -3054,63 +3059,49 @@
     });
   };
 
-  const scrollToScene = (target) => {
-    if (!target) return;
-    const header = document.querySelector("header");
-    const offset = (header ? Math.round(header.getBoundingClientRect().height) : 78) + 18;
+  let scrollTimer = null;
+  let lockUntil = 0;
 
-    let rafId = 0;
-    let settledFrames = 0;
-    let lastTop = -1;
-    const startTime = performance.now();
+  const findScene = (clickedEl) => {
+    const raw = ((clickedEl?.dataset?.scene || clickedEl?.dataset?.target || clickedEl?.getAttribute("href") || "") + " " + (clickedEl?.textContent || "")).toLowerCase();
+    if (raw.includes("hakkında") || raw.includes("hakkinda")) return document.getElementById("hakkinda");
+    if (raw.includes("motivasyon")) return document.getElementById("motivasyon");
+    if (raw.includes("nefes")) return document.getElementById("nefes");
+    if (raw.includes("içini dök") || raw.includes("günlük") || raw.includes("gunluk")) return document.getElementById("gunluk");
 
-    const step = () => {
-      const rect = target.getBoundingClientRect();
-      const desiredY = Math.max(0, window.scrollY + rect.top - offset);
-
-      if (Math.abs(desiredY - lastTop) < 2) {
-        settledFrames += 1;
-      } else {
-        settledFrames = 0;
-        lastTop = desiredY;
-      }
-
-      if (Math.abs(window.scrollY - desiredY) > 4) {
-        window.scrollTo({ top: desiredY, behavior: "auto" });
-      }
-
-      if (settledFrames < 3 && performance.now() - startTime < 750) {
-        rafId = requestAnimationFrame(step);
-      }
-    };
-
-    cancelAnimationFrame(rafId);
-    rafId = requestAnimationFrame(step);
-  };
-
-  const findOpenScene = (clickedEl) => {
-    const text = (clickedEl?.textContent || "").toLowerCase();
-    const byText =
-      text.includes("motivasyon") ? document.getElementById("motivasyon") :
-      text.includes("nefes") ? document.getElementById("nefes") :
-      (text.includes("içini dök") || text.includes("günlük")) ? document.getElementById("gunluk") :
-      text.includes("hakkında") ? document.getElementById("hakkinda") : null;
-
-    if (byText && getComputedStyle(byText).display !== "none") return byText;
-
-    const candidates = [...document.querySelectorAll("#gunluk, #nefes, #motivasyon, #hakkinda, [data-scene]")];
-    return candidates.find((el) => {
+    return [...document.querySelectorAll("#gunluk, #nefes, #motivasyon, #hakkinda, [data-scene]")].find((el) => {
       const st = getComputedStyle(el);
       const r = el.getBoundingClientRect();
       return st.display !== "none" && st.visibility !== "hidden" && r.height > 120;
-    }) || byText;
+    }) || null;
+  };
+
+  const smoothOnceTo = (target) => {
+    if (!target) return;
+    clearTimeout(scrollTimer);
+
+    scrollTimer = setTimeout(() => {
+      const now = performance.now();
+      if (now < lockUntil) return;
+
+      const header = document.querySelector("header");
+      const offset = (header ? Math.round(header.getBoundingClientRect().height) : 78) + 18;
+      const rect = target.getBoundingClientRect();
+      if (rect.height === 0) return;
+
+      const desiredY = Math.max(0, window.scrollY + rect.top - offset);
+      if (Math.abs(window.scrollY - desiredY) <= 18) return;
+
+      lockUntil = now + 700;
+      window.scrollTo({ top: desiredY, behavior: "smooth" });
+    }, 260);
   };
 
   const init = () => {
     replaceTerms(document.body);
 
-    if (!window.__pusulaObs) {
-      window.__pusulaObs = new MutationObserver((mutations) => {
+    if (!window.__pusulaObsV2) {
+      window.__pusulaObsV2 = new MutationObserver((mutations) => {
         mutations.forEach((m) => {
           m.addedNodes.forEach((node) => {
             if (node.nodeType === 1) replaceTerms(node);
@@ -3118,23 +3109,21 @@
           });
         });
       });
-      window.__pusulaObs.observe(document.body, { childList: true, subtree: true, characterData: true });
+      window.__pusulaObsV2.observe(document.body, { childList: true, subtree: true, characterData: true });
     }
 
-    if (!window.__pusulaDoorScroll) {
-      window.__pusulaDoorScroll = true;
+    if (!window.__pusulaDoorScrollV2) {
+      window.__pusulaDoorScrollV2 = true;
       document.addEventListener("click", (e) => {
-        const door = e.target.closest("[data-scene], [data-target], .kapi-kart, .door-card, .kapı-kart, button");
+        const door = e.target.closest("header a, nav a, [data-scene], [data-target], .kapi-kart, .door-card, .kapı-kart, button");
         if (!door || door.closest("#gunlukKilitWrap")) return;
         const isDoor =
+          door.closest("header, nav") ||
           door.matches("[data-scene], [data-target], .kapi-kart, .door-card, .kapı-kart") ||
           /kapı\s*0?\d|motivasyon|nefes|içini dök|günlüğün|hakkında/i.test(door.textContent || "");
         if (!isDoor) return;
 
-        setTimeout(() => {
-          const scene = findOpenScene(door);
-          scrollToScene(scene);
-        }, 90);
+        smoothOnceTo(findScene(door));
       }, false);
     }
   };
