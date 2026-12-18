@@ -2310,12 +2310,15 @@
 </style>
 
 
+
+
 <style id="gunluk-lock-style">
   #gunlukKilitWrap {
     margin-top: 12px;
     display: flex;
     justify-content: center;
-    padding: 20px 10px;
+    padding: 24px 10px;
+    perspective: 1400px;
   }
 
   /* KİLİTLİ DEFTER KAPAĞI */
@@ -2335,6 +2338,13 @@
       inset 14px 0 18px rgba(0,0,0,0.3);
     color: #f7efe0;
     border-left: 10px solid #260d12;
+    transform-origin: left center;
+    transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+  }
+
+  .defter-kapak.aciliyor {
+    transform: rotateY(-108deg) scale(0.96);
+    opacity: 0;
   }
 
   .defter-kapak::before {
@@ -2346,23 +2356,30 @@
     pointer-events: none;
   }
 
-  /* ALTIN TOKA & KİLİT SİMGESİ */
+  /* TIKLANABİLİR ALTIN KİLİT TOKASI */
   .defter-toka {
     position: absolute;
-    right: -12px;
+    right: -18px;
     top: 50%;
     transform: translateY(-50%);
-    width: 58px;
-    height: 76px;
-    border-radius: 12px;
+    width: 62px;
+    height: 82px;
+    border-radius: 14px;
     background: linear-gradient(145deg, #f3dca3 0%, #c8a256 48%, #8f6d29 100%);
-    box-shadow: 0 6px 14px rgba(0,0,0,0.38), inset 0 1px 1px rgba(255,255,255,0.7);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.42), inset 0 1px 1px rgba(255,255,255,0.75);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 24px;
+    font-size: 25px;
     border: 1px solid #72541c;
-    pointer-events: none;
+    cursor: pointer;
+    z-index: 5;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .defter-toka:hover {
+    transform: translateY(-50%) scale(1.06);
+    box-shadow: 0 10px 22px rgba(0,0,0,0.5), inset 0 1px 2px rgba(255,255,255,0.9);
   }
 
   .defter-kapak h3 {
@@ -2392,7 +2409,7 @@
 
   #gunlukKilitWrap .defter-kapak input {
     width: 100%;
-    max-width: 310px;
+    max-width: 300px;
     padding: 11px 14px;
     margin: 8px 0;
     border-radius: 10px;
@@ -2408,11 +2425,11 @@
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
-    margin-top: 14px;
+    margin-top: 12px;
     align-items: center;
   }
 
-  #gunlukKilitWrap button {
+  #gunlukKilitWrap button:not(.defter-toka) {
     padding: 10px 18px;
     border-radius: 10px;
     border: 1px solid #d4af5f;
@@ -2429,30 +2446,82 @@
     border: 1px solid rgba(228, 198, 129, 0.55);
   }
 
-  /* AÇILAN DEFTER SAYFASI */
+  /* AÇILAN DEFTER SAYFASI + AÇILIŞ ANİMASYONU */
   #gunlukDefterPanel {
     width: 100%;
-    max-width: 720px;
+    max-width: 760px;
     padding: 28px 30px;
     border-radius: 14px;
-    background:
-      repeating-linear-gradient(to bottom, #fdfaf2 0px, #fdfaf2 31px, rgba(196, 160, 90, 0.22) 32px);
-    border: 1px solid rgba(196, 160, 90, 0.5);
-    box-shadow: 0 18px 38px rgba(34, 24, 20, 0.14), inset 10px 0 16px rgba(138, 106, 47, 0.08);
+    border: 1px solid rgba(196, 160, 90, 0.55);
+    box-shadow: 0 20px 42px rgba(34, 24, 20, 0.16), inset 12px 0 18px rgba(138, 106, 47, 0.08);
     color: #2c241e;
+    background-color: #fdfaf2;
+    transform-origin: left center;
+    animation: sayfaAcilis 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  @keyframes sayfaAcilis {
+    from { opacity: 0; transform: rotateY(-26deg) translateX(-18px) scale(0.97); }
+    to   { opacity: 1; transform: rotateY(0deg) translateX(0) scale(1); }
+  }
+
+  /* SAYFA TİPLERİ */
+  #gunlukDefterPanel.sayfa-bos {
+    background-image: none;
+    background-color: #fdfaf2;
+  }
+  #gunlukDefterPanel.sayfa-cizgili {
+    background-image: repeating-linear-gradient(to bottom, transparent 0px, transparent 31px, rgba(196, 160, 90, 0.28) 32px);
+  }
+  #gunlukDefterPanel.sayfa-kareli {
+    background-image:
+      linear-gradient(to right, rgba(196, 160, 90, 0.2) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(196, 160, 90, 0.2) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  .g-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 14px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(196, 160, 90, 0.35);
+  }
+
+  .g-toolbar label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #5b4320;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .g-toolbar select {
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid #c4a05a;
+    background: #fff;
+    color: #2c241e;
+    font-size: 13px;
   }
 
   #gunlukDefterPanel textarea {
     width: 100%;
-    min-height: 170px;
-    padding: 14px 16px;
+    min-height: 200px;
+    padding: 16px;
     border-radius: 10px;
     border: 1px solid rgba(196, 160, 90, 0.55);
-    background: rgba(255, 255, 255, 0.85);
-    font-size: 15px;
-    line-height: 1.6;
+    background: rgba(255, 255, 255, 0.65);
+    font-size: 16px;
+    line-height: 1.75;
     color: #2c241e;
     box-sizing: border-box;
+    resize: vertical;
   }
 
   #gunlukDefterPanel button.g-light {
@@ -2460,6 +2529,12 @@
     color: #2c241e;
     border: 1px solid #c4a05a;
   }
+
+  /* YAZI STİLLERİ */
+  .font-serif { font-family: Georgia, "Times New Roman", serif; }
+  .font-sans { font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
+  .font-el { font-family: "Segoe Print", "Bradley Hand", "Brush Script MT", cursive; }
+  .font-daktilo { font-family: "Courier New", Courier, monospace; }
 
   .g-not {
     margin-top: 12px;
@@ -2475,7 +2550,9 @@
 <script id="gunluk-sifre-modulu">
 (() => {
   const HK = "ic_pusula_gunluk_hash_v1";
-  const IK = "ic_pusula_gunluk_hint_v1";
+  const EK = "ic_pusula_gunluk_email_v1";
+  const PK = "ic_pusula_gunluk_page_v1";
+  const FK = "ic_pusula_gunluk_font_v1";
   const DK = "nihal_gunluk_kayitlari";
 
   const sha256 = async (t) => {
@@ -2497,28 +2574,54 @@
     wrap.id = "gunlukKilitWrap";
     wrap.innerHTML = `
       <div id="gunlukKilitEkrani" class="defter-kapak">
-        <div class="defter-toka" aria-hidden="true">🔒</div>
+        <button type="button" id="gTokaBtn" class="defter-toka" title="Kilidi Aç" aria-label="Kilidi Aç">🔒</button>
         <span class="defter-etiket">Kişisel Günlük</span>
         <h3 id="gBaslik">Günlük Defteri Kilitli</h3>
         <p id="gAciklama" class="defter-alt"></p>
         <input type="password" id="gSifre" placeholder="Şifreni gir (en az 4 karakter)" autocomplete="current-password" />
-        <input type="text" id="gIpucuGiris" placeholder="Şifre ipucu (ilk kurulumda, isteğe bağlı)" style="display:none;" />
+        <input type="email" id="gEmailGiris" placeholder="Kurtarma e-posta adresin (isteğe bağlı)" style="display:none;" />
         <div class="g-row">
-          <button type="button" id="gAcBtn">Defteri Aç</button>
+          <button type="button" id="gAcBtn">Kilidi Aç</button>
           <button type="button" id="gUnuttumBtn" class="g-light">Şifremi Unuttum</button>
         </div>
         <div id="gUnuttumKutu" style="display:none;margin-top:16px;padding-top:14px;border-top:1px dashed rgba(228,198,129,0.45);">
-          <p id="gIpucuGoster" style="margin:0 0 10px 0;font-size:14px;color:#f3dfb5;"></p>
-          <button type="button" id="gSifirlaBtn" class="g-light">Şifreyi Sıfırla (Notlar Silinmez)</button>
+          <p style="margin:0 0 8px 0;font-size:13px;color:#f3dfb5;">Eski şifren gizlidir ve gösterilmez. E-postana sıfırlama kodu hazırlamak için adresini gir:</p>
+          <input type="email" id="gKurtarEmail" placeholder="ornek@mail.com" />
+          <div class="g-row">
+            <button type="button" id="gKodGonderBtn" class="g-light">E-postaya Kod Hazırla</button>
+          </div>
+          <div id="gKodAlani" style="display:none;margin-top:10px;">
+            <input type="text" id="gKodInput" placeholder="6 haneli doğrulama kodu" />
+            <input type="password" id="gYeniSifre" placeholder="Yeni şifre (en az 4 karakter)" />
+            <button type="button" id="gSifreYenileBtn">Şifreyi Güncelle</button>
+          </div>
         </div>
-        <p id="gDurum" style="margin:12px 0 0 0;font-weight:600;color:#ffd2b3;"></p>
+        <p id="gDurum" style="margin:12px 0 0 0;font-weight:600;font-size:13px;color:#ffd2b3;"></p>
       </div>
-      <div id="gunlukDefterPanel" style="display:none;">
-        <div class="g-row" style="justify-content:space-between;margin-top:0;margin-bottom:14px;">
-          <strong style="font-family:Georgia,serif;font-size:22px;color:#3a171f;">Sevgili Günlüğüm</strong>
+
+      <div id="gunlukDefterPanel" class="sayfa-cizgili" style="display:none;">
+        <div class="g-row" style="justify-content:space-between;margin-top:0;margin-bottom:12px;">
+          <strong style="font-family:Georgia,serif;font-size:23px;color:#3a171f;">Sevgili Günlüğüm</strong>
           <button type="button" id="gKilitleBtn" class="g-light">🔒 Defteri Kilitle</button>
         </div>
-        <textarea id="gMetin" placeholder="Bugün içimden geçenler..."></textarea>
+        <div class="g-toolbar">
+          <label>Sayfa:
+            <select id="gSayfaTipi">
+              <option value="sayfa-bos">Boş Sayfa</option>
+              <option value="sayfa-cizgili" selected>Çizgili Sayfa</option>
+              <option value="sayfa-kareli">Kareli Sayfa</option>
+            </select>
+          </label>
+          <label>Yazı Stili:
+            <select id="gYaziStili">
+              <option value="font-serif">Klasik Serif</option>
+              <option value="font-sans">Sade Sans</option>
+              <option value="font-el">El Yazısı</option>
+              <option value="font-daktilo">Daktilo</option>
+            </select>
+          </label>
+        </div>
+        <textarea id="gMetin" class="font-serif" placeholder="Bugün içimden geçenler..."></textarea>
         <div class="g-row"><button type="button" id="gKaydetBtn">Bugünü Kaydet</button></div>
         <div id="gListe"></div>
       </div>
@@ -2526,34 +2629,64 @@
     sec.appendChild(wrap);
 
     const kE = wrap.querySelector("#gunlukKilitEkrani");
+    const tokaBtn = wrap.querySelector("#gTokaBtn");
     const dP = wrap.querySelector("#gunlukDefterPanel");
     const ba = wrap.querySelector("#gBaslik");
     const ac = wrap.querySelector("#gAciklama");
     const si = wrap.querySelector("#gSifre");
-    const ii = wrap.querySelector("#gIpucuGiris");
+    const ei = wrap.querySelector("#gEmailGiris");
     const ab = wrap.querySelector("#gAcBtn");
     const ub = wrap.querySelector("#gUnuttumBtn");
     const uk = wrap.querySelector("#gUnuttumKutu");
-    const ig = wrap.querySelector("#gIpucuGoster");
-    const sb = wrap.querySelector("#gSifirlaBtn");
+    const ke = wrap.querySelector("#gKurtarEmail");
+    const kg = wrap.querySelector("#gKodGonderBtn");
+    const kaBox = wrap.querySelector("#gKodAlani");
+    const ki = wrap.querySelector("#gKodInput");
+    const ys = wrap.querySelector("#gYeniSifre");
+    const sy = wrap.querySelector("#gSifreYenileBtn");
     const du = wrap.querySelector("#gDurum");
     const kb = wrap.querySelector("#gKilitleBtn");
     const me = wrap.querySelector("#gMetin");
     const ka = wrap.querySelector("#gKaydetBtn");
     const li = wrap.querySelector("#gListe");
+    const sayfaSel = wrap.querySelector("#gSayfaTipi");
+    const fontSel = wrap.querySelector("#gYaziStili");
+
+    let aktifKod = "";
+
+    const applyPageAndFont = () => {
+      const pVal = localStorage.getItem(PK) || "sayfa-cizgili";
+      const fVal = localStorage.getItem(FK) || "font-serif";
+      sayfaSel.value = pVal;
+      fontSel.value = fVal;
+      dP.classList.remove("sayfa-bos", "sayfa-cizgili", "sayfa-kareli");
+      dP.classList.add(pVal);
+      me.classList.remove("font-serif", "font-sans", "font-el", "font-daktilo");
+      me.classList.add(fVal);
+    };
+
+    sayfaSel.onchange = () => {
+      localStorage.setItem(PK, sayfaSel.value);
+      applyPageAndFont();
+    };
+    fontSel.onchange = () => {
+      localStorage.setItem(FK, fontSel.value);
+      applyPageAndFont();
+    };
 
     const mod = () => {
       const varMi = Boolean(localStorage.getItem(HK));
-      ii.style.display = varMi ? "none" : "block";
+      ei.style.display = varMi ? "none" : "block";
       ub.style.display = varMi ? "inline-block" : "none";
       ba.textContent = varMi ? "Günlük Defteri Kilitli" : "Günlük Şifresi Oluştur";
-      ac.textContent = varMi ? "Kilidi açmak ve sayfalarını görmek için şifreni gir." : "İlk kullanımda defterini koruyacak bir şifre belirle.";
+      ac.textContent = varMi ? "Şifreni yazıp 'Kilidi Aç'a veya sağdaki altın kilide bas." : "İlk kullanımda defterini koruyacak bir şifre belirle.";
       ab.textContent = varMi ? "Kilidi Aç" : "Şifreyi Kaydet ve Aç";
     };
 
     const listele = () => {
+      const fVal = localStorage.getItem(FK) || "font-serif";
       const arr = JSON.parse(localStorage.getItem(DK) || "[]");
-      li.innerHTML = arr.map((x, i) => `<div class="g-not"><small style="color:#8a6a2f;">${x.tarih || ""}</small><p style="margin:6px 0;">${x.metin || ""}</p><button type="button" class="g-light" data-sil="${i}">Sil</button></div>`).join("");
+      li.innerHTML = arr.map((x, i) => `<div class="g-not ${fVal}"><small style="color:#8a6a2f;">${x.tarih || ""}</small><p style="margin:6px 0;">${x.metin || ""}</p><button type="button" class="g-light" data-sil="${i}">Sil</button></div>`).join("");
       li.querySelectorAll("[data-sil]").forEach(b => {
         b.onclick = () => {
           const r = JSON.parse(localStorage.getItem(DK) || "[]");
@@ -2564,51 +2697,92 @@
       });
     };
 
+    const animasyonlaAc = () => {
+      tokaBtn.textContent = "🔓";
+      kE.classList.add("aciliyor");
+      setTimeout(() => {
+        kE.style.display = "none";
+        kE.classList.remove("aciliyor");
+        tokaBtn.textContent = "🔒";
+        dP.style.display = "block";
+        applyPageAndFont();
+        listele();
+      }, 620);
+    };
+
     const kilitle = () => {
       dP.style.display = "none";
       kE.style.display = "block";
+      kE.classList.remove("aciliyor");
+      tokaBtn.textContent = "🔒";
       uk.style.display = "none";
+      kaBox.style.display = "none";
       si.value = "";
       du.textContent = "";
       mod();
     };
 
-    ab.onclick = async () => {
+    const girisDene = async () => {
       const val = (si.value || "").trim();
       if (val.length < 4) { du.textContent = "En az 4 karakterli bir şifre gir."; return; }
       const digest = await sha256(val);
       const kayitli = localStorage.getItem(HK);
       if (!kayitli) {
         localStorage.setItem(HK, digest);
-        const ip = (ii.value || "").trim();
-        if (ip) localStorage.setItem(IK, ip);
-        kE.style.display = "none";
-        dP.style.display = "block";
-        listele();
+        const em = (ei.value || "").trim();
+        if (em) localStorage.setItem(EK, em);
+        du.textContent = "";
+        animasyonlaAc();
         return;
       }
       if (digest === kayitli) {
-        kE.style.display = "none";
-        dP.style.display = "block";
         du.textContent = "";
-        listele();
+        animasyonlaAc();
       } else {
         du.textContent = "Şifre hatalı.";
       }
     };
 
+    ab.onclick = girisDene;
+    tokaBtn.onclick = girisDene;
+    si.addEventListener("keydown", (e) => { if (e.key === "Enter") girisDene(); });
+
     ub.onclick = () => {
-      uk.style.display = uk.style.display === "block" ? "none" : "block";
-      const ip = localStorage.getItem(IK);
-      ig.textContent = ip ? `Kayıtlı ipucun: ${ip}` : "Kayıtlı şifre ipucu yok.";
+      const acik = uk.style.display === "block";
+      uk.style.display = acik ? "none" : "block";
+      ke.value = localStorage.getItem(EK) || "";
+      du.textContent = "";
     };
 
-    sb.onclick = () => {
-      localStorage.removeItem(HK);
-      localStorage.removeItem(IK);
-      uk.style.display = "none";
+    kg.onclick = () => {
+      const mail = (ke.value || "").trim();
+      if (!mail || !mail.includes("@")) {
+        du.textContent = "Geçerli bir e-posta adresi gir.";
+        return;
+      }
+      aktifKod = String(Math.floor(100000 + Math.random() * 900000));
+      localStorage.setItem(EK, mail);
+      const konu = encodeURIComponent("İçsel Pusula Günlük Şifre Sıfırlama Kodu");
+      const govde = encodeURIComponent(`Günlük şifreni yenilemek için 6 haneli doğrulama kodun: ${aktifKod}`);
+      window.location.href = `mailto:${mail}?subject=${konu}&body=${govde}`;
+      kaBox.style.display = "block";
+      du.textContent = "E-posta uygulaman açıldı. Kodu aşağıya girip yeni şifreni belirle.";
+    };
+
+    sy.onclick = async () => {
+      if ((ki.value || "").trim() !== aktifKod || !aktifKod) {
+        du.textContent = "Doğrulama kodu hatalı.";
+        return;
+      }
+      const yeni = (ys.value || "").trim();
+      if (yeni.length < 4) {
+        du.textContent = "Yeni şifre en az 4 karakter olmalı.";
+        return;
+      }
+      localStorage.setItem(HK, await sha256(yeni));
+      aktifKod = "";
       kilitle();
-      du.textContent = "Şifre sıfırlandı; eski notların korundu.";
+      du.textContent = "Şifren güncellendi! Yeni şifrenle kilidi açabilirsin.";
     };
 
     kb.onclick = kilitle;
