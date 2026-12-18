@@ -2804,6 +2804,282 @@
   document.addEventListener("click", () => setTimeout(kur, 60));
 })();
 </script>
+<style id="gunluk-deneyim-v2-style">
+  [id^="kapı"], [data-scene], [data-target], section[id] {
+    scroll-margin-top: 96px;
+  }
+
+  .nefes-halka-aktif {
+    cursor: pointer !important;
+    transition: transform 0.6s ease, box-shadow 0.6s ease !important;
+  }
+  .nefes-halka-aktif.faz-nefes-al {
+    transform: scale(1.14) !important;
+    box-shadow: 0 0 0 12px rgba(196, 160, 90, 0.18) !important;
+  }
+  .nefes-halka-aktif.faz-tut {
+    transform: scale(1.14) !important;
+    box-shadow: 0 0 0 18px rgba(58, 23, 31, 0.16) !important;
+  }
+  .nefes-halka-aktif.faz-ver {
+    transform: scale(0.95) !important;
+    box-shadow: 0 0 0 4px rgba(196, 160, 90, 0.1) !important;
+  }
+
+  #gDuyguKutusu {
+    margin: 12px 0 14px 0;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.82);
+    border: 1px solid rgba(196, 160, 90, 0.4);
+  }
+  #gDuyguKutusu .g-duygu-baslik {
+    font-size: 13px;
+    font-weight: 700;
+    color: #3a171f;
+    margin-bottom: 10px;
+  }
+  #gDuyguChips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .g-duygu-chip {
+    padding: 6px 12px !important;
+    border-radius: 999px !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    background: #fff !important;
+    color: #2c241e !important;
+    border: 1px solid #c4a05a !important;
+    cursor: pointer;
+  }
+  .g-duygu-chip.aktif {
+    background: #3a171f !important;
+    color: #f7efe0 !important;
+    border-color: #3a171f !important;
+  }
+  #gDuyguAnlam {
+    margin-top: 10px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #5b4320;
+    font-style: italic;
+  }
+  .g-not-rozet {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    background: rgba(58, 23, 31, 0.1);
+    color: #3a171f;
+  }
+</style>
+<script id="gunluk-deneyim-v2">
+(() => {
+  const DUYGU_ANLAMLARI = {
+    "Kızgın": "Sınırının zorlandığını fark etmek önemli; önce bedenindeki gerginliği yumuşatıp neyin seni incittiğini adlandırabilirsin.",
+    "Gergin": "Zihnin geleceği fazla omuzluyor olabilir. Küçük bir nefes molası ve tek bir adımla yükü hafifletebilirsin.",
+    "Mutlu": "Bu iyi hissi küçümsemeden not et; zor günlerde geri dönebileceğin sıcak bir anı olarak kalsın.",
+    "Mutsuz": "Hüzünlü hissetmek için kusursuz bir neden gerekmez. Kendine şefkatle alan açman yeterli.",
+    "Öfkeli": "Öfke çoğu zaman korunmaya çalışan bir değerin işareti. Tepki vermeden önce neyi savunduğunu yazabilirsin.",
+    "Yorgun": "Sadece üretmek zorunda değilsin; dinlenmek de bu yolculuğun bir parçası.",
+    "Umutlu": "İçindeki bu kıvılcımı hangi küçük alışkanlık ya da sohbet besledi, bir satırla ekle."
+  };
+
+  let seciliDuygu = localStorage.getItem("ic_pusula_secili_duygu_v1") || "Sakin";
+  let nefesTimer = null;
+  let nefesCalisiyor = false;
+
+  function sahneyeKaydir(el) {
+    if (!el) return;
+    const header = document.querySelector("header");
+    const offset = (header ? header.getBoundingClientRect().height : 76) + 20;
+    const top = window.scrollY + el.getBoundingClientRect().top - offset;
+    window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+  }
+
+  function kapiKaydirmaKur() {
+    if (window.__icKapilarBound) return;
+    window.__icKapilarBound = true;
+
+    document.addEventListener("click", (e) => {
+      const card = e.target.closest("[data-scene], [data-target], .kapi-kart, .door-card, a[href^='#']");
+      if (!card) return;
+
+      const href = card.getAttribute("href");
+      const targetId = card.dataset.scene || card.dataset.target || (href && href.startsWith("#") ? href.slice(1) : "");
+      const txt = (card.textContent || "").toLowerCase();
+
+      setTimeout(() => {
+        let hedef = null;
+        if (targetId) hedef = document.getElementById(targetId);
+        if (!hedef && txt.includes("motivasyon")) hedef = document.getElementById("motivasyon") || document.querySelector('[data-scene="motivasyon"]');
+        if (!hedef && txt.includes("nefes")) hedef = document.getElementById("nefes") || document.querySelector('[data-scene="nefes"]');
+        if (!hedef && txt.includes("içini dök") || txt.includes("günlüğün")) hedef = document.getElementById("gunluk");
+        if (!hedef && txt.includes("hakkında")) hedef = document.getElementById("hakkinda");
+
+        const visibleSection = hedef || [...document.querySelectorAll("section.card, section[id]")].find(s => {
+          const r = s.getBoundingClientRect();
+          return s.id && r.height > 120 && r.top > 120;
+        });
+        if (visibleSection) sahneyeKaydir(visibleSection);
+      }, 140);
+    }, true);
+  }
+
+  function nefesHalkasiKur() {
+    const nefesSec = document.getElementById("nefes") || [...document.querySelectorAll("section, div")].find(el =>
+      /nefes alma egzersizi/i.test((el.querySelector("h2,h3")?.textContent || ""))
+    );
+    if (!nefesSec) return;
+
+    const adaylar = [...nefesSec.querySelectorAll("button, div, span, circle")].filter(el => {
+      const r = el.getBoundingClientRect();
+      const s = getComputedStyle(el);
+      const yuvarlak = parseFloat(s.borderRadius) >= 40 || el.tagName === "circle";
+      return yuvarlak && r.width >= 70 && r.width <= 340 && Math.abs(r.width - r.height) <= 45;
+    });
+
+    const halka = adaylar[0];
+    if (!halka || halka.dataset.nefesOtoBound) return;
+    halka.dataset.nefesOtoBound = "1";
+    halka.classList.add("nefes-halka-aktif");
+    halka.title = "Başlatmak veya duraklatmak için tıkla";
+
+    const fazlar = [
+      { ad: "Nefes Al (4 sn)", sure: 4000, cls: "faz-nefes-al" },
+      { ad: "Tut (4 sn)", sure: 4000, cls: "faz-tut" },
+      { ad: "Yavaşça Ver (6 sn)", sure: 6000, cls: "faz-ver" }
+    ];
+
+    const durumEl = [...nefesSec.querySelectorAll("p, small, div")].find(el =>
+      el.children.length === 0 && /nefes|hazır|başla|saniye|4\s*·\s*4/i.test(el.textContent || "")
+    );
+
+    const durdur = () => {
+      nefesCalisiyor = false;
+      clearTimeout(nefesTimer);
+      halka.classList.remove("faz-nefes-al", "faz-tut", "faz-ver");
+      if (durumEl) durumEl.textContent = "Duraklatıldı — tekrar başlatmak için halkaya bas.";
+    };
+
+    const adimCalistir = (idx) => {
+      if (!nefesCalisiyor) return;
+      const f = fazlar[idx % fazlar.length];
+      halka.classList.remove("faz-nefes-al", "faz-tut", "faz-ver");
+      halka.classList.add(f.cls);
+      if (durumEl) durumEl.textContent = f.ad;
+      nefesTimer = setTimeout(() => adimCalistir(idx + 1), f.sure);
+    };
+
+    halka.addEventListener("click", (e) => {
+      e.preventDefault();
+      if (nefesCalisiyor) {
+        durdur();
+      } else {
+        nefesCalisiyor = true;
+        adimCalistir(0);
+      }
+    });
+  }
+
+  function gunlukDuyguKur() {
+    const panel = document.getElementById("gunlukDefterPanel");
+    const metinEl = document.getElementById("gMetin");
+    const kaydetBtn = document.getElementById("gKaydetBtn");
+    const listeEl = document.getElementById("gListe");
+    if (!panel || !metinEl || !kaydetBtn) return;
+
+    if (!document.getElementById("gDuyguKutusu")) {
+      const kutu = document.createElement("div");
+      kutu.id = "gDuyguKutusu";
+      const duygular = Object.keys(DUYGU_ANLAMLARI);
+      kutu.innerHTML = `
+        <div class="g-duygu-baslik">Bugünkü duygunu seç ve anlamlandır</div>
+        <div id="gDuyguChips">
+          ${duyguChipsHtml(duygular)}
+        </div>
+        <div id="gDuyguAnlam"></div>
+      `;
+      metinEl.parentNode.insertBefore(kutu, metinEl);
+
+      const anlamEl = kutu.querySelector("#gDuyguAnlam");
+      const guncelleSecim = () => {
+        kutu.querySelectorAll(".g-duygu-chip").forEach(btn => {
+          btn.classList.toggle("aktif", btn.dataset.duygu === seciliDuygu);
+        });
+        localStorage.setItem("ic_pusula_secili_duygu_v1", seciliDuygu);
+        anlamEl.textContent = DUYGU_ANLAMLARI[seciliDuygu] || "";
+      };
+
+      kutu.querySelectorAll(".g-duygu-chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          seciliDuygu = btn.dataset.duygu;
+          guncelleSecim();
+        });
+      });
+      guncelleSecim();
+    }
+
+    if (!kaydetBtn.dataset.duyguBound) {
+      kaydetBtn.dataset.duyguBound = "1";
+      kaydetBtn.addEventListener("click", () => {
+        setTimeout(() => {
+          const DK = "nihal_gunluk_kayitlari";
+          const arr = JSON.parse(localStorage.getItem(DK) || "[]");
+          if (arr.length && !arr[0].duygu) {
+            arr[0].duygu = seciliDuygu;
+            arr[0].anlam = DUYGU_ANLAMLARI[seciliDuygu] || "";
+            localStorage.setItem(DK, JSON.stringify(arr));
+            rozetleriYaz(listeEl, arr);
+          }
+        }, 40);
+      });
+    }
+
+    if (listeEl && !listeEl.dataset.obsBound) {
+      listeEl.dataset.obsBound = "1";
+      const yaz = () => {
+        const arr = JSON.parse(localStorage.getItem("nihal_gunluk_kayitlari") || "[]");
+        rozetleriYaz(listeEl, arr);
+      };
+      new MutationObserver(yaz).observe(listeEl, { childList: true });
+      yaz();
+    }
+  }
+
+  function duyguChipsHtml(list) {
+    return list.map(d => `<button type="button" class="g-duygu-chip" data-duygu="${d}">${d}</button>`).join("");
+  }
+
+  function rozetleriYaz(listeEl, arr) {
+    const kartlar = [...listeEl.querySelectorAll(".g-not")];
+    kartlar.forEach((kart, i) => {
+      const kayit = arr[i];
+      if (!kayit || !kayit.duygu || kart.querySelector(".g-not-rozet")) return;
+      const small = kart.querySelector("small");
+      if (small) {
+        const span = document.createElement("span");
+        span.className = "g-not-rozet";
+        span.textContent = kayit.duygu;
+        small.insertAdjacentElement("afterend", span);
+      }
+    });
+  }
+
+  const baslat = () => {
+    kapiKaydirmaKur();
+    nefesHalkasiKur();
+    gunlukDuyguKur();
+  };
+
+  document.addEventListener("DOMContentLoaded", baslat);
+  document.addEventListener("click", () => setTimeout(baslat, 120));
+})();
+</script>
 </body>
 </html>
 
