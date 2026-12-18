@@ -2308,14 +2308,169 @@
 <style id="hide-extra-diary">
   footer ~ *, [class*="sevgili"], [id*="sevgili"] { display: none !important; }
 </style>
+
+
 <style id="gunluk-lock-style">
-  #gunlukKilitWrap { margin-top: 16px; padding: 22px; border-radius: 18px; border: 1px solid rgba(196,160,90,.45); background: #fbf8f1; color: #222426; }
-  #gunlukKilitWrap input { width: 100%; max-width: 420px; padding: 11px 14px; margin: 8px 0; border-radius: 10px; border: 1px solid #c4a05a; background: #fff; display: block; font-size: 15px; }
-  #gunlukKilitWrap .g-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; align-items: center; }
-  #gunlukKilitWrap button { padding: 10px 18px; border-radius: 10px; border: 1px solid #8a6a2f; background: #222426; color: #f7f1e3; cursor: pointer; font-weight: 600; }
-  #gunlukKilitWrap button.g-light { background: #fff; color: #222426; }
-  #gunlukDefterPanel textarea { width: 100%; min-height: 150px; padding: 14px; border-radius: 12px; border: 1px solid #c4a05a; background: #fff; font-size: 15px; }
-  .g-not { margin-top: 12px; padding: 14px; border-radius: 12px; background: #fff; border: 1px solid rgba(196,160,90,.35); }
+  #gunlukKilitWrap {
+    margin-top: 12px;
+    display: flex;
+    justify-content: center;
+    padding: 20px 10px;
+  }
+
+  /* KİLİTLİ DEFTER KAPAĞI */
+  .defter-kapak {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    min-height: 430px;
+    padding: 36px 32px 30px 44px;
+    border-radius: 8px 22px 22px 8px;
+    background:
+      linear-gradient(90deg, rgba(0,0,0,0.28) 0%, rgba(0,0,0,0.06) 5%, rgba(255,255,255,0.05) 7%, transparent 10%),
+      linear-gradient(145deg, #4b212a 0%, #3a171f 55%, #2a0f15 100%);
+    box-shadow:
+      0 22px 45px rgba(34, 20, 24, 0.35),
+      inset 0 0 0 1px rgba(212, 175, 95, 0.35),
+      inset 14px 0 18px rgba(0,0,0,0.3);
+    color: #f7efe0;
+    border-left: 10px solid #260d12;
+  }
+
+  .defter-kapak::before {
+    content: "";
+    position: absolute;
+    inset: 14px 14px 14px 24px;
+    border: 1.5px solid rgba(212, 175, 95, 0.45);
+    border-radius: 4px 14px 14px 4px;
+    pointer-events: none;
+  }
+
+  /* ALTIN TOKA & KİLİT SİMGESİ */
+  .defter-toka {
+    position: absolute;
+    right: -12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 58px;
+    height: 76px;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #f3dca3 0%, #c8a256 48%, #8f6d29 100%);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.38), inset 0 1px 1px rgba(255,255,255,0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    border: 1px solid #72541c;
+    pointer-events: none;
+  }
+
+  .defter-kapak h3 {
+    margin: 6px 0 6px 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 26px;
+    color: #f3dfb5;
+    letter-spacing: 0.4px;
+  }
+
+  .defter-kapak p.defter-alt {
+    margin: 0 0 18px 0;
+    font-size: 14px;
+    color: rgba(247, 239, 224, 0.78);
+  }
+
+  .defter-etiket {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #e4c681;
+    border-bottom: 1px solid rgba(228, 198, 129, 0.4);
+    padding-bottom: 4px;
+    margin-bottom: 10px;
+  }
+
+  #gunlukKilitWrap .defter-kapak input {
+    width: 100%;
+    max-width: 310px;
+    padding: 11px 14px;
+    margin: 8px 0;
+    border-radius: 10px;
+    border: 1px solid rgba(212, 175, 95, 0.55);
+    background: rgba(255, 251, 243, 0.96);
+    color: #2b1d17;
+    font-size: 15px;
+    display: block;
+    box-sizing: border-box;
+  }
+
+  #gunlukKilitWrap .g-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+    align-items: center;
+  }
+
+  #gunlukKilitWrap button {
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: 1px solid #d4af5f;
+    background: linear-gradient(180deg, #e7c982 0%, #c19a49 100%);
+    color: #2b161a;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+  #gunlukKilitWrap button.g-light {
+    background: transparent;
+    color: #f3dfb5;
+    border: 1px solid rgba(228, 198, 129, 0.55);
+  }
+
+  /* AÇILAN DEFTER SAYFASI */
+  #gunlukDefterPanel {
+    width: 100%;
+    max-width: 720px;
+    padding: 28px 30px;
+    border-radius: 14px;
+    background:
+      repeating-linear-gradient(to bottom, #fdfaf2 0px, #fdfaf2 31px, rgba(196, 160, 90, 0.22) 32px);
+    border: 1px solid rgba(196, 160, 90, 0.5);
+    box-shadow: 0 18px 38px rgba(34, 24, 20, 0.14), inset 10px 0 16px rgba(138, 106, 47, 0.08);
+    color: #2c241e;
+  }
+
+  #gunlukDefterPanel textarea {
+    width: 100%;
+    min-height: 170px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    border: 1px solid rgba(196, 160, 90, 0.55);
+    background: rgba(255, 255, 255, 0.85);
+    font-size: 15px;
+    line-height: 1.6;
+    color: #2c241e;
+    box-sizing: border-box;
+  }
+
+  #gunlukDefterPanel button.g-light {
+    background: #fff;
+    color: #2c241e;
+    border: 1px solid #c4a05a;
+  }
+
+  .g-not {
+    margin-top: 12px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.92);
+    border-left: 4px solid #c4a05a;
+    border-top: 1px solid rgba(196, 160, 90, 0.25);
+    border-right: 1px solid rgba(196, 160, 90, 0.25);
+    border-bottom: 1px solid rgba(196, 160, 90, 0.25);
+  }
 </style>
 <script id="gunluk-sifre-modulu">
 (() => {
@@ -2341,25 +2496,27 @@
     const wrap = document.createElement("div");
     wrap.id = "gunlukKilitWrap";
     wrap.innerHTML = `
-      <div id="gunlukKilitEkrani">
-        <h3 id="gBaslik" style="margin:0 0 6px 0;">Günlük Defteri Kilitli</h3>
-        <p id="gAciklama" style="margin:0 0 10px 0;"></p>
+      <div id="gunlukKilitEkrani" class="defter-kapak">
+        <div class="defter-toka" aria-hidden="true">🔒</div>
+        <span class="defter-etiket">Kişisel Günlük</span>
+        <h3 id="gBaslik">Günlük Defteri Kilitli</h3>
+        <p id="gAciklama" class="defter-alt"></p>
         <input type="password" id="gSifre" placeholder="Şifreni gir (en az 4 karakter)" autocomplete="current-password" />
         <input type="text" id="gIpucuGiris" placeholder="Şifre ipucu (ilk kurulumda, isteğe bağlı)" style="display:none;" />
         <div class="g-row">
           <button type="button" id="gAcBtn">Defteri Aç</button>
           <button type="button" id="gUnuttumBtn" class="g-light">Şifremi Unuttum</button>
         </div>
-        <div id="gUnuttumKutu" style="display:none;margin-top:12px;padding-top:12px;border-top:1px dashed #c4a05a;">
-          <p id="gIpucuGoster" style="margin:0 0 8px 0;"></p>
+        <div id="gUnuttumKutu" style="display:none;margin-top:16px;padding-top:14px;border-top:1px dashed rgba(228,198,129,0.45);">
+          <p id="gIpucuGoster" style="margin:0 0 10px 0;font-size:14px;color:#f3dfb5;"></p>
           <button type="button" id="gSifirlaBtn" class="g-light">Şifreyi Sıfırla (Notlar Silinmez)</button>
         </div>
-        <p id="gDurum" style="margin:10px 0 0 0;font-weight:600;"></p>
+        <p id="gDurum" style="margin:12px 0 0 0;font-weight:600;color:#ffd2b3;"></p>
       </div>
       <div id="gunlukDefterPanel" style="display:none;">
-        <div class="g-row" style="justify-content:space-between;margin-top:0;margin-bottom:10px;">
-          <strong>Sevgili Günlüğüm</strong>
-          <button type="button" id="gKilitleBtn" class="g-light">Defteri Kilitle</button>
+        <div class="g-row" style="justify-content:space-between;margin-top:0;margin-bottom:14px;">
+          <strong style="font-family:Georgia,serif;font-size:22px;color:#3a171f;">Sevgili Günlüğüm</strong>
+          <button type="button" id="gKilitleBtn" class="g-light">🔒 Defteri Kilitle</button>
         </div>
         <textarea id="gMetin" placeholder="Bugün içimden geçenler..."></textarea>
         <div class="g-row"><button type="button" id="gKaydetBtn">Bugünü Kaydet</button></div>
@@ -2390,13 +2547,13 @@
       ii.style.display = varMi ? "none" : "block";
       ub.style.display = varMi ? "inline-block" : "none";
       ba.textContent = varMi ? "Günlük Defteri Kilitli" : "Günlük Şifresi Oluştur";
-      ac.textContent = varMi ? "Defteri açmak için şifreni gir." : "İlk kullanımda defterini koruyacak bir şifre belirle.";
-      ab.textContent = varMi ? "Defteri Aç" : "Şifreyi Kaydet ve Aç";
+      ac.textContent = varMi ? "Kilidi açmak ve sayfalarını görmek için şifreni gir." : "İlk kullanımda defterini koruyacak bir şifre belirle.";
+      ab.textContent = varMi ? "Kilidi Aç" : "Şifreyi Kaydet ve Aç";
     };
 
     const listele = () => {
       const arr = JSON.parse(localStorage.getItem(DK) || "[]");
-      li.innerHTML = arr.map((x, i) => `<div class="g-not"><small>${x.tarih || ""}</small><p style="margin:6px 0;">${x.metin || ""}</p><button type="button" class="g-light" data-sil="${i}">Sil</button></div>`).join("");
+      li.innerHTML = arr.map((x, i) => `<div class="g-not"><small style="color:#8a6a2f;">${x.tarih || ""}</small><p style="margin:6px 0;">${x.metin || ""}</p><button type="button" class="g-light" data-sil="${i}">Sil</button></div>`).join("");
       li.querySelectorAll("[data-sil]").forEach(b => {
         b.onclick = () => {
           const r = JSON.parse(localStorage.getItem(DK) || "[]");
@@ -2469,18 +2626,7 @@
     kilitle();
   };
 
-  document.addEventListener("DOMContentLoaded", () => {
-    const f = document.querySelector("footer");
-    if (f) {
-      let n = f.nextElementSibling;
-      while (n) {
-        const next = n.nextElementSibling;
-        if (n.tagName !== "SCRIPT" && n.tagName !== "STYLE") n.remove();
-        n = next;
-      }
-    }
-    kur();
-  });
+  document.addEventListener("DOMContentLoaded", kur);
   document.addEventListener("click", () => setTimeout(kur, 60));
 })();
 </script>
