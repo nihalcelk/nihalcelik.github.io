@@ -2303,8 +2303,184 @@
 }
 </style>
 <div id="secretDiaryMount"></div><script src="secret-diary.js"></script><style id="hide-extra-diary">footer ~ div, footer ~ section, [class*="sevgili"], [id*="sevgili"] { display: none !important; }</style>
+<style id="gunluk-lock-style">
+  #gunlukKilitWrap { margin-top: 14px; padding: 22px; border-radius: 18px; border: 1px solid rgba(196, 160, 90, 0.45); background: #fbf8f1; color: #222426; }
+  #gunlukKilitWrap input[type="password"], #gunlukKilitWrap input[type="text"] { width: 100%; max-width: 420px; padding: 11px 14px; margin: 8px 0; border-radius: 10px; border: 1px solid #c4a05a; background: #fff; font-size: 15px; display: block; }
+  #gunlukKilitWrap .g-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; align-items: center; }
+  #gunlukKilitWrap button { padding: 10px 18px; border-radius: 10px; border: 1px solid #8a6a2f; background: #222426; color: #f7f1e3; cursor: pointer; font-weight: 600; }
+  #gunlukKilitWrap button.g-light { background: #fff; color: #222426; }
+  #gunlukDefterPanel textarea { width: 100%; min-height: 150px; padding: 14px; border-radius: 12px; border: 1px solid #c4a05a; background: #fff; font-size: 15px; }
+  .g-not { margin-top: 12px; padding: 14px; border-radius: 12px; background: #fff; border: 1px solid rgba(196, 160, 90, 0.35); }
+</style>
+<script id="gunluk-sifre-modulu">
+(function () {
+  const HASH_KEY = "ic_pusula_gunluk_hash_v1";
+  const HINT_KEY = "ic_pusula_gunluk_hint_v1";
+  const DATA_KEY = "nihal_gunluk_kayitlari";
+
+  async function sha256(text) {
+    const buf = new TextEncoder().encode(text);
+    const hash = await crypto.subtle.digest("SHA-256", buf);
+    return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, "0")).join("");
+  }
+
+  function kurKilitliDefter() {
+    const sec = document.getElementById("gunluk");
+    if (!sec) return;
+
+    Array.from(sec.children).forEach(child => {
+      if (child.id !== "gunlukKilitWrap") {
+        const tag = child.tagName;
+        const txt = child.textContent || "";
+        if (tag !== "H1" && tag !== "H2" && !txt.includes("İçini Dök & Günlüğün")) {
+          child.style.display = "none";
+        }
+      }
+    });
+
+    if (document.getElementById("gunlukKilitWrap")) return;
+
+    const wrap = document.createElement("div");
+    wrap.id = "gunlukKilitWrap";
+    wrap.innerHTML = `
+      <div id="gunlukKilitEkrani">
+        <h3 id="gBaslik" style="margin:0 0 6px 0;">Günlük Defteri Kilitli</h3>
+        <p id="gAciklama" style="margin:0 0 10px 0;"></p>
+        <input type="password" id="gSifre" placeholder="Şifreni gir (en az 4 karakter)" autocomplete="current-password" />
+        <input type="text" id="gIpucuGiris" placeholder="Şifre ipucu (ilk kurulumda, isteğe bağlı)" style="display:none;" />
+        <div class="g-row">
+          <button type="button" id="gAcBtn">Defteri Aç</button>
+          <button type="button" id="gUnuttumBtn" class="g-light">Şifremi Unuttum</button>
+        </div>
+        <div id="gUnuttumKutu" style="display:none; margin-top:12px; padding-top:12px; border-top:1px dashed #c4a05a;">
+          <p id="gIpucuGoster" style="margin:0 0 8px 0;"></p>
+          <button type="button" id="gSifirlaBtn" class="g-light">Şifreyi Sıfırla (Notlar Silinmez)</button>
+        </div>
+        <p id="gDurum" style="margin:10px 0 0 0; font-weight:600;"></p>
+      </div>
+      <div id="gunlukDefterPanel" style="display:none;">
+        <div class="g-row" style="justify-content:space-between; margin-top:0; margin-bottom:10px;">
+          <strong>Sevgili Günlüğüm</strong>
+          <button type="button" id="gKilitleBtn" class="g-light">Defteri Kilitle</button>
+        </div>
+        <textarea id="gMetin" placeholder="Bugün içimden geçenler..."></textarea>
+        <div class="g-row"><button type="button" id="gKaydetBtn">Bugünü Kaydet</button></div>
+        <div id="gListe"></div>
+      </div>
+    `;
+    sec.appendChild(wrap);
+
+    const kilitEkrani = wrap.querySelector("#gunlukKilitEkrani");
+    const defterPanel = wrap.querySelector("#gunlukDefterPanel");
+    const baslik = wrap.querySelector("#gBaslik");
+    const aciklama = wrap.querySelector("#gAciklama");
+    const sifreInput = wrap.querySelector("#gSifre");
+    const ipucuInput = wrap.querySelector("#gIpucuGiris");
+    const acBtn = wrap.querySelector("#gAcBtn");
+    const unuttumBtn = wrap.querySelector("#gUnuttumBtn");
+    const unuttumKutu = wrap.querySelector("#gUnuttumKutu");
+    const ipucuGoster = wrap.querySelector("#gIpucuGoster");
+    const sifirlaBtn = wrap.querySelector("#gSifirlaBtn");
+    const durum = wrap.querySelector("#gDurum");
+    const kilitleBtn = wrap.querySelector("#gKilitleBtn");
+    const metinInput = wrap.querySelector("#gMetin");
+    const kaydetBtn = wrap.querySelector("#gKaydetBtn");
+    const liste = wrap.querySelector("#gListe");
+
+    function guncelleMod() {
+      const varMi = Boolean(localStorage.getItem(HASH_KEY));
+      ipucuInput.style.display = varMi ? "none" : "block";
+      unuttumBtn.style.display = varMi ? "inline-block" : "none";
+      baslik.textContent = varMi ? "Günlük Defteri Kilitli" : "Günlük Şifresi Oluştur";
+      aciklama.textContent = varMi ? "Defteri açmak için şifreni gir." : "İlk kullanımda defterini koruyacak bir şifre belirle.";
+      acBtn.textContent = varMi ? "Defteri Aç" : "Şifreyi Kaydet ve Aç";
+    }
+
+    function listele() {
+      const kayitlar = JSON.parse(localStorage.getItem(DATA_KEY) || "[]");
+      liste.innerHTML = kayitlar.map((k, i) =>
+        `<div class="g-not"><small>${k.tarih || ""}</small><p style="margin:6px 0;">${k.metin || ""}</p><button type="button" class="g-light" data-sil="${i}">Sil</button></div>`
+      ).join("");
+      liste.querySelectorAll("[data-sil]").forEach(b => {
+        b.onclick = () => {
+          const arr = JSON.parse(localStorage.getItem(DATA_KEY) || "[]");
+          arr.splice(Number(b.getAttribute("data-sil")), 1);
+          localStorage.setItem(DATA_KEY, JSON.stringify(arr));
+          listele();
+        };
+      });
+    }
+
+    function kilitle() {
+      defterPanel.style.display = "none";
+      kilitEkrani.style.display = "block";
+      unuttumKutu.style.display = "none";
+      sifreInput.value = "";
+      durum.textContent = "";
+      guncelleMod();
+    }
+
+    acBtn.onclick = async () => {
+      const val = (sifreInput.value || "").trim();
+      if (val.length < 4) { durum.textContent = "En az 4 karakterli bir şifre gir."; return; }
+      const digest = await sha256(val);
+      const kayitli = localStorage.getItem(HASH_KEY);
+      if (!kayitli) {
+        localStorage.setItem(HASH_KEY, digest);
+        const ip = (ipucuInput.value || "").trim();
+        if (ip) localStorage.setItem(HINT_KEY, ip);
+        kilitEkrani.style.display = "none";
+        defterPanel.style.display = "block";
+        listele();
+        return;
+      }
+      if (digest === kayitli) {
+        kilitEkrani.style.display = "none";
+        defterPanel.style.display = "block";
+        durum.textContent = "";
+        listele();
+      } else {
+        durum.textContent = "Şifre hatalı.";
+      }
+    };
+
+    unuttumBtn.onclick = () => {
+      const acik = unuttumKutu.style.display === "block";
+      unuttumKutu.style.display = acik ? "none" : "block";
+      const ip = localStorage.getItem(HINT_KEY);
+      ipucuGoster.textContent = ip ? `Kayıtlı ipucun: ${ip}` : "Kayıtlı şifre ipucu yok.";
+    };
+
+    sifirlaBtn.onclick = () => {
+      localStorage.removeItem(HASH_KEY);
+      localStorage.removeItem(HINT_KEY);
+      unuttumKutu.style.display = "none";
+      kilitle();
+      durum.textContent = "Şifre sıfırlandı; eski notların duruyor. Yeni şifre belirleyebilirsin.";
+    };
+
+    kilitleBtn.onclick = kilitle;
+
+    kaydetBtn.onclick = () => {
+      const metin = (metinInput.value || "").trim();
+      if (!metin) return;
+      const arr = JSON.parse(localStorage.getItem(DATA_KEY) || "[]");
+      arr.unshift({ tarih: new Date().toLocaleString("tr-TR"), metin });
+      localStorage.setItem(DATA_KEY, JSON.stringify(arr));
+      metinInput.value = "";
+      listele();
+    };
+
+    kilitle();
+  }
+
+  document.addEventListener("DOMContentLoaded", kurKilitliDefter);
+  document.addEventListener("click", () => setTimeout(kurKilitliDefter, 50));
+})();
+</script>
 </body>
 </html>
+
 
 
 
