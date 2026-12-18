@@ -3017,6 +3017,8 @@
 </script>
 
 
+
+
 <style id="sahne-odak-v4-style">
   html {
     scroll-behavior: auto !important;
@@ -3034,6 +3036,9 @@
     { keys: ["hakkında", "hakkinda"], ids: ["hakkinda"] }
   ];
 
+  let scrollTimer = null;
+  let lastScrollAt = 0;
+
   function hedefSahneBul(card) {
     const raw = ((card?.dataset?.scene || card?.dataset?.target || card?.getAttribute("href") || "") + " " + (card?.textContent || "")).toLowerCase();
 
@@ -3046,34 +3051,34 @@
       }
     }
 
-    const acikKart = [...document.querySelectorAll("#gunluk, #nefes, #motivasyon, #hakkinda, section.card")].find(el => {
+    return [...document.querySelectorAll("#gunluk, #nefes, #motivasyon, #hakkinda, section.card")].find(el => {
       const st = getComputedStyle(el);
       const r = el.getBoundingClientRect();
       return st.display !== "none" && st.visibility !== "hidden" && r.height > 160;
-    });
-    return acikKart || null;
+    }) || null;
   }
 
-  function tamHizala(el) {
+  function tekSeferHizala(el) {
     if (!el) return;
-    const header = document.querySelector("header");
-    const headerH = header ? Math.ceil(header.getBoundingClientRect().height) : 78;
-    const pay = headerH + 18;
-
-    const adim = () => {
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(() => {
+      const now = Date.now();
+      if (now - lastScrollAt < 350) return;
+      const header = document.querySelector("header");
+      const headerH = header ? Math.ceil(header.getBoundingClientRect().height) : 78;
       const r = el.getBoundingClientRect();
       if (r.height === 0) return;
-      const y = Math.max(0, window.scrollY + r.top - pay);
-      window.scrollTo({ top: y, behavior: "smooth" });
-    };
-
-    [80, 260, 520].forEach(ms => setTimeout(adim, ms));
+      const y = Math.max(0, window.scrollY + r.top - headerH - 18);
+      if (Math.abs(window.scrollY - y) > 12) {
+        lastScrollAt = now;
+        window.scrollTo({ top: y, behavior: "auto" });
+      }
+    }, 220);
   }
 
   document.addEventListener("click", (e) => {
     const card = e.target.closest("header a, nav a, [data-scene], [data-target], .kapi-kart, .door-card, .kapı-kart, button");
-    if (!card) return;
-    if (card.closest("#gunlukKilitWrap")) return;
+    if (!card || card.closest("#gunlukKilitWrap")) return;
 
     const text = (card.textContent || "").toLowerCase();
     const isDoorOrNav = card.closest("header, nav") || card.matches("[data-scene], [data-target], .kapi-kart, .door-card") ||
@@ -3081,7 +3086,7 @@
     if (!isDoorOrNav) return;
 
     const hedef = hedefSahneBul(card);
-    if (hedef) tamHizala(hedef);
+    if (hedef) tekSeferHizala(hedef);
   }, false);
 })();
 </script>
