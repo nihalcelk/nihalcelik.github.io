@@ -3028,6 +3028,124 @@
     scroll-margin-top: 96px;
   }
 </style>
+<style id="pusula-dil-kaydirma-style">
+  #yolculuk, #gunluk, #nefes, #motivasyon, #hakkinda, [data-scene], section[id] {
+    scroll-margin-top: 98px !important;
+  }
+</style>
+<script id="pusula-dil-kaydirma-script">
+(() => {
+  const replaceTerms = (root) => {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    let n;
+    while ((n = walker.nextNode())) {
+      if (n.nodeValue && /duraklar|duraktan|durakta/i.test(n.nodeValue)) {
+        nodes.push(n);
+      }
+    }
+    nodes.forEach((node) => {
+      node.nodeValue = node.nodeValue
+        .replace(/DURAKLAR/g, "KAPILAR")
+        .replace(/Duraklar/g, "Kapılar")
+        .replace(/duraklar/g, "kapılar")
+        .replace(/duraktan/gi, "kapıdan")
+        .replace(/durakta/gi, "kapıda");
+    });
+  };
+
+  const scrollToScene = (target) => {
+    if (!target) return;
+    const header = document.querySelector("header");
+    const offset = (header ? Math.round(header.getBoundingClientRect().height) : 78) + 18;
+
+    let rafId = 0;
+    let settledFrames = 0;
+    let lastTop = -1;
+    const startTime = performance.now();
+
+    const step = () => {
+      const rect = target.getBoundingClientRect();
+      const desiredY = Math.max(0, window.scrollY + rect.top - offset);
+
+      if (Math.abs(desiredY - lastTop) < 2) {
+        settledFrames += 1;
+      } else {
+        settledFrames = 0;
+        lastTop = desiredY;
+      }
+
+      if (Math.abs(window.scrollY - desiredY) > 4) {
+        window.scrollTo({ top: desiredY, behavior: "auto" });
+      }
+
+      if (settledFrames < 3 && performance.now() - startTime < 750) {
+        rafId = requestAnimationFrame(step);
+      }
+    };
+
+    cancelAnimationFrame(rafId);
+    rafId = requestAnimationFrame(step);
+  };
+
+  const findOpenScene = (clickedEl) => {
+    const text = (clickedEl?.textContent || "").toLowerCase();
+    const byText =
+      text.includes("motivasyon") ? document.getElementById("motivasyon") :
+      text.includes("nefes") ? document.getElementById("nefes") :
+      (text.includes("içini dök") || text.includes("günlük")) ? document.getElementById("gunluk") :
+      text.includes("hakkında") ? document.getElementById("hakkinda") : null;
+
+    if (byText && getComputedStyle(byText).display !== "none") return byText;
+
+    const candidates = [...document.querySelectorAll("#gunluk, #nefes, #motivasyon, #hakkinda, [data-scene]")];
+    return candidates.find((el) => {
+      const st = getComputedStyle(el);
+      const r = el.getBoundingClientRect();
+      return st.display !== "none" && st.visibility !== "hidden" && r.height > 120;
+    }) || byText;
+  };
+
+  const init = () => {
+    replaceTerms(document.body);
+
+    if (!window.__pusulaObs) {
+      window.__pusulaObs = new MutationObserver((mutations) => {
+        mutations.forEach((m) => {
+          m.addedNodes.forEach((node) => {
+            if (node.nodeType === 1) replaceTerms(node);
+            else if (node.nodeType === 3 && node.parentElement) replaceTerms(node.parentElement);
+          });
+        });
+      });
+      window.__pusulaObs.observe(document.body, { childList: true, subtree: true, characterData: true });
+    }
+
+    if (!window.__pusulaDoorScroll) {
+      window.__pusulaDoorScroll = true;
+      document.addEventListener("click", (e) => {
+        const door = e.target.closest("[data-scene], [data-target], .kapi-kart, .door-card, .kapı-kart, button");
+        if (!door || door.closest("#gunlukKilitWrap")) return;
+        const isDoor =
+          door.matches("[data-scene], [data-target], .kapi-kart, .door-card, .kapı-kart") ||
+          /kapı\s*0?\d|motivasyon|nefes|içini dök|günlüğün|hakkında/i.test(door.textContent || "");
+        if (!isDoor) return;
+
+        setTimeout(() => {
+          const scene = findOpenScene(door);
+          scrollToScene(scene);
+        }, 90);
+      }, false);
+    }
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
 </body>
 </html>
 
